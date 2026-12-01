@@ -57,9 +57,10 @@
       world: ['vv-slide-5-lifestyle.webp', 'vv-slide-2-concept.webp', 'vv-slide-7-outro.webp'],
       pack: {
         type: 'wrap', heading: 'The can',
-        text: 'One label wraps the whole can: the wordmark on the front, the three flavours on the back, the vine running round the base.',   // DRAFT
+        text: 'One cream sleeve wraps the can: the wordmark and “sparkling water” up top, and the purple vine growing up the front.',   // DRAFT
         front: { src: 'mark-wordmark.webp', width: 497, height: 366 },
-        lines: ['Sparkling water', 'Wild Fig', 'Garden Sage', 'Velvet Rose'],
+        back: { src: 'mark-monogram.webp', width: 319, height: 396 },
+        lines: ['Sparkling water'],
         photos: ['vv-slide-4-packaging.webp', 'vv-slide-6-detail.webp']
       }
     },

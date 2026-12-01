@@ -52,7 +52,7 @@ window.BRANDS['velvet-vine'] = {
   facts: [
     { label: 'Category', value: 'Beverage' },
     { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
-    { label: 'Tools and credits', value: '[NEEDS FROM AIYANA: what made the logo, illustrations, mockups and lifestyle photos]' }
+    { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
   /* 3. The logo */

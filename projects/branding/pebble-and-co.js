@@ -43,7 +43,7 @@ window.BRANDS['pebble-and-co'] = {
   facts: [
     { label: 'Category', value: 'Kids' },
     { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
-    { label: 'Tools and credits', value: '[NEEDS FROM AIYANA: what made the logo, the mascot, the mockups and the photos]' }
+    { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
   logo: {

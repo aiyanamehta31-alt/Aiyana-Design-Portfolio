@@ -38,10 +38,14 @@
     return '<img src="' + esc(b.images + i.src) + '" width="' + (i.width || 1200) + '" height="' + (i.height || 900) + '" alt="' + (opts.decorative ? '' : esc(i.alt || '')) + '"' +
       (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" draggable="false" />';
   }
+  // Her images and posters were made in Illustrator with some Photoshop
+  // (her words, 2026-12-01): the two app marks sit at the bottom of each one.
+  // Never on anything drawn for this page. The Tools line says it in words.
+  var MADE = '<span class="bd-made" aria-hidden="true"><b class="bd-made__ai">Ai</b><b class="bd-made__ps">Ps</b></span>';
   function zoom(b, i, cls, opts) {
     opts = opts || {};
     return '<button type="button" class="bd-zoom' + (cls ? ' ' + cls : '') + '" data-zoom data-group="bd-' + esc(b.slug) + '" data-caption="' + esc(i.caption || i.alt || '') + '">' +
-      '<span class="sr-only">Open larger: </span>' + img(b, i, opts) + '</button>';
+      '<span class="sr-only">Open larger: </span>' + img(b, i, opts) + (opts.noTools ? '' : MADE) + '</button>';
   }
   function hexRgb(hex) {
     var h = hex.replace('#', '');
@@ -73,6 +77,8 @@
   }
   var ARROW = '<svg class="bd-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   var BACK = '<svg class="bd-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>';
+  var PAUSE = '<svg class="bd-arrow bd-book__ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>';
+  var PLAY = '<svg class="bd-arrow bd-book__ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 
   /* ---------- 2. Drawn pieces ---------- */
   function symSVG(kit, s, cls) {
@@ -145,18 +151,49 @@
     if (!pk) return '';
     var t = b.theme;
     if (pk.type === 'wrap') {
-      // The can label, opened flat: back | front | overlap.
-      var h = '<rect class="bd-net__cut" x="40" y="70" width="680" height="230" style="fill:' + t.ground + '"/>' +
-        '<rect class="bd-net__glue" x="680" y="70" width="40" height="230"/>' +
-        '<path class="bd-net__fold" d="M260 70V300M500 70V300"/>' +
-        image(b, pk.front, 300, 92, 160, 150) +
-        '<text class="bd-net__brand" x="150" y="128" text-anchor="middle">' + esc(pk.lines[0]) + '</text>' +
-        pk.lines.slice(1).map(function (l, k) { return '<text class="bd-net__line" x="150" y="' + (168 + k * 30) + '" text-anchor="middle">' + esc(l) + '</text>'; }).join('') +
-        '<g class="bd-net__bars">' + [0, 3, 5, 9, 11, 14, 18, 20, 23, 27, 29, 32].map(function (v, k) { return '<rect x="' + (560 + v * 2.6) + '" y="118" width="' + (k % 3 ? 2 : 4) + '" height="64"/>'; }).join('') + '</g>' +
-        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return sym(kit, 3, 50 + k * 58, 250, 0.9); }).join('') +
-        label(150, 54, 'back', 'middle') + label(380, 54, 'front', 'middle') + label(590, 54, 'side', 'middle') + label(700, 54, 'overlap', 'middle') +
-        label(380, 334, 'wraps once round the can', 'middle');
-      return '<svg class="bd-net" viewBox="0 0 760 350" role="img" aria-label="The Velvet Vine can label opened flat, with the back, front, side and overlap marked.">' + h + '</svg>';
+      // The can label, opened flat, drawn from her can photo: a cream sleeve,
+      // the wordmark and SPARKLING WATER up top, and the big fig-purple vine
+      // (three leaves, two curls, a sparkle) filling the front.
+      // Proportioned like a slim can: about 1.6 times as wide as it is tall.
+      function leaf(bx, by, tx, ty, w) {
+        var mx = (bx + tx) / 2, my = (by + ty) / 2, dx = tx - bx, dy = ty - by, l = Math.sqrt(dx * dx + dy * dy), nx = -dy / l * w, ny = dx / l * w;
+        var f = function (v) { return v.toFixed(1); };
+        return '<path class="bd-can__leaf" d="M' + f(bx) + ' ' + f(by) + 'Q' + f(mx + nx) + ' ' + f(my + ny) + ' ' + f(tx) + ' ' + f(ty) + 'Q' + f(mx - nx) + ' ' + f(my - ny) + ' ' + f(bx) + ' ' + f(by) + 'Z"/>' +
+          '<path class="bd-can__rib" d="M' + f(bx + dx * 0.12) + ' ' + f(by + dy * 0.12) + 'L' + f(bx + dx * 0.82) + ' ' + f(by + dy * 0.82) + '"/>';
+      }
+      function star(x, y, r) {
+        var q = r * 0.16;
+        return '<path class="bd-can__star" d="M' + x + ' ' + (y - r) + 'Q' + (x + q) + ' ' + (y - q) + ' ' + (x + r) + ' ' + y + 'Q' + (x + q) + ' ' + (y + q) + ' ' + x + ' ' + (y + r) + 'Q' + (x - q) + ' ' + (y + q) + ' ' + (x - r) + ' ' + y + 'Q' + (x - q) + ' ' + (y - q) + ' ' + x + ' ' + (y - r) + 'Z"/>';
+      }
+      // The vine, in a 160 x 210 box.
+      function vine(x, y, s) {
+        return '<g class="bd-can__vine" transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+          '<path class="bd-can__stem" d="M58 206C66 176 62 146 78 116C88 97 100 78 112 52"/>' +
+          '<path class="bd-can__stem" d="M64 178C52 152 24 146 14 162C6 176 18 190 30 184C38 180 36 170 29 170"/>' +
+          '<path class="bd-can__stem" d="M66 160C82 138 112 136 120 154C125 166 114 174 107 166"/>' +
+          leaf(80, 120, 16, 86, 40) + leaf(108, 62, 142, 0, 40) + leaf(92, 100, 160, 90, 36) +
+          star(140, 186, 11) + '</g>';
+      }
+      var X0 = 60, Y0 = 80, W = 640, H = 400, GL = 34, PW = (W - GL) / 3;  // three faces + overlap
+      var cx = X0 + PW * 1.5, sx = X0 + PW * 2.5, bxc = X0 + PW / 2;
+      // Her logo files sit on a pale card; this lifts the card off so only the ink prints on the sleeve.
+      var inkOnly = '<defs><filter id="bdcan-ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -0.638 -2.146 -0.217 0 2.82"/></filter></defs>';
+      var h = inkOnly + '<rect class="bd-net__cut bd-can" x="' + X0 + '" y="' + Y0 + '" width="' + W + '" height="' + H + '"/>' +
+        '<rect class="bd-net__glue" x="' + (X0 + W - GL) + '" y="' + Y0 + '" width="' + GL + '" height="' + H + '"/>' +
+        '<path class="bd-net__fold" d="M' + (X0 + PW) + ' ' + Y0 + 'V' + (Y0 + H) + 'M' + (X0 + PW * 2) + ' ' + Y0 + 'V' + (Y0 + H) + '"/>' +
+        // front: the wordmark, the line, the vine
+        image(b, pk.front, cx - 92, Y0 + 26, 184, 122).replace('<image ', '<image class="bd-can__mark" filter="url(#bdcan-ink)" ') +
+        vine(cx - 74, Y0 + 162, 1.0) +
+        // back: the monogram and the line again, small
+        (pk.back ? image(b, pk.back, bxc - 50, Y0 + 70, 100, 130).replace('<image ', '<image class="bd-can__mark" filter="url(#bdcan-ink)" ') : '') +
+        '<text class="bd-can__line" x="' + bxc + '" y="' + (Y0 + 240) + '" text-anchor="middle">SPARKLING WATER</text>' +
+        star(bxc, Y0 + 290, 9) +
+        // side: one small leaf sprig and the barcode
+        '<g transform="translate(' + (sx - 30) + ' ' + (Y0 + 60) + ') scale(0.4)">' + leaf(80, 150, 40, 40, 24) + leaf(80, 150, 140, 70, 22) + '<path class="bd-can__stem" d="M80 150C78 170 74 190 70 210"/></g>' +
+        '<g class="bd-net__bars">' + [0, 3, 5, 9, 11, 14, 18, 20, 23, 27, 29, 32].map(function (v, k) { return '<rect x="' + (sx - 44 + v * 2.6).toFixed(1) + '" y="' + (Y0 + H - 108) + '" width="' + (k % 3 ? 2 : 4) + '" height="56"/>'; }).join('') + '</g>' +
+        label(bxc, Y0 - 22, 'back', 'middle') + label(cx, Y0 - 22, 'front', 'middle') + label(sx, Y0 - 22, 'side', 'middle') + label(X0 + W - GL / 2, Y0 - 22, 'overlap', 'middle') +
+        label(cx, Y0 + H + 36, 'wraps once round the can', 'middle');
+      return '<svg class="bd-net" viewBox="0 0 760 530" role="img" aria-label="The Velvet Vine can label opened flat: on the front the wordmark, SPARKLING WATER and the purple vine with three leaves and a sparkle; the monogram on the back; a barcode on the side; and the overlap.">' + h + '</svg>';
     }
     if (pk.type === 'box') {
       // A takeout carton: four walls in a row, flaps above and below, a glue tab.
@@ -326,12 +363,11 @@
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
   var ASIDE = {
     book: { idea: 'where it started', logo: 'and its proportions', colour: 'the brand’s own names', pack: 'opened flat' },
-    signal: { idea: '// the brief, in one line', logo: '// final mark + rejected builds', colour: '// sampled from the work', drop: '// six pieces, one identity', pack: '// opened flat', signal: '// lose it, find it again' },
+    signal: { idea: '// the brief, in one line', logo: '// the final mark', colour: '// sampled from the work', drop: '// six pieces, one identity', pack: '// opened flat', signal: '// lose it, find it again' },
     menu: { menu: 'the identity, served', logo: 'the house mark', colour: 'three, no more', pack: 'opened flat' },
-    field: { idea: 'where the trail starts', logo: 'and the marks left behind', colour: 'gold on forest', pack: 'opened flat' },
-    play: { idea: 'where it started', mascot: 'say hello', logo: 'and the ones that didn’t make it', colour: 'sunny and soft', pack: 'opened flat' }
+    field: { idea: 'where the trail starts', logo: 'the final mark', colour: 'gold on forest', pack: 'opened flat' },
+    play: { idea: 'where it started', mascot: 'say hello', logo: 'the final mark', colour: 'sunny and soft', pack: 'opened flat' }
   };
-  var TRIED = { book: 'Studies', signal: 'Rejected builds', menu: 'Tried, then left out', field: 'Marks left behind', play: 'The ones that didn’t make it' };
   function sid(b, part) { return 'bd-' + b.slug + '-' + part; }
   function nameOf(pg, part, b) {
     if (part === 'pack') { var kit = kitOf(b); return (pg.names && pg.names.pack) || (kit.pack && kit.pack.heading) || DEFAULT_NAMES.pack; }
@@ -424,8 +460,9 @@
         return '<figure class="bd-book__page">' + zoom(b, i) + '<figcaption><span>' + pad(j + 1) + '</span>' + esc((function (c) { return c.charAt(0).toUpperCase() + c.slice(1); })(i.caption.replace(/^Brand book:?\s*/i, '') || 'Cover')) + '</figcaption></figure>';
       }).join('') + '</div>' +
       '<div class="bd-book__nav"><button type="button" class="bd-book__btn" data-bd-page="-1" aria-label="Previous page">' + BACK + '</button>' +
-        '<p class="bd-book__count" aria-live="polite"><span data-bd-page-n>1</span> / ' + pages.length + '</p>' +
-        '<button type="button" class="bd-book__btn" data-bd-page="1" aria-label="Next page">' + ARROW + '</button></div></div>');
+        '<p class="bd-book__count" aria-live="off"><span data-bd-page-n>1</span> / ' + pages.length + '<span class="bd-book__time" aria-hidden="true"><i></i></span></p>' +
+        '<button type="button" class="bd-book__btn" data-bd-page="1" aria-label="Next page">' + ARROW + '</button>' +
+        '<button type="button" class="bd-book__btn bd-book__play" data-bd-play aria-label="Pause the pages">' + PAUSE + PLAY + '</button></div></div>');
   };
 
   // STATIC.: the wordmark comes through the static.
@@ -479,7 +516,7 @@
   };
 
   PART.logo = function (b, kit, pg, n) {
-    var prim = (b.logo && b.logo.primary) || [], ex = (b.logo && b.logo.explorations) || [];
+    var prim = (b.logo && b.logo.primary) || [];
     var main = prim[0], opt = pg.logo || {};
     var inner = head(b, pg, 'logo', n);
     if (main) {
@@ -488,7 +525,7 @@
         '<figure class="bd-logo__main' + (opt.grid ? '' : ' is-plain') + '" data-bd-construct>' +
           '<div class="bd-logo__stage"><div class="bd-logo__frame" style="aspect-ratio:' + (main.width + Math.round(m * 0.32)) + '/' + (main.height + Math.round(m * 0.32)) +
             ';--pad:' + (m * 0.16 / (main.width + m * 0.32) * 100).toFixed(2) + '%;--padY:' + (m * 0.16 / (main.height + m * 0.32) * 100).toFixed(2) + '%">' +
-            img(b, main) + (opt.grid ? constructSVG(main) : '') + '</div></div>' +
+            img(b, main) + (opt.grid ? constructSVG(main) : '') + MADE + '</div></div>' +
           '<figcaption><span>' + esc(main.caption) + '</span>' + (opt.grid ? '<button type="button" class="bd-toggle" data-bd-grid aria-pressed="true">Construction grid</button>' : '') + '</figcaption>' +
         '</figure>' +
         (prim[1] ? '<figure class="bd-logo__second">' + zoom(b, prim[1]) + '<figcaption>' + esc(prim[1].caption) + '</figcaption></figure>' : '') +
@@ -498,9 +535,6 @@
         return '<figure class="bd-sizes__item bd-sizes__item--' + j + '"><div>' + img(b, prim[1] && j === 2 ? prim[1] : main, { decorative: true }) + '</div><figcaption>' + s + '</figcaption></figure>';
       }).join('') + '</div>';
     }
-    if (ex.length) inner += '<div class="bd-tried bd-rise"><h4 class="bd-h4">' + esc(TRIED[pg.look] || 'Marks that didn’t make it') + '</h4><ul class="bd-tried__list">' + ex.map(function (i, j) {
-      return '<li style="--j:' + j + '">' + zoom(b, i) + '<span class="bd-tried__cap">' + (pg.look === 'signal' ? 'BUILD_' + pad(j + 1) + ' · ' : '') + esc(i.caption) + '</span></li>';
-    }).join('') + '</ul></div>';
     return sec(b, pg, 'logo', inner);
   };
 
@@ -577,7 +611,7 @@
     return sec(b, pg, 'pack', head(b, pg, 'pack', n) + '<p class="bd-lead bd-rise">' + rich(kit.pack.text) + '</p>' +
       '<div class="bd-pack bd-rise"><figure class="bd-mat">' + netSVG(b) +
         '<figcaption><span class="bd-legend bd-legend--cut">cut</span>' +
-          (t === 'wrap' || t === 'box' ? '<span class="bd-legend bd-legend--fold">fold</span><span class="bd-legend bd-legend--glue">glue</span>' : '<span class="bd-legend bd-legend--kiss">' + (t === 'stickers' ? 'kiss cut' : 'hole for the string') + '</span>') +
+          (t === 'wrap' || t === 'box' ? '<span class="bd-legend bd-legend--fold">' + (t === 'wrap' ? 'panel edge' : 'fold') + '</span><span class="bd-legend bd-legend--glue">glue</span>' : '<span class="bd-legend bd-legend--kiss">' + (t === 'stickers' ? 'kiss cut' : 'hole for the string') + '</span>') +
           '<span class="bd-drawn bd-drawn--inline">Drawn for this page</span></figcaption></figure>' +
         '<div class="bd-pack__real">' + (kit.pack.photos || []).map(function (s, j) {
           var i = find(b, s); return i ? '<figure style="--j:' + j + '">' + zoom(b, i) + '<figcaption>' + esc(j ? 'Up close' : 'The real thing') + '</figcaption></figure>' : '';
@@ -759,12 +793,51 @@
         Array.prototype.forEach.call(pages, function (pgEl, j) { var c = pgEl.offsetLeft + pgEl.offsetWidth / 2; if (Math.abs(c - mid) < gap) { gap = Math.abs(c - mid); best = j; } });
         return best;
       }
-      on(track, 'scroll', function () { count.textContent = String(current() + 1); }, { passive: true });
+      function go(j) {
+        var el = pages[j];
+        steering = true; clearTimeout(steerT); steerT = setTimeout(function () { steering = false; }, 900);
+        track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
+
+      // The pages turn by themselves: a thin line fills under the count, and
+      // when it is full the next page comes in (after the last, back to the
+      // cover). Keyboard focus, touch or the book leaving the screen holds it;
+      // the button stops it for good. Reduced motion starts it stopped.
+      var bar = bk.querySelector('.bd-book__time i'), play = bk.querySelector('[data-bd-play]');
+      var steering = false, steerT = 0, holds = {};
+      function restart() { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      function hold(why, on2) {
+        if (on2) holds[why] = true; else delete holds[why];
+        bk.classList.toggle('is-held', Object.keys(holds).length > 0);
+      }
+      function setPlaying(yes) {
+        bk.classList.toggle('is-stopped', !yes);
+        play.setAttribute('aria-label', yes ? 'Pause the pages' : 'Play the pages');
+        count.parentNode.setAttribute('aria-live', yes ? 'off' : 'polite');
+        if (yes) restart();
+      }
+      setPlaying(!reduce);
+      on(bar, 'animationend', function () { go((current() + 1) % pages.length); restart(); });
+      on(play, 'click', function () { setPlaying(bk.classList.contains('is-stopped')); });
+      on(bk, 'focusin', function () { hold('focus', true); });
+      on(bk, 'focusout', function (e) { if (!bk.contains(e.relatedTarget)) hold('focus', false); });
+      on(track, 'touchstart', function () { hold('touch', true); }, { passive: true });
+      on(track, 'touchend', function () { later(function () { hold('touch', false); restart(); }, 2500); }, { passive: true });
+      if ('IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (es) { hold('away', !es[0].isIntersecting); if (es[0].isIntersecting) restart(); }, { threshold: 0.35 });
+        seen.observe(track);
+        cleanups.push(function () { seen.disconnect(); });
+      }
+      cleanups.push(function () { clearTimeout(steerT); });
+
+      on(track, 'scroll', function () {
+        count.textContent = String(current() + 1);
+        if (!steering) restart(); // a page turned by hand gets its full time
+      }, { passive: true });
       Array.prototype.forEach.call(bk.querySelectorAll('[data-bd-page]'), function (btn) {
         on(btn, 'click', function () {
-          var j = Math.max(0, Math.min(pages.length - 1, current() + Number(btn.getAttribute('data-bd-page'))));
-          var el = pages[j];
-          track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+          go(Math.max(0, Math.min(pages.length - 1, current() + Number(btn.getAttribute('data-bd-page')))));
+          restart();
         });
       });
     });

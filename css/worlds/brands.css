@@ -153,7 +153,19 @@
 .bd-drawn::before { content: ""; width: 18px; height: 0; border-top: 1.5px dashed currentColor; }
 .bd-drawn--inline { margin: 0 0 0 auto !important; }
 
-.bd-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; overflow: hidden; }
+.bd-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; overflow: hidden; }
+/* Made in Illustrator and Photoshop: the two app marks at the bottom of her images */
+.bd-made { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: flex; gap: 4px; padding: 4px; border-radius: 9px; background: rgba(255, 255, 255, 0.82); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.bd-made b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font-family: var(--font-body); font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; }
+.bd-made__ai { background: #330000; color: #FF9A00; }
+.bd-made__ps { background: #001E36; color: #31A8FF; }
+.bd-logo__frame > .bd-made { left: var(--pad); bottom: var(--padY); margin: 10px; }
+.bd-drop__pic .bd-made { display: none; } /* thumbnails too small to carry it; the full image opens with the rest */
+.bd-logo__second .bd-made { left: calc(clamp(14px, 2vw, 24px) + 8px); bottom: calc(clamp(14px, 2vw, 24px) + 8px); }
+@media (max-width: 700px) {
+  .bd-made { left: 6px; bottom: 6px; padding: 3px; gap: 3px; border-radius: 7px; }
+  .bd-made b { width: 18px; height: 18px; font-size: 9.5px; border-radius: 4.5px; }
+}
 .bd-zoom img { display: block; width: 100%; height: auto; transition: transform 700ms var(--bd-ease); }
 @media (hover: hover) and (pointer: fine) { .bd-zoom:hover img { transform: scale(1.03); } }
 .bd-zoom:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
@@ -409,6 +421,13 @@
 .bd-net__line { fill: var(--b-ink); font-family: var(--b-head); font-size: 22px; }
 .bd-net__line--big { font-size: 40px; font-weight: var(--b-head-w); font-stretch: var(--b-head-stretch); text-transform: var(--b-head-case); letter-spacing: var(--b-head-track); }
 .bd-net__bars rect { fill: var(--b-ink); }
+/* Velvet Vine can sleeve, drawn from her can photo */
+.bd-can { fill: #EFE9DF; }
+
+.bd-can__leaf, .bd-can__star { fill: var(--b-ink); }
+.bd-can__rib { fill: none; stroke: #EFE9DF; stroke-width: 1.2; stroke-linecap: round; opacity: 0.7; }
+.bd-can__stem { fill: none; stroke: var(--b-ink); stroke-width: 3.2; stroke-linecap: round; }
+.bd-can__line { fill: color-mix(in srgb, var(--b-ink) 70%, #8A967A); font-family: var(--font-body); font-size: 11px; letter-spacing: 0.24em; }
 .bd-net__sym { color: var(--b-accent); --b-sw: 2; }
 .bd-net__sym--ink { color: var(--b-ink); }
 .bd-net__sym--big { color: var(--b-accent); --b-sw: 2.2; }
@@ -533,7 +552,18 @@
 .bd-book__btn { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 40%, transparent); cursor: pointer; transition: background-color 200ms ease; }
 .bd-book__btn:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
 .bd-book__btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-.bd-book__count { min-width: 4ch; font-family: var(--b-head); font-size: 1.125rem; text-align: center; font-variant-numeric: tabular-nums; }
+.bd-book__count { position: relative; min-width: 5ch; font-family: var(--b-head); font-size: 1.125rem; text-align: center; font-variant-numeric: tabular-nums; }
+/* The pages turn by themselves: this line fills, then the next page comes in */
+.bd-book { --bd-dwell: 5s; }
+.bd-book__time { position: absolute; left: 0; right: 0; bottom: -8px; height: 1px; background: color-mix(in srgb, var(--fg) 18%, transparent); overflow: hidden; }
+.bd-book__time i { display: block; height: 100%; background: var(--acc); transform: scaleX(0); transform-origin: left; animation: bd-book-time var(--bd-dwell) linear forwards; }
+.bd-book.is-held .bd-book__time i { animation-play-state: paused; }
+.bd-book.is-stopped .bd-book__time i { animation: none; transform: scaleX(0); }
+@keyframes bd-book-time { to { transform: scaleX(1); } }
+.bd-book__play { margin-left: 6px; }
+.bd-book__play .bd-book__ico-play { fill: currentColor; stroke: none; }
+.bd-book__play .bd-book__ico-play, .bd-book.is-stopped .bd-book__play .bd-book__ico-pause { display: none; }
+.bd-book.is-stopped .bd-book__play .bd-book__ico-play { display: block; }
 .bd-strips { display: flex; height: clamp(300px, 34vw, 420px); }
 .bd-strips__one { min-width: 132px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 16px; background: var(--c); color: var(--on); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent); }
 .bd-strips__name { writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-start; font-family: var(--b-head); font-size: clamp(1.5rem, 1.1rem + 1vw, 2.25rem); }

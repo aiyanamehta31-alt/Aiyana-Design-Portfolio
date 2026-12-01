@@ -4,6 +4,21 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-01 · Branding: no "rejected builds", and Ai/Ps marks on her images
+
+- Took out the second row of logos in the logo part on **all five brands**. It was labelled "Rejected builds" (STATIC.), "Studies", "Tried, then left out", "Marks left behind" and "The ones that didn't make it". Aiyana: "those are not the rejected builds. remove that part". The images stay in the data (`logo.explorations`) but aren't shown. The STATIC., Meridian and Pebble logo asides no longer mention them.
+- Each of her images and posters now has two small app marks at the bottom-left, Illustrator (Ai) and Photoshop (Ps), because she made them "with the help of illustrator and some photoshop". They are on all five brand pages, including the final logo. They are left off anything drawn for this page and off the tiny STATIC. drop thumbnails, where they would cover the picture. Code is `.bd-made` in `css/worlds/brands.css` and `MADE` in `js/worlds/brands.js`.
+- Each brand's facts list says "Tools: Adobe Illustrator, with some Photoshop" instead of the [NEEDS] gap.
+- `case-study.js?v=32`. Checked at 1440×900 and 375×812, with no sideways scroll.
+
+## 2026-12-01 · Velvet Vine: the brand book turns itself, the can matches the real can
+
+- **Brand book:** every 5 seconds the next page slides in, and after the last one it goes back to the cover. A thin line under the "2 / 5" count fills while it waits. It holds while the keyboard is inside it, while a finger is on it, or when it's off screen. A page turned by hand gets its full 5 seconds. A pause/play button sits next to the arrows. With reduced motion it starts paused. While playing the count is not read aloud, and when paused it is. Code is in `js/worlds/brands.js` (book part and mount) and `css/worlds/brands.css` (`.bd-book__time`, `.bd-book__play`).
+- **The can opened flat:** redrawn from Aiyana's can photo (`vv-slide-4-packaging.webp`, `can-label.webp`). It is a cream sleeve shaped like a slim can. On the front are her wordmark and "sparkling water" with the big fig-purple vine: three leaves, two curls and a sparkle. Her monogram is on the back, with a sprig and barcode on the side. The pale card behind her logo files is filtered out, so only the ink prints. Removed the invented flavour list (Wild Fig / Garden Sage / Velvet Rose) and the row of sage sprouts. The dashed line on the wrap now says "panel edge", not "fold".
+- Asked by Aiyana: "make this brand book part automatically scroll" and "this is not the can packaging, refer to the actual can packaging".
+- `case-study.js?v=31`. Checked at 1440×900 and 375×812, with no sideways scroll.
+- Still needed: what is really printed on the back and side of the can, if anything. Right now they are drawn for this page.
+
 ## 2026-11-26 · Maggi card: the pack turning on a dark stage
 
 - The Maggi card on the homepage (Selected work and All projects) no longer shows the yellow poster crop. Like Nexo, Branding and Wiglet it sits on a dark stage: Aiyana's final Nouilles Masala pack as a 3D box built in HTML/CSS (`.project-card__media--pack`, `.minipack` in `css/style.css`), turning slowly to show the front, side, back (cooking steps, nutrition table) and other side. Every face is her own artwork: `pack-front.webp` and crops of `dieline.webp` by background position, so no new image files. `style.css?v=18`.

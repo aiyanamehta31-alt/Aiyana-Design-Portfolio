@@ -42,7 +42,7 @@ window.BRANDS['static'] = {
   facts: [
     { label: 'Category', value: 'Streetwear' },
     { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
-    { label: 'Tools and credits', value: '[NEEDS FROM AIYANA: what made the logo, the mockups and the campaign photo]' }
+    { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
   logo: {

@@ -4,6 +4,10 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-23 · The locker poster is her pixel portrait
+
+- `assets/images/skills/portrait-pixel.png`: her headshot, cropped to the poster, shrunk to 48 × 57 pixels in 28 colours. The pale wall behind her is darkened so the gold halo stands out. The gap marker is gone from `js/skills-data.js`.
+
 ## 2026-12-23 · Light mode, About from the resume, pencil sketches
 
 - **Light and black, everywhere.** A sun and moon switch sits at the top right of the hero bar, the top bar, and every project sheet's bar. All three stay in step.

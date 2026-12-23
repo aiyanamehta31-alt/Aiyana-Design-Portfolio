@@ -28,7 +28,7 @@
        screen      video: 'clip.mp4' (muted loop); poster: still frame
    ===================================================================== */
 window.SKILLS_LOCKER = {
-  portrait: '',   // [NEEDS FROM AIYANA: assets/images/skills/portrait-pixel.png]
+  portrait: 'assets/images/skills/portrait-pixel.png',   // her headshot, pixelated 48 × 57 in 28 colours, the pale wall behind her darkened
   title: 'Designer',
   notes: {
     about: 'a designer with a marketer’s brain.',   // her call: "two short lines, u decide" (Dec 2025)

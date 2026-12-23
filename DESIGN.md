@@ -25,6 +25,21 @@ I'm Aiyana, a design student building my portfolio for summer design internships
 - All colours, fonts, spacing, and animation timings are CSS variables at the top of `style.css`.
 - Animate with GPU-friendly properties only: translate, rotate, scale, opacity.
 
+## Light mode (since 2026-12-23)
+
+The site is black by default. A **sun and moon switch** (`.theme-switch`, from `js/theme.js`) at the top right of the hero bar, the top bar and every project sheet turns it white and bright, and back. The knob sits under the one in use. The choice is remembered, and the new theme opens as a circle from the switch.
+
+| Role | Light | Black |
+| --- | --- | --- |
+| Page | `#F7F7F4` | `#000000` |
+| Primary text | `#141414` | `#EDEDED` |
+| Secondary text | `#4A4A47` | `#9A9A9A` |
+| Muted | `#5F5F5B` | `#7A7A7A` |
+| Amber | `#8A5A14` (5.6:1) | `#E2B877` |
+
+- Everything lives in `css/theme.css`, as `html[data-theme="light"]` overrides. Hairlines use `rgba(var(--edge), a)`, so they flip by themselves.
+- Brand pages, Nexo, Maggi and Wiglet keep their own colours in both modes. The homepage, the Branding shelf, Skills and Codes follow the switch.
+
 ## Palette: one black world (do not add other colours)
 
 | Role | Hex | Use |
@@ -35,7 +50,7 @@ I'm Aiyana, a design student building my portfolio for summer design internships
 | Muted | `#7A7A7A` | Labels and quiet notes (4.6:1; the brief's `#6B6B6B` is only 3.7:1) |
 | Amber | `#E2B877` | Links, focus, active states (11.3:1) |
 
-- No light or beige sections on the homepage, and no colour blocks or hard cuts: sections are separated by space alone.
+- In either mode, one ground colour runs top to bottom: no contrasting sections, colour blocks or hard cuts. Sections are separated by space alone.
 - No film grain: the black is one continuous `#000` from the hero down.
 - **The hero** keeps its own black stage and type (`--hero-*` tokens).
 - **Frosted widgets** (About) sit over a photo, so inside them the greys are lighter (`#BDBDBD`, `#ADADAD`) and the glass denser (`rgba(16,16,18,0.72)`), which keeps AA (5.5:1 and 4.6:1 on the brightest wallpaper).
@@ -163,10 +178,10 @@ Code: `index.html` (section `.about`), `css/style.css` ("About: Aiyana's desktop
 
 - A large frosted window of my own design (no operating-system look): a bar with "Aiyana's desktop" and a **Straighten up** button, the storm-sea wallpaper, and a dock along the bottom.
 - Frosted glass widgets that can be dragged by their bar, or moved with the arrow keys from their grip button (Shift for bigger steps). **Straighten up** glides them back to their places.
-  - **Hi, I'm Aiyana:** a short bio and a photo slot.
-  - **Where I've been:** education and experience as calendar-style entries.
-  - **Toolbox:** my tools as generic app icons (never brand logos).
-  - **Away from the desk:** a photo stack; click to shuffle.
+  - **Hi, I'm Aiyana:** her photo and a short bio from her resume.
+  - **Where I've been:** education and experience as calendar-style entries (from her resume).
+  - **Toolbox:** my tools as generic app icons (never brand logos), Canva included.
+  - (The "Away from the desk" photo stack was removed on 2026-12-23, at her request.)
   - **Storm mixer:** Rain, Sea and Thunder sliders over a live Web Audio soundscape (filtered noise for rain, slow swells for the sea, occasional low rumbles; no audio files). Nothing plays until **Play**; a clear **Mute**. The wallpaper reacts: rain streaks on the glass, the sea darkens, a soft flash for thunder.
   - A small **Wiglet blob** in the corner that blinks and squishes on hover (an easter egg).
 - The dock brings each widget forward; **Resume** downloads the PDF.
@@ -253,6 +268,7 @@ New story blocks for it: `loop`, `pipeline`, `fixes`, `widget` (a live piece reg
   - **Pebble & Co. · play** (a sunny playroom): numbers in coral pebbles, Caveat asides, 26px corners; a sky-blue opening card with clouds and the mascot peeking from behind a taped photo; **Meet the pebble** (the mascot redrawn in code: it blinks, watches the pointer and waves when clicked, beside her original drawing); colour as pebble-shaped stones.
   - Shared underneath (each dressed in its look): the logo (with a construction grid and clear space on Velvet Vine, KOMA and Meridian), type with a live tester, brand elements (symbols that draw in, a pattern with a colourway switch, stickers or seals or patches, a watermark), packaging opened flat on a cutting mat beside her photos, in the world, final designs, looking back, and the next brand as its own cover.
 - **The logo part shows only the final mark** (and its second version). The other marks in `logo.explorations` are never shown as "rejected", "studies" or "left out": Aiyana said on 2026-12-01 they are not rejected builds. The data stays; the part is gone from all five brands.
+- **Sketches (2026-12-23):** she has no real sketches, so each brand has two pencil sketchbook pages drawn in code (`PART.sketch`): the name tried three ways, coloured-pencil swatches, the marks as thumbnails. They are labelled "Drawn for this page" and never claimed as hers.
 - **Made in Illustrator and Photoshop:** each of her images and posters carries two small app marks (Ai and Ps) at the bottom-left (`.bd-made`, added by `zoom()` and on the final logo). Nothing drawn for this page gets them, and neither do the tiny drop thumbnails. Every brand's facts list says "Tools: Adobe Illustrator, with some Photoshop".
 - **Velvet Vine extras (2026-12-01):** the brand book turns its own pages every 5 s, with a fill line, pause/play, holds on focus, touch and off screen, and starts paused with reduced motion. The can opened flat is drawn from her real can: a cream sleeve, wordmark, and the big fig-purple vine.
 - **Honesty:** everything drawn in code (symbols, patterns, stickers, construction grid, dielines, the mascot and vine redrawn from her illustrations, colour balance) says so. Sticker words and the menu, drop and mascot notes come only from her own work. The web fonts are the closest free match to each brand's lettering. Gaps stay [NEEDS FROM AIYANA].

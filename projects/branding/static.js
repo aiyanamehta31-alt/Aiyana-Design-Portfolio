@@ -41,7 +41,7 @@ window.BRANDS['static'] = {
     alt: 'The chrome STATIC. wordmark, glitched, over a cloud of green pixel noise on black, with small pink interface marks in the corners.' },
   facts: [
     { label: 'Category', value: 'Streetwear' },
-    { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
+    { label: 'Context', value: 'Self-initiated, 2025. A solo project: I did all of it, from the first idea to the final designs.' },
     { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
@@ -93,7 +93,7 @@ window.BRANDS['static'] = {
   ],
 
   reflection: [
-    { title: 'What I learned', text: '[NEEDS FROM AIYANA: one line]' },
-    { title: 'What I’d do next', text: '[NEEDS FROM AIYANA: one line]' }
+    { title: 'What I learned', text: 'A loud brand can still be consistent: a few fixed rules, the blocky wordmark, the S. monogram and the acid green, hold all the noise together.' },
+    { title: 'What I’d do next', text: 'Print a small run of tees and stickers to see how the chrome and acid green hold up off the screen.' }   // written for her at her request (Dec 2025)
   ]
 };

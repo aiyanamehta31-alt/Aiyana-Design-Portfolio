@@ -4,8 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Aiyana Mehta · Design portfolio</title>
-  <!-- PLACEHOLDER: refine this one-line description of you -->
-  <meta name="description" content="Aiyana Mehta is a design student who designs journeys, not just screens. Portfolio of UX, service and visual design work." />
+  <meta name="description" content="Aiyana Mehta is a Bachelor of Design student at FLAME University, Pune, with a minor in Marketing. Brand identity, packaging, product design and creative coding." />
   <meta name="theme-color" content="#000000" />
 
   <!-- Fonts: Geist + Geist Mono (hero), Funnel Display + Funnel Sans (rest of the page) taste-skill-ignore -->
@@ -13,9 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,400..700;1,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Caveat:wght@500;700&display=swap" rel="stylesheet" /><!-- taste-skill-ignore: Geist Mono requested for the hero labels -->
 
-  <link rel="stylesheet" href="css/style.css?v=18" />
+  <link rel="stylesheet" href="css/style.css?v=20" />
   <link rel="stylesheet" href="css/case-study.css?v=9" />
-  <link rel="stylesheet" href="css/skills.css?v=2" />
+  <link rel="stylesheet" href="css/skills.css?v=3" />
+  <link rel="stylesheet" href="css/theme.css?v=3" />
 
   <!-- Hide reveal-on-scroll elements only when motion is allowed.
        js/main.js removes this class straight away if GSAP failed to load. -->
@@ -23,6 +23,11 @@
     (function () {
       var root = document.documentElement;
       root.classList.add('js');
+      // Light or black, as chosen last time (js/theme.js keeps it); black by default
+      var theme = 'dark';
+      try { if (localStorage.getItem('aiyana-theme') === 'light') theme = 'light'; } catch (e) {}
+      root.setAttribute('data-theme', theme);
+      if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F7F7F4');
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         root.classList.add('motion-ok');
         setTimeout(function () { if (!window.gsap) root.classList.remove('motion-ok'); }, 2500);
@@ -55,6 +60,7 @@
         <li><a class="line-link" href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <span data-theme-slot></span>
   </header>
 
   <main id="main" tabindex="-1">
@@ -85,6 +91,9 @@
           </ul>
         </nav>
 
+        <!-- Sun = light, moon = black (js/theme.js fills this in) -->
+        <span data-theme-slot></span>
+
         <!-- Phones: one MENU button opens the same links -->
         <button class="hero-menu" type="button" aria-expanded="false" aria-controls="hero-menu-panel">Menu</button>
         <ul class="hero-menu__panel" id="hero-menu-panel" hidden>
@@ -103,10 +112,9 @@
         <p class="hero-copy__text">A design student who designs journeys, not just screens. Fun on the outside, focused underneath.</p>
       </div>
 
-      <!-- PLACEHOLDER: your real email -->
       <p class="hero-talk">
         <span class="hero-talk__label">Let's talk</span>
-        <a class="hero-talk__email" href="mailto:hello@example.com">hello@example.com</a>
+        <a class="hero-talk__email" href="mailto:aiyanamehta31@gmail.com">aiyanamehta31@gmail.com</a>
       </p>
 
       <a class="hero-explore" href="#hi">
@@ -132,7 +140,7 @@
         <ul class="intro__what" aria-label="What I work on" data-reveal>
           <li>Brand identity</li><li>Packaging</li><li>Product design</li><li>Research</li><li>Creative coding</li><li>Agentic AI</li>
         </ul>
-        <p class="intro__meta" data-reveal><mark class="needs">[NEEDS FROM AIYANA: school, course and year]</mark></p>
+        <p class="intro__meta" data-reveal>Bachelor of Design, FLAME University, Pune · Design major, Marketing minor · 2024–2028</p>
       </div>
     </section>
 
@@ -180,7 +188,7 @@
           <div class="project-card__body">
             <p class="project-card__meta"><span>Brand identity</span><span>Five brands</span></p>
             <h3 class="project-card__title"><a href="#project/branding" data-project="branding">Branding</a></h3>
-            <p class="project-card__desc">Five identities, from the marks that didn’t make it to the brand out in the world: Velvet Vine, STATIC., KOMA, Meridian and Pebble &amp; Co.</p>
+            <p class="project-card__desc">Five identities, from the first pencil sketch to the brand out in the world: Velvet Vine, STATIC., KOMA, Meridian and Pebble &amp; Co.</p>
             <ul class="project-card__tags"><li>Logo</li><li>Colour</li><li>Packaging</li></ul>
           </div>
         </article>
@@ -363,9 +371,8 @@
                 <button type="button" class="widget__grip" data-grip aria-label="Move Hi, I'm Aiyana. Use the arrow keys."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="4" r="1.2"/><circle cx="11" cy="4" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="11" cy="12" r="1.2"/></svg></button>
               </header>
               <div class="widget__body hi">
-                <!-- PLACEHOLDER: a small photo of Aiyana -->
-                <div class="hi__photo" role="img" aria-label="Placeholder for a photo of Aiyana">A</div>
-                <p><mark class="needs">[NEEDS FROM AIYANA: a short bio, two or three sentences]</mark></p>
+                <img class="hi__photo" src="assets/images/about/aiyana.webp" width="480" height="448" loading="lazy" alt="Aiyana Mehta, smiling, in a black blazer" />
+                <p>I’m studying for a Bachelor of Design at FLAME University in Pune, with a minor in Marketing. I build brands, packaging and products, and I like pairing a designer’s eye with a marketer’s sense of what people actually pick up. Alongside my degree I’ve led sales at a gifting expo, run in-store pop-ups and designed for causes I care about.</p>
               </div>
             </article>
 
@@ -375,11 +382,13 @@
                 <h3 class="widget__title" id="w-been-title">Where I've been</h3>
                 <button type="button" class="widget__grip" data-grip aria-label="Move Where I've been. Use the arrow keys."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="4" r="1.2"/><circle cx="11" cy="4" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="11" cy="12" r="1.2"/></svg></button>
               </header>
-              <!-- PLACEHOLDER: education and experience, newest first -->
+              <!-- Education and experience, newest first, from her resume (Dec 2025) -->
               <ul class="widget__body been">
-                <li><span class="been__date"><span>[Mon]</span><strong>[Year]</strong></span><span class="been__what"><strong>[NEEDS FROM AIYANA: degree or role]</strong><span>[School or company]</span></span></li>
-                <li><span class="been__date"><span>[Mon]</span><strong>[Year]</strong></span><span class="been__what"><strong>[NEEDS FROM AIYANA: degree or role]</strong><span>[School or company]</span></span></li>
-                <li><span class="been__date"><span>[Mon]</span><strong>[Year]</strong></span><span class="been__what"><strong>[NEEDS FROM AIYANA: degree or role]</strong><span>[School or company]</span></span></li>
+                <li><span class="been__date"><span>May</span><strong>2025</strong></span><span class="been__what"><strong>Sales and PR Manager</strong><span>Nutovia</span></span></li>
+                <li><span class="been__date"><span>Sep</span><strong>2024</strong></span><span class="been__what"><strong>Creative and Concept Development Intern</strong><span>Rising Energie</span></span></li>
+                <li><span class="been__date"><span>Since</span><strong>2024</strong></span><span class="been__what"><strong>Bachelor of Design</strong><span>FLAME University, Pune</span></span></li>
+                <li><span class="been__date"><span>Nov</span><strong>2023</strong></span><span class="been__what"><strong>Design Head</strong><span>Girl Up Jaipur</span></span></li>
+                <li><span class="been__date"><span>From</span><strong>2020</strong></span><span class="been__what"><strong>IGCSE and A-Levels</strong><span>Podar International School, Mumbai</span></span></li>
               </ul>
             </article>
 
@@ -389,7 +398,7 @@
                 <h3 class="widget__title" id="w-tools-title">Toolbox</h3>
                 <button type="button" class="widget__grip" data-grip aria-label="Move Toolbox. Use the arrow keys."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="4" r="1.2"/><circle cx="11" cy="4" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="11" cy="12" r="1.2"/></svg></button>
               </header>
-              <!-- PLACEHOLDER list: confirm the final tools. Icons are generic on purpose (no brand logos). -->
+              <!-- Her tools (confirmed Dec 2025). Icons are generic on purpose (no brand logos). -->
               <div class="widget__body">
                 <ul class="tools">
                   <li><span class="tools__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M13 13h7v7h-7z" /></svg></span>Figma</li>
@@ -397,29 +406,8 @@
                   <li><span class="tools__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l5 9-5 9-5-9z"/><circle cx="12" cy="12" r="1.6"/></svg></span>Illustrator</li>
                   <li><span class="tools__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M6.5 16l4-4.5 3 3 2-2 2.5 3.5"/><circle cx="15.5" cy="9" r="1.3"/></svg></span>Photoshop</li>
                   <li><span class="tools__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>VS Code</li>
-                  <li><span class="tools__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>[More]</li>
+                  <li><span class="tools__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M15 9.5a4 4 0 1 0 0 5"/></svg></span>Canva</li>
                 </ul>
-                <p class="widget__note"><mark class="needs">[NEEDS FROM AIYANA: the final list]</mark></p>
-              </div>
-            </article>
-
-            <!-- Widget: Away from the desk -->
-            <article class="widget widget--away" id="w-away" data-widget="away" aria-labelledby="w-away-title" tabindex="-1">
-              <header class="widget__bar">
-                <h3 class="widget__title" id="w-away-title">Away from the desk</h3>
-                <button type="button" class="widget__grip" data-grip aria-label="Move Away from the desk. Use the arrow keys."><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="4" r="1.2"/><circle cx="11" cy="4" r="1.2"/><circle cx="5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="11" cy="12" r="1.2"/></svg></button>
-              </header>
-              <div class="widget__body">
-                <!-- PLACEHOLDER photos: each <li> is one photo (swap the inner span for an <img>). The last one is on top. -->
-                <button type="button" class="stack" data-stack aria-label="Show the next photo">
-                  <ul class="stack__photos">
-                    <li class="stack__photo"><span class="stack__ph stack__ph--4">Photo 4</span></li>
-                    <li class="stack__photo"><span class="stack__ph stack__ph--3">Photo 3</span></li>
-                    <li class="stack__photo"><span class="stack__ph stack__ph--2">Photo 2</span></li>
-                    <li class="stack__photo"><span class="stack__ph stack__ph--1">Photo 1</span></li>
-                  </ul>
-                </button>
-                <p class="widget__note"><span data-stack-caption>1 of 4</span> · <mark class="needs">[NEEDS FROM AIYANA: photos]</mark></p>
               </div>
             </article>
 
@@ -460,10 +448,8 @@
             <button type="button" class="dock__icon" data-open="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/></svg><span>Hi</span></button>
             <button type="button" class="dock__icon" data-open="been"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Where I've been</span></button>
             <button type="button" class="dock__icon" data-open="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="11" rx="2.5"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M3.5 13h17"/></svg><span>Toolbox</span></button>
-            <button type="button" class="dock__icon" data-open="away"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="14" height="12" rx="2"/><path d="M7 3.5h12.5a1 1 0 0 1 1 1V15"/><path d="M5.5 15.5l3.5-4 2.5 2.5 2-1.5 2.5 3"/></svg><span>Away from the desk</span></button>
             <button type="button" class="dock__icon" data-open="storm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5a3.5 3.5 0 0 1 .5 7"/><path d="M12.5 13l-2 4h3l-2 4"/></svg><span>Storm mixer</span></button>
-            <!-- PLACEHOLDER: add assets/Aiyana-Mehta-Resume.pdf -->
-            <a class="dock__icon" href="assets/Aiyana-Mehta-Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M12.5 11v6M10 14.5l2.5 2.5 2.5-2.5"/></svg><span>Resume</span></a>
+                        <a class="dock__icon" href="assets/Aiyana-Mehta-Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M12.5 11v6M10 14.5l2.5 2.5 2.5-2.5"/></svg><span>Resume</span></a>
           </nav>
           <p class="sr-only" aria-live="polite" data-desk-live></p>
         </div>
@@ -480,12 +466,9 @@
         </header>
 
         <ul class="contact-rows">
-          <!-- PLACEHOLDER: your real email -->
-          <li data-reveal><a class="contact-row" href="mailto:hello@example.com"><span class="contact-row__kind">Email</span><span class="contact-row__value">hello@example.com</span><span class="contact-row__arrow" aria-hidden="true">→</span></a></li>
-          <!-- PLACEHOLDER: your LinkedIn URL -->
-          <li data-reveal><a class="contact-row" href="https://www.linkedin.com/" rel="noopener"><span class="contact-row__kind">LinkedIn</span><span class="contact-row__value">in/aiyana</span><span class="contact-row__arrow" aria-hidden="true">→</span></a></li>
-          <!-- PLACEHOLDER: add assets/Aiyana-Mehta-Resume.pdf -->
-          <li data-reveal id="resume" tabindex="-1"><a class="contact-row" href="assets/Aiyana-Mehta-Resume.pdf" download><span class="contact-row__kind">Resume</span><span class="contact-row__value">Download PDF</span><span class="contact-row__arrow" aria-hidden="true">↓</span></a></li>
+          <li data-reveal><a class="contact-row" href="mailto:aiyanamehta31@gmail.com"><span class="contact-row__kind">Email</span><span class="contact-row__value">aiyanamehta31@gmail.com</span><span class="contact-row__arrow" aria-hidden="true">→</span></a></li>
+          <li data-reveal><a class="contact-row" href="https://www.linkedin.com/in/aiyana-mehta-541928321/" target="_blank" rel="noopener"><span class="contact-row__kind">LinkedIn</span><span class="contact-row__value">in/aiyana-mehta</span><span class="contact-row__arrow" aria-hidden="true">→</span></a></li>
+                    <li data-reveal id="resume" tabindex="-1"><a class="contact-row" href="assets/Aiyana-Mehta-Resume.pdf" download><span class="contact-row__kind">Resume</span><span class="contact-row__value">Download PDF</span><span class="contact-row__arrow" aria-hidden="true">↓</span></a></li>
         </ul>
       </div>
     </section>
@@ -602,6 +585,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/theme.js?v=1" defer></script>
   <script src="js/main.js?v=13" defer></script>
   <!-- The homepage's own pieces: the colour smoke, the desktop, the storm mixer -->
   <script src="js/home/fluid.js?v=8" defer></script>
@@ -615,6 +599,6 @@
   <script src="js/home/locker.js?v=2" defer></script>
   <!-- Case studies: the glass sheet; each project's data loads on demand from projects/<slug>.js -->
   <script src="js/glider.js?v=1" defer></script>
-  <script src="js/case-study.js?v=32" defer></script>
+  <script src="js/case-study.js?v=35" defer></script>
 </body>
 </html>

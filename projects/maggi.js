@@ -34,7 +34,7 @@ window.CASE_STUDIES['maggi'] = {
       { label: 'Course', value: 'DESG261 Special Topics in Design, FLAME University' },
       { label: 'When', value: 'Semester 4, 2026' },
       { label: 'Team', value: 'Akshath Pissay, Aiyana Mehta, Divyanshi Jain, Sourajeet Das' },
-      { label: 'My role', value: '[NEEDS FROM AIYANA: the parts you made]' },
+      { label: 'My role', value: 'Most of the ideation was mine. Akshath and I split the making, and every output was made by the two of us equally.' },
       { label: 'Tools', value: 'Illustrator, Flora AI (Flux 2, Nano Banana 2, GPT Image 2), Claude, Manus' }
     ]
   },
@@ -265,8 +265,8 @@ window.CASE_STUDIES['maggi'] = {
             alt: 'The four of us in front of our Maggi display, holding a box and laughing.' }
         ] },
         { type: 'list', label: 'Looking back', items: [
-          { title: 'What I learned', text: '[NEEDS FROM AIYANA: one line, in your own words]' },
-          { title: 'What I’d do next', text: '[NEEDS FROM AIYANA: one line]' }
+          { title: 'What I learned', text: 'AI tools speed up the making, but the idea and the art direction still have to come from us.' },
+          { title: 'What I’d do next', text: 'Put the pack and posters in a real store aisle and watch what shoppers notice first.' }   // written for her at her request (Dec 2025)
         ] }
       ] }
   ],

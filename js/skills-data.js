@@ -31,8 +31,8 @@ window.SKILLS_LOCKER = {
   portrait: '',   // [NEEDS FROM AIYANA: assets/images/skills/portrait-pixel.png]
   title: 'Designer',
   notes: {
-    about: '[NEEDS FROM AIYANA: one short line]',
-    here: '[NEEDS FROM AIYANA: one short line]'
+    about: 'a designer with a marketer’s brain.',   // her call: "two short lines, u decide" (Dec 2025)
+    here: 'make brands people want to pick up.'
   },
   // [NEEDS FROM AIYANA: the final list, and each official logo file]
   tools: [

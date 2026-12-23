@@ -51,7 +51,7 @@ window.BRANDS['velvet-vine'] = {
     alt: 'The Velvet Vine brand guidelines book on a marble table, beside olive leaves.' },
   facts: [
     { label: 'Category', value: 'Beverage' },
-    { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
+    { label: 'Context', value: 'Self-initiated, 2025. A solo project: I did all of it, from the first idea to the final designs.' },
     { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
@@ -112,7 +112,7 @@ window.BRANDS['velvet-vine'] = {
 
   /* 7. Reflection */
   reflection: [
-    { title: 'What I learned', text: '[NEEDS FROM AIYANA: one line]' },
-    { title: 'What I’d do next', text: '[NEEDS FROM AIYANA: one line]' }
+    { title: 'What I learned', text: 'With only fig, sage and cream to work with, the spacing and the type had to carry the luxury, not extra decoration.' },
+    { title: 'What I’d do next', text: 'Design the full flavour range so every can still reads as Velvet Vine from across a shelf.' }   // written for her at her request (Dec 2025)
   ]
 };

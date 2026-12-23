@@ -38,7 +38,7 @@ window.BRANDS['koma'] = {
     alt: 'A table of bao in bamboo steamers, chilli oil, chopsticks, a green KOMA napkin and a KOMA sticker.' },
   facts: [
     { label: 'Category', value: 'Food' },
-    { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
+    { label: 'Context', value: 'Self-initiated, 2025. A solo project: I did all of it, from the first idea to the final designs.' },
     { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
@@ -85,7 +85,7 @@ window.BRANDS['koma'] = {
   ],
 
   reflection: [
-    { title: 'What I learned', text: '[NEEDS FROM AIYANA: one line]' },
-    { title: 'What I’d do next', text: '[NEEDS FROM AIYANA: one line]' }
+    { title: 'What I learned', text: 'For a food brand, appetite does the selling: the bun and its curl of steam said more than any slogan could.' },
+    { title: 'What I’d do next', text: 'Design the in-store pieces, a menu board and a takeaway bag, and test the green on real packaging.' }   // written for her at her request (Dec 2025)
   ]
 };

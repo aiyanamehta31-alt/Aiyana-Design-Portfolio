@@ -4,6 +4,28 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-23 · Light mode, About from the resume, pencil sketches
+
+- **Light and black, everywhere.** A sun and moon switch sits at the top right of the hero bar, the top bar, and every project sheet's bar. All three stay in step.
+  - The sun turns the site white and bright; the moon brings the black back. Black is the default. The choice is remembered (`localStorage` "aiyana-theme"), and it is applied before the first paint, so there's no flash.
+  - Where the browser can, the new theme opens as a circle from the switch you pressed. There's no circle with reduced motion.
+  - `css/theme.css` holds the light palette and the switch; `js/theme.js` runs the switch. `style.css` now has `--edge` (hairlines that flip from white to black) and `--c-on-accent` (text on amber).
+  - Light covers the homepage (card stages become a white studio sweep, the fabric threads turn dark, the About widgets become frosted white), the Branding shelf, Skills and Codes. The Codes cover sketch turns to ink on paper; the sketches themselves keep their own dark canvases.
+  - Brand pages, Nexo, Maggi and Wiglet keep their own colours in both modes. Those colours are the work.
+  - Fixed on the way: a project opened from another one could show the previous project's colours until you scrolled (`js/case-study.js` now clears them).
+- **About, from her resume.**
+  - Her photo (`assets/images/about/aiyana.webp`), a new bio, and "Where I've been": Nutovia, Rising Energie, FLAME University, Girl Up Jaipur, Podar International School.
+  - Canva joins the toolbox. The "Away from the desk" photos were removed.
+  - Contact has her email and LinkedIn. The resume PDF (`assets/Aiyana-Mehta-Resume.pdf`) is cut from a screenshot, so it's soft; it should be swapped for her original PDF. Her phone number is left off the site on purpose.
+  - The widgets moved so the longer bio and the fifth "Where I've been" entry don't run under the Toolbox and Storm widgets.
+- **Projects, from her answers.**
+  - Branding: self-initiated, 2025, solo. Each brand has a "what I learned" and a "next step" line (written for her, at her request). The Pebble child photo is marked AI-generated.
+  - Nexo: the ideation was mostly hers; the team designed the screens and built the Figma prototype together.
+  - Maggi: the ideation was mostly hers; she and Akshath made the outputs equally.
+  - Wiglet: solo.
+- **Pencil sketches for all five brands** (`PART.sketch` in `brands.js`): two sketchbook pages per brand, drawn in code. They show the name tried three ways (too thin, too busy, this one), coloured-pencil swatches, and the brand's marks as thumbnails. They are labelled "Drawn for this page", since she has no real sketches.
+- **Homepage card:** Branding now says "from the first pencil sketch to the brand out in the world".
+
 ## 2026-12-01 · Branding: no "rejected builds", and Ai/Ps marks on her images
 
 - Took out the second row of logos in the logo part on **all five brands**. It was labelled "Rejected builds" (STATIC.), "Studies", "Tried, then left out", "Marks left behind" and "The ones that didn't make it". Aiyana: "those are not the rejected builds. remove that part". The images stay in the data (`logo.explorations`) but aren't shown. The STATIC., Meridian and Pebble logo asides no longer mention them.

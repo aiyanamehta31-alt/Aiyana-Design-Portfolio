@@ -42,7 +42,7 @@ window.BRANDS['pebble-and-co'] = {
     alt: 'A sky-blue Pebble & Co. hang tag with the smiling pebble, among coral, yellow and wooden toy blocks and a printed ribbon.' },
   facts: [
     { label: 'Category', value: 'Kids' },
-    { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
+    { label: 'Context', value: 'Self-initiated, 2025. A solo project: I did all of it, from the first idea to the final designs.' },
     { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
@@ -88,12 +88,12 @@ window.BRANDS['pebble-and-co'] = {
     { src: 'pebble-lifestyle-detail.webp', width: 1664, height: 2080, caption: 'Mug, bag and “Play more” tag',
       alt: 'A sunny-face mug of hot chocolate, a Pebble & Co. bag and a coral felt tag reading “Play more”, with crayons and a rainbow toy.' },
     { src: 'pebble-lifestyle-action.webp', width: 1664, height: 2080, caption: 'A child jumping in a Pebble & Co. tee',
-      note: '[NEEDS FROM AIYANA: AI-generated, or real with parents’ permission]',
+      note: 'AI-generated image',
       alt: 'A laughing child jumping on a sunny garden play mat, in a coral tee with a Pebble & Co. badge.' }
   ],
 
   reflection: [
-    { title: 'What I learned', text: '[NEEDS FROM AIYANA: one line]' },
-    { title: 'What I’d do next', text: '[NEEDS FROM AIYANA: one line]' }
+    { title: 'What I learned', text: 'Designing for children means designing for parents too: the mascot draws kids in, and the soft colours win the grown-ups.' },
+    { title: 'What I’d do next', text: 'Grow the pebble into a small family of characters and test them with children.' }   // written for her at her request (Dec 2025)
   ]
 };

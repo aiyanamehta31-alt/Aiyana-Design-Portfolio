@@ -33,7 +33,8 @@ window.CASE_STUDIES['branding'] = {
   tags: ['Brand identity', 'Logo design', 'Packaging', 'Art direction'],
   facts: [
     { label: 'Brands', value: 'Velvet Vine, STATIC., KOMA, Meridian, Pebble & Co.' },
-    { label: 'Year', value: '[NEEDS FROM AIYANA: year]' }
+    { label: 'Year', value: '2025' },
+    { label: 'Context', value: 'Self-initiated and solo: every brand, start to finish, is mine' }
   ],
 
   brands: ['velvet-vine', 'static', 'koma', 'meridian', 'pebble-and-co'],

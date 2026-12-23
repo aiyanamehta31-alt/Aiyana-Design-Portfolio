@@ -1,0 +1,197 @@
+/* =====================================================================
+   THEME · black (default) and light
+   js/theme.js sets <html data-theme="dark|light"> from the sun/moon switch
+   and remembers it (localStorage "aiyana-theme"); the inline script in
+   index.html sets it before the first paint, so there's no flash.
+   The light theme swaps the tokens in style.css, then fixes the few places
+   that hard-code black. Brand pages keep their own brand colours: those
+   colours are the work.
+   ===================================================================== */
+html { color-scheme: dark; }
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --c-black:     #F7F7F4;   /* the page */
+  --c-ink:       #141414;   /* 17:1 on the page */
+  --c-soft:      #4A4A47;   /* 8.4:1 */
+  --c-muted:     #5F5F5B;   /* 6.0:1 */
+  --c-amber:     #8A5A14;   /* 5.6:1: the amber, deepened so it reads on white */
+  --c-amber-dim: rgba(138, 90, 20, 0.35);
+  --c-line:      rgba(0, 0, 0, 0.1);
+  --c-panel:     #ECECE8;
+  --c-on-accent: #FFFFFF;
+  --edge: 0, 0, 0;
+  --shadow-soft: 0 24px 48px -28px rgba(40, 36, 28, 0.35);
+  --shadow-lift: 0 36px 64px -30px rgba(40, 36, 28, 0.4), 0 0 0 1px rgba(138, 90, 20, 0.22);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-edge: rgba(0, 0, 0, 0.1);
+  --hero-bg: #F7F7F4;
+  --hero-text: #111111;
+  --hero-muted: #5F5F5B;
+  --hero-nav: #1E1E1E;
+}
+
+/* ---------- The switch: a sun and a moon, the knob sits under the one in use ---------- */
+.theme-switch {
+  --sw-on: var(--c-black);        /* the icon on the knob takes the page colour */
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 32px 32px;
+  flex: none;
+  padding: 2px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+  color: inherit;
+}
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(32px);            /* dark: under the moon */
+  transition: transform 450ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+html[data-theme="light"] .theme-switch::before { transform: none; }   /* light: under the sun */
+.theme-switch__opt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: color 300ms ease, opacity 300ms ease, transform 200ms ease;
+}
+.theme-switch__opt svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+.theme-switch__opt[aria-pressed="true"] { color: var(--sw-on); opacity: 1; cursor: default; }
+.theme-switch__opt[aria-pressed="false"]:hover { opacity: 1; }
+.theme-switch__opt[aria-pressed="false"]:hover svg { transform: rotate(-18deg) scale(1.1); }
+.theme-switch__opt:active { transform: scale(0.92); }
+.theme-switch__opt:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-switch__opt[data-theme-set="light"][aria-pressed="true"] svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch::before, .theme-switch__opt, .theme-switch__opt svg { transition: none; }
+}
+
+/* Where it sits: the hero bar, the top bar, and every project sheet's bar */
+.hero-bar { gap: 32px; justify-content: flex-start; }
+.hero-brand { margin-right: auto; }
+.hero-bar .theme-switch { margin-top: -10px; }
+.site-header nav { margin-left: auto; }
+.cs-bar__end { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.cs-bar .theme-switch { --sw-on: rgb(var(--cs-tint)); }
+@media (max-width: 639px) {
+  .hero-bar { gap: 16px; }
+  .hero-bar .theme-switch { margin-top: 4px; }
+}
+@media (max-width: 480px) {
+  .site-header { gap: 10px; }
+  .theme-switch { grid-template-columns: 28px 28px; }
+  .theme-switch::before { width: 28px; height: 28px; transform: translateX(28px); }
+  .theme-switch__opt { width: 28px; height: 28px; }
+  .theme-switch__opt svg { width: 15px; height: 15px; }
+}
+
+/* The circle that opens from the switch when the theme changes (js/theme.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- Light: the homepage ---------- */
+/* The woven fabric behind the page draws light threads; on white they turn dark */
+html[data-theme="light"] .fluid { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="light"] .site-header { background: rgba(247, 247, 244, 0.84); }
+html[data-theme="light"] .hero-menu__panel { background: #FFFFFF; box-shadow: 0 0 0 1px var(--c-line), 0 20px 40px -20px rgba(40, 36, 28, 0.3); }
+html[data-theme="light"] .wheel-card { background: #E6E6E1; }
+html[data-theme="light"] .wheel-card__label { background: rgba(255, 255, 255, 0.82); color: #141414; }
+html[data-theme="light"] .intro__title .lw { color: #CFCFCA; }
+html[data-theme="light"] .intro__title .lw.is-lit { color: var(--c-ink); }
+
+/* Card stages: the same product shots, on a white studio sweep */
+html[data-theme="light"] .project-card__media--stage,
+html[data-theme="light"] .project-card__media--book { background: radial-gradient(70% 80% at 50% 60%, #FFFFFF 0%, #EFEEEA 55%, #E2E1DB 100%); }
+html[data-theme="light"] .project-card__media--stage img { filter: drop-shadow(0 26px 30px rgba(40, 36, 28, 0.28)); }
+html[data-theme="light"] .project-card__media--book::before { opacity: 0.35; }
+html[data-theme="light"] .project-card__media--pack {
+  background:
+    radial-gradient(38% 44% at 50% 50%, rgba(248, 205, 4, 0.26), rgba(248, 205, 4, 0) 72%),
+    radial-gradient(70% 80% at 50% 64%, #FFFEF8 0%, #F2EFE4 52%, #E5E1D3 100%);
+}
+html[data-theme="light"] .minipack__shadow { opacity: 0.4; }
+html[data-theme="light"] .project-card__media--phone {
+  background:
+    radial-gradient(42% 50% at 52% 62%, rgba(46, 104, 214, 0.2), rgba(46, 104, 214, 0) 70%),
+    radial-gradient(70% 80% at 50% 64%, #F7F9FD 0%, #EAEEF5 52%, #DCE2EC 100%);
+}
+html[data-theme="light"] .project-card:hover .project-card__media,
+html[data-theme="light"] .project-card:focus-within .project-card__media { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), var(--shadow-soft); }
+
+/* Skills: the steel locker stays steel; its shadow on the floor softens */
+html[data-theme="light"] .locker-scene__floor { opacity: 0.4; }
+html[data-theme="light"] .locker-scene__pool { background: radial-gradient(45% 55% at 50% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%); }
+
+/* About: the desktop keeps its wallpaper; the widgets turn to frosted white */
+html[data-theme="light"] .desk { background: #E9E9E4; box-shadow: 0 0 0 1px var(--glass-edge), 0 50px 90px -50px rgba(40, 36, 28, 0.45); }
+html[data-theme="light"] .widget {
+  --c-soft: #3D3D3A;
+  --c-muted: #4E4E4A;
+  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 50px -24px rgba(20, 20, 30, 0.45);
+}
+html[data-theme="light"] .widget.is-dragging { box-shadow: inset 0 0 0 1px rgba(138, 90, 20, 0.5), 0 40px 70px -24px rgba(20, 20, 30, 0.5); }
+html[data-theme="light"] .been__date span { background: rgba(138, 90, 20, 0.9); }
+html[data-theme="light"] .dock { background: rgba(255, 255, 255, 0.7); }
+html[data-theme="light"] .dock__icon span { background: rgba(20, 20, 20, 0.92); color: #F7F7F4; }
+@media (max-width: 860px) {
+  html[data-theme="light"] .dock { background: rgba(255, 255, 255, 0.92); }
+}
+
+/* ---------- Light: project sheets ---------- */
+/* Branding: the shelf turns to paper; each brand page keeps its own colours */
+html[data-theme="light"] {
+  --cs-bshelf: 244, 243, 239;  --cs-ink-bshelf: #141414;  --cs-amber-bshelf: #141414;
+  --cs-skills: 247, 247, 244;  --cs-alpha-skills: 0.96;  --cs-ink-skills: #141414;  --cs-amber-skills: #8A5A14;
+  --cs-night: 246, 246, 243;   --cs-alpha-night: 0.96;   --cs-ink-night: #141414;   --cs-amber-night: #8A5A14;
+  --cd-ink: #141414;
+  --cd-amber: #8A5A14;
+  --cd-on-amber: #FFFFFF;
+  --cd-panel: rgba(0, 0, 0, 0.035);
+  --cd-panel-strong: rgba(0, 0, 0, 0.07);
+  --cd-edge: rgba(0, 0, 0, 0.12);
+}
+html[data-theme="light"] .cs-sheet.bd-sheet,
+html[data-theme="light"] .cs-sheet.bd-sheet .cs-bar { background-color: #F4F3EF; }
+html[data-theme="light"] .bd-view--shelf { background: #F4F3EF; color: #141414; }
+html[data-theme="light"] .bd-shelf-top__text { color: #55504A; }
+html[data-theme="light"] .bd-shelf-top__tags,
+html[data-theme="light"] .bd-shelf__hint { color: #615C55; }
+html[data-theme="light"] .bd-cover:focus-visible { outline-color: #141414; }
+html[data-theme="light"] .bd-view--shelf .bd-out .bd-wide { box-shadow: inset 0 1px 0 rgba(20, 20, 20, 0.14); }
+html[data-theme="light"] .bd-view--shelf .bd-out__next span { color: #55504A; }
+html[data-theme="light"] .bd-view--shelf .bd-out__back { color: #3A3631; }
+
+/* Skills sheet */
+html[data-theme="light"] .sk-tab { background: rgba(0, 0, 0, 0.03); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); color: #4A4A47; }
+html[data-theme="light"] .sk-tab[aria-current="page"] { color: #141414; box-shadow: inset 0 0 0 1px rgba(138, 90, 20, 0.5), inset 0 3px 0 #8A5A14; }
+html[data-theme="light"] .sk-zoom { background: #ECECE8; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+html[data-theme="light"] .sk-tools li { background: rgba(0, 0, 0, 0.05); }
+html[data-theme="light"] .sk-badge { background: rgba(138, 90, 20, 0.12); color: #8A5A14; }
+html[data-theme="light"] .sk-world .needs { outline-color: rgba(138, 90, 20, 0.4); }
+html[data-theme="light"] :is(.sk-label, .sk-piece p, .sk-tools li, .sk-note) { color: #55554F; }
+html[data-theme="light"] .sk-tab small { color: #5F5F5B; }
+html[data-theme="light"] .sk-tab[aria-current="page"] small,
+html[data-theme="light"] .sk-back { color: #8A5A14; }
+
+/* Codes sheet: the sketches still run on their own dark canvases */
+html[data-theme="light"] .cd-btn--quiet:hover { background: rgba(0, 0, 0, 0.08); }
+html[data-theme="light"] .hero-brand__mark circle { fill: #141414; }
+html[data-theme="light"] .hero-brand__mark path { stroke: #F7F7F4; }
+html[data-theme="light"] .lock-hint { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.55); }
+/* The cover sketch draws light on black; in light mode it turns into ink on paper */
+html[data-theme="light"] .cd-cover__art { filter: invert(1) hue-rotate(180deg); }

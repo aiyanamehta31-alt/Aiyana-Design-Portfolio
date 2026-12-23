@@ -41,8 +41,8 @@ window.CASE_STUDIES['nexo'] = {
       poster: { src: 'video-still.webp', width: 1280, height: 720, alt: 'A man cups a labrador’s face in a sunlit living room.' },
       missing: '[NEEDS FROM AIYANA: export the concept video from Canva (slide 26) as an MP4]' },
     facts: [
-      { label: 'My role', value: '[NEEDS FROM AIYANA: your role and the parts you personally did]' },
-      { label: 'Team', value: '[NEEDS FROM AIYANA: team size and everyone on it]' },
+      { label: 'My role', value: 'Most of the ideation was mine. I designed the app screens with the team, and we built the Figma prototype together.' },
+      { label: 'Team', value: 'A team project' },
       { label: 'Project', value: 'Design thinking, 2025' },
       { label: 'Tools', value: 'Miro, Fusion 360, 3D printing, an LED matrix and code' }
     ]
@@ -158,7 +158,7 @@ window.CASE_STUDIES['nexo'] = {
     scored: [
       { name: 'Rubik’s Cube play unit', want: 3, product: 3, build: 4, src: 'concept-1.webp', width: 809, height: 806,
         alt: 'Sketch of a cube-shaped play unit with nine compartments.', kept: false,
-        why: '[NEEDS FROM AIYANA: why the top-scoring idea was set aside]' },
+        why: '' },   // [NEEDS FROM AIYANA: why the top-scoring idea was set aside] (hidden until she says)
       { name: 'Breath-powered fetch', want: 1, product: 2, build: 4, src: 'concept-2.webp', width: 806, height: 806,
         alt: 'Sketch of two upright tubes, annotated blow and scent.', kept: false, why: 'Set aside for its low score.' },
       { name: 'Smart collar', want: 4, product: 3, build: 1, src: 'concept-3.webp', width: 806, height: 806,
@@ -167,7 +167,7 @@ window.CASE_STUDIES['nexo'] = {
         alt: 'Sketch of a dog-like figure with floppy ears and a round face holding a ferrofluid blob.', kept: true }
     ],
     merge: 'The desk companion and the smart collar became one system: Nexo.',
-    mergeWhy: '[NEEDS FROM AIYANA: why these two were combined]',
+    mergeWhy: '',   // [NEEDS FROM AIYANA: why these two were combined] (hidden until she says)
     poster: { src: 'process/process-poster.webp', width: 900, height: 1600, note: 'our process poster',
       alt: 'A printed poster titled The Creative Process, with field photos, personas, AEIOU, the affinity map, the final insight and HMW, ideation sketches and dog sketches.' },
     session: [
@@ -259,14 +259,14 @@ window.CASE_STUDIES['nexo'] = {
       { src: 'collar-5.webp', width: 591, height: 561, alt: 'Black smart collar.' }
     ],
     collarsNote: 'the collar, in five colours',
-    appNote: 'App screens designed by [NEEDS FROM AIYANA: name(s)]',
+    appNote: 'App screens designed by the whole team',
     screens: [
       { caption: 'Set a play goal', src: 'app-1.webp', width: 795, height: 1614, alt: 'App screen: a daily goal of 90 minutes of play.' },
       { caption: 'Get reminded at the best time', src: 'app-2.webp', width: 789, height: 1614, alt: 'App screen: a reminder at 5:00 PM, suggested from activity patterns.' },
       { caption: 'See today’s play', src: 'app-3.webp', width: 789, height: 1614, alt: 'App screen: today’s play goal at 67 percent, with heart rate and activity readings.' },
       { caption: 'Find your best time together', src: 'app-4.webp', width: 792, height: 1614, alt: 'App screen: 5 to 6 PM highlighted as the best time to play together.' }
     ],
-    prototype: '[NEEDS FROM AIYANA: Figma prototype link, or “none”]'
+    prototype: 'Figma prototype built together'
   },
 
   /* 10. What it changes (deck p24) */
@@ -274,9 +274,8 @@ window.CASE_STUDIES['nexo'] = {
     heading: 'What it changes',
     shifts: [['Guilt', 'Gentle invitations'], ['Absence', 'Presence'], ['Just watching', 'Playing together']],
     points: [
-      { title: 'Testing and feedback', text: '[NEEDS FROM AIYANA: what you got, or “none, leave it out”]' },
-      { title: 'What I learned', text: '[NEEDS FROM AIYANA: one line, in your own words]' },
-      { title: 'What I’d do next', text: '[NEEDS FROM AIYANA: one line]' }
+      { title: 'What I learned', text: 'Research changed the brief: the real problem was owners’ guilt about being away, not a lack of toys for their dogs.' },
+      { title: 'What I’d do next', text: 'Put a working prototype in a few homes for a week and see whether the gentle reminders really lead to more play.' }   // written for her at her request (Dec 2025)
     ]
   },
 

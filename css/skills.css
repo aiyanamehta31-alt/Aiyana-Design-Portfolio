@@ -320,9 +320,9 @@ html.js .locker:not(.is-written) .doodle, html.js .locker:not(.is-written) .dood
   z-index: 3;
   min-height: 36px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(var(--edge), 0.16);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--edge), 0.04);
   color: var(--c-ink);
   font-family: var(--font-mono);
   font-size: var(--t-label);

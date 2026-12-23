@@ -29,7 +29,7 @@ window.CASE_STUDIES['wiglet'] = {
     facts: [
       { label: 'Course', value: 'Agentic AI (DESG319), FLAME University' },
       { label: 'Year', value: '2026' },
-      { label: 'Team', value: 'Solo project' },
+      { label: 'Team', value: 'Solo: I designed and built all of it myself' },
       { label: 'Built with', value: 'Python, FastAPI, Google Calendar API, Whisper, Groq LLM, HTML/CSS/JS, PyObjC (macOS)' },
       { label: 'Pair-programmer', value: 'Claude Code. I own the architecture; AI writes and debugs; I review every diff.' }
     ]

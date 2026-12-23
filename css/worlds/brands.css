@@ -847,3 +847,29 @@
 .bd-banner__h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; outline: none; }
 
 .bd [tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Sketchbook: an open spread of pencil pages (drawn in code) ---------- */
+.bd-sk { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 1080px); margin-inline: auto; filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.28)); transform: rotate(-0.6deg); }
+.bd-sk__page { display: block; width: 100%; height: auto; }
+.bd-sk__paper { fill: #F5F2EA; }
+.bd-sk__gutter { stroke: rgba(60, 50, 40, 0.16); stroke-width: 10; }
+.bd-sk__line, .bd-sk__guide { fill: none; stroke: #2F2C28; stroke-linecap: round; stroke-linejoin: round; }
+.bd-sk__line { stroke-width: 1.6; opacity: 0.8; }
+.bd-sk__line--hard { stroke-width: 2.4; opacity: 0.9; }
+.bd-sk__guide { stroke-width: 0.9; opacity: 0.28; stroke-dasharray: 6 5; }
+.bd-sk__try { fill: none; stroke: #26231F; stroke-width: 1.6; stroke-linejoin: round; font-family: var(--b-head); letter-spacing: var(--b-head-track, 0); text-transform: var(--b-head-case, none); }
+.bd-sk__try--thin { font-weight: 300; letter-spacing: 0.12em; opacity: 0.75; }
+.bd-sk__try--lean { font-style: italic; opacity: 0.8; }
+.bd-sk__try--final { font-weight: var(--b-head-w, 600); stroke-width: 1.7; }
+.bd-sk__hand { fill: #2A2622; font-family: var(--bd-hand); font-size: 30px; font-weight: 500; }
+.bd-sk__hand--title { font-size: 38px; font-weight: 700; }
+.bd-sk__hand--small { font-size: 24px; opacity: 0.85; }
+.bd-sk__swatch path:first-child { fill: none; stroke-width: 3.2; stroke-linecap: round; opacity: 0.75; }
+.bd-sk__sym path, .bd-sk__sym circle, .bd-sk__sym ellipse { fill: none; stroke: #2F2C28; stroke-width: 0.7; stroke-linecap: round; stroke-linejoin: round; }
+.bd-sk__sym .is-fill { fill: rgba(47, 44, 40, 0.55); }
+.bd-sk__sym .is-dash { stroke-dasharray: 0.06 0.05; }
+.bd-sk__sym--ghost { opacity: 0.35; }
+@media (max-width: 700px) {
+  .bd-sk { grid-template-columns: 1fr; gap: 14px; transform: none; }
+  .bd-sk__gutter { display: none; }
+}

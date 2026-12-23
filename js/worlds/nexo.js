@@ -142,7 +142,7 @@
             (c.why ? '<p class="nx-scored__why">' + rich(c.why) + '</p>' : '') +
           '</div></li>';
       }).join('') + '</ul>' +
-      '<div class="nx-box nx-box--orange nx-rise"><p class="nx-box__big">' + esc(d.merge) + '</p><p class="nx-box__small">' + rich(d.mergeWhy) + '</p></div>' +
+      '<div class="nx-box nx-box--orange nx-rise"><p class="nx-box__big">' + esc(d.merge) + '</p>' + (d.mergeWhy ? '<p class="nx-box__small">' + rich(d.mergeWhy) + '</p>' : '') + '</div>' +
       '<div class="nx-poster nx-rise">' + pic(d.poster, 'ideas', { cls: 'nx-poster__main' }) +
         '<div class="nx-poster__side">' + d.session.map(function (i) { return pic(i, 'ideas', { noNote: true }); }).join('') +
         '<p class="nx-note">the ideation session</p></div></div>');

@@ -182,17 +182,17 @@
   window.BRAND_PAGES = {
     'velvet-vine': {
       look: 'book', numerals: 'roman', cover: 'vv-slide-4-packaging.webp',
-      layout: ['top', 'idea', 'book', 'logo', 'colour', 'type', 'elements', 'pack', 'world', 'final', 'notes'],
+      layout: ['top', 'idea', 'sketch', 'book', 'logo', 'colour', 'type', 'elements', 'pack', 'world', 'final', 'notes'],
       alt: ['logo', 'elements'],
-      names: { idea: 'The idea', book: 'The brand book', elements: 'Botanicals', stickers: 'Seals' },
+      names: { idea: 'The idea', sketch: 'Sketchbook', book: 'The brand book', elements: 'Botanicals', stickers: 'Seals' },
       logo: { grid: true, sizes: true },
       book: ['vv-brandbook-p1-cover.webp', 'vv-brandbook-p3-logo.webp', 'vv-brandbook-p4-colors-typo.webp', 'vv-brandbook-p5-illustrations.webp', 'vv-brandbook-p6-applications.webp']
     },
     'static': {
       look: 'signal', numerals: 'bracket', cover: 'static-lifestyle-action.webp',
-      layout: ['top', 'signal', 'idea', 'logo', 'colour', 'drop', 'elements', 'pack', 'type', 'world', 'final', 'notes'],
+      layout: ['top', 'signal', 'idea', 'sketch', 'logo', 'colour', 'drop', 'elements', 'pack', 'type', 'world', 'final', 'notes'],
       alt: ['logo', 'drop'],
-      names: { idea: 'The brief', signal: 'Tune in', drop: 'The drop', elements: 'Glyphs', stickers: 'Stickers', world: 'On the street' },
+      names: { idea: 'The brief', sketch: 'Sketches', signal: 'Tune in', drop: 'The drop', elements: 'Glyphs', stickers: 'Stickers', world: 'On the street' },
       logo: { grid: false, sizes: false },
       // Read from her own merch photos.
       drop: [
@@ -206,9 +206,9 @@
     },
     'koma': {
       look: 'menu', numerals: 'no', cover: 'koma-slide-6-packaging.webp',
-      layout: ['top', 'menu', 'logo', 'colour', 'type', 'elements', 'pack', 'world', 'final', 'notes'],
+      layout: ['top', 'menu', 'sketch', 'logo', 'colour', 'type', 'elements', 'pack', 'world', 'final', 'notes'],
       alt: ['logo'],
-      names: { menu: 'On the menu', elements: 'Icons and badges', stickers: 'Badges', world: 'At the table' },
+      names: { menu: 'On the menu', sketch: 'From the notebook', elements: 'Icons and badges', stickers: 'Badges', world: 'At the table' },
       logo: { grid: true, sizes: true },
       // The identity, read from her work, set as a menu.
       menu: [
@@ -222,17 +222,17 @@
     },
     'meridian': {
       look: 'field', numerals: 'marker', cover: 'meridian-lifestyle-action.webp',
-      layout: ['top', 'idea', 'tagline', 'logo', 'colour', 'type', 'elements', 'pack', 'world', 'final', 'notes'],
+      layout: ['top', 'idea', 'sketch', 'tagline', 'logo', 'colour', 'type', 'elements', 'pack', 'world', 'final', 'notes'],
       alt: ['logo', 'elements'],
-      names: { idea: 'The idea', tagline: 'Trail. Pace. Purpose.', elements: 'Map legend', stickers: 'Patches', world: 'Out on the trail' },
+      names: { idea: 'The idea', sketch: 'Field sketches', tagline: 'Trail. Pace. Purpose.', elements: 'Map legend', stickers: 'Patches', world: 'Out on the trail' },
       logo: { grid: true, sizes: false },
       tagline: ['Trail.', 'Pace.', 'Purpose.']
     },
     'pebble-and-co': {
       look: 'play', numerals: 'plain', cover: 'pebble-product-shot.webp',
-      layout: ['top', 'idea', 'mascot', 'logo', 'colour', 'elements', 'type', 'pack', 'world', 'final', 'notes'],
+      layout: ['top', 'idea', 'sketch', 'mascot', 'logo', 'colour', 'elements', 'type', 'pack', 'world', 'final', 'notes'],
       alt: ['mascot', 'elements'],
-      names: { idea: 'The idea', mascot: 'Meet the pebble', elements: 'Little friends', stickers: 'Stickers', world: 'Out to play' },
+      names: { idea: 'The idea', sketch: 'Doodles', mascot: 'Meet the pebble', elements: 'Little friends', stickers: 'Stickers', world: 'Out to play' },
       logo: { grid: false, sizes: true },
       // From her mascot drawing.
       mascot: ['Drawn in one coral line', 'Rosy cheeks and a big smile', 'Waving arms and little feet']

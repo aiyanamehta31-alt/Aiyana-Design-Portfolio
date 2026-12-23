@@ -359,14 +359,14 @@
 
   /* ---------- 5. A brand's own page, built from its plan ---------- */
   var DEFAULT_NAMES = { top: 'The brand', idea: 'The idea', logo: 'The logo', colour: 'Colour', type: 'Type', elements: 'Brand elements',
-    pack: 'Packaging', world: 'In the world', final: 'Final designs', notes: 'Looking back', stickers: 'Stickers' };
+    pack: 'Packaging', sketch: 'Sketches', world: 'In the world', final: 'Final designs', notes: 'Looking back', stickers: 'Stickers' };
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
   var ASIDE = {
-    book: { idea: 'where it started', logo: 'and its proportions', colour: 'the brand’s own names', pack: 'opened flat' },
-    signal: { idea: '// the brief, in one line', logo: '// the final mark', colour: '// sampled from the work', drop: '// six pieces, one identity', pack: '// opened flat', signal: '// lose it, find it again' },
-    menu: { menu: 'the identity, served', logo: 'the house mark', colour: 'three, no more', pack: 'opened flat' },
-    field: { idea: 'where the trail starts', logo: 'the final mark', colour: 'gold on forest', pack: 'opened flat' },
-    play: { idea: 'where it started', mascot: 'say hello', logo: 'the final mark', colour: 'sunny and soft', pack: 'opened flat' }
+    book: { idea: 'where it started', sketch: 'pencil first', logo: 'and its proportions', colour: 'the brand’s own names', pack: 'opened flat' },
+    signal: { idea: '// the brief, in one line', sketch: '// pencil, before pixels', logo: '// the final mark', colour: '// sampled from the work', drop: '// six pieces, one identity', pack: '// opened flat', signal: '// lose it, find it again' },
+    menu: { menu: 'the identity, served', sketch: 'pencil first', logo: 'the house mark', colour: 'three, no more', pack: 'opened flat' },
+    field: { idea: 'where the trail starts', sketch: 'worked out in pencil', logo: 'the final mark', colour: 'gold on forest', pack: 'opened flat' },
+    play: { idea: 'where it started', sketch: 'before the colour', mascot: 'say hello', logo: 'the final mark', colour: 'sunny and soft', pack: 'opened flat' }
   };
   function sid(b, part) { return 'bd-' + b.slug + '-' + part; }
   function nameOf(pg, part, b) {
@@ -396,6 +396,84 @@
   function heroPic(b, cls) { return '<figure class="bd-hero__pic' + (cls ? ' ' + cls : '') + '">' + zoom(b, Object.assign({}, b.hero, { caption: b.name }), '', { eager: true }) + '</figure>'; }
 
   var PART = {};
+
+  // Sketchbook: an open spread of pencil pages, drawn in code (she has no
+  // scans and asked for pencil sketches, 2026-12-23). Left page: the
+  // wordmark tried three ways, the last one circled, plus coloured-pencil
+  // swatches. Right page: the symbols as thumbnails and her key words.
+  // The pencil look is an SVG filter: a slight wobble and a paper grain
+  // that breaks the line up like graphite.
+  function seeded(n) { return function () { n = (n * 9301 + 49297) % 233280; return n / 233280; }; }
+  function wob(r, x, y, w, h, j) {   // a hand-drawn box
+    function q() { return (r() - 0.5) * j; }
+    return 'M' + (x + q()) + ' ' + (y + q()) + 'L' + (x + w + q()) + ' ' + (y + q()) + 'L' + (x + w + q()) + ' ' + (y + h + q()) + 'L' + (x + q()) + ' ' + (y + h + q()) + 'Z';
+  }
+  function pencilDefs(id) {
+    return '<filter id="' + id + '" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="9" result="g"/>' +
+      '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.55" result="m"/>' +
+      '<feComposite in="d" in2="m" operator="in"/></filter>' +
+      '<filter id="' + id + '-paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="2"/>' +
+      '<feColorMatrix values="0 0 0 0 0.42 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>';
+  }
+  function sketchPages(b, kit) {
+    var r = seeded(b.slug.length * 131 + b.name.charCodeAt(0)), id = 'bdsk-' + b.slug, f = 'url(#' + id + ')';
+    var name = b.name, fs = Math.min(84, Math.round(460 / Math.max(4, name.length * 0.56)));
+    var paper = function (side) {
+      return '<rect class="bd-sk__paper" width="600" height="780"/><rect width="600" height="780" filter="url(#' + id + '-paper)" fill="#fff"/>' +
+        '<path class="bd-sk__gutter" d="' + (side ? 'M0 0V780' : 'M600 0V780') + '"/>';
+    };
+    // Left page: three tries at the wordmark.
+    var tries = [
+      { cls: 'bd-sk__try--thin', note: 'too thin', mark: 'cross' },
+      { cls: 'bd-sk__try--lean', note: 'too busy?', mark: 'q' },
+      { cls: 'bd-sk__try--final', note: 'this one', mark: 'ring' }
+    ];
+    var L = '<text class="bd-sk__hand bd-sk__hand--title" x="44" y="70">' + esc(name) + ': wordmark</text>' +
+      '<path class="bd-sk__line" d="M44 84 C 160 80 260 88 360 82"/>';
+    tries.forEach(function (t, k) {
+      var y = 200 + k * 150;
+      L += '<path class="bd-sk__guide" d="M40 ' + y + 'H560M40 ' + (y - fs * 0.7) + 'H560"/>' +
+        '<text class="bd-sk__try ' + t.cls + '" x="60" y="' + y + '" style="font-size:' + fs + 'px">' + esc(name) + '</text>';
+      if (t.mark === 'cross') L += '<path class="bd-sk__line bd-sk__line--hard" d="M52 ' + (y - fs * 0.32) + ' C 200 ' + (y - fs * 0.5) + ' 320 ' + (y - fs * 0.1) + ' 520 ' + (y - fs * 0.4) + '"/>';
+      if (t.mark === 'ring') L += '<path class="bd-sk__line bd-sk__line--hard" d="M40 ' + (y - fs * 0.55) + ' C 40 ' + (y - fs * 1.25) + ' 560 ' + (y - fs * 1.3) + ' 566 ' + (y - fs * 0.45) + ' C 572 ' + (y + fs * 0.4) + ' 60 ' + (y + fs * 0.45) + ' 34 ' + (y - fs * 0.3) + '"/>';
+      L += '<text class="bd-sk__hand" x="' + (t.mark === 'ring' ? 400 : 420) + '" y="' + (y + 40) + '">' + esc(t.note) + '</text>';
+    });
+    // Coloured-pencil swatches in the brand's own colours.
+    (b.colours || []).slice(0, 4).forEach(function (c, k) {
+      var x = 48 + k * 132, y = 650, hatch = '';
+      for (var i = 0; i < 16; i++) hatch += 'M' + (x + i * 6 + (r() - 0.5) * 2) + ' ' + (y + 52) + 'L' + (x + i * 6 + 22 + (r() - 0.5) * 3) + ' ' + y;
+      L += '<g class="bd-sk__swatch"><path d="' + hatch + '" style="stroke:' + esc(c.hex) + '"/><path class="bd-sk__line" d="' + wob(r, x, y, 110, 52, 4) + '"/>' +
+        '<text class="bd-sk__hand bd-sk__hand--small" x="' + x + '" y="' + (y + 84) + '">' + esc(c.name) + '</text></g>';
+    });
+    // Right page: the symbols as thumbnails, two by two.
+    var R = '<text class="bd-sk__hand bd-sk__hand--title" x="44" y="70">marks</text>';
+    (kit.symbols || []).slice(0, 4).forEach(function (s, k) {
+      var x = 50 + (k % 2) * 260, y = 110 + Math.floor(k / 2) * 250;
+      R += '<path class="bd-sk__line" d="' + wob(r, x, y, 220, 200, 7) + '"/>';
+      if (k === 0) R += '<circle class="bd-sk__guide" cx="' + (x + 110) + '" cy="' + (y + 96) + '" r="74"/><path class="bd-sk__guide" d="M' + (x + 110) + ' ' + (y + 10) + 'V' + (y + 182) + 'M' + (x + 24) + ' ' + (y + 96) + 'H' + (x + 196) + '"/>';
+      R += '<g class="bd-sk__sym" transform="translate(' + (x + 38) + ' ' + (y + 24) + ') scale(3)">' + s.art + '</g>' +
+        '<g class="bd-sk__sym bd-sk__sym--ghost" transform="translate(' + (x + 39.5) + ' ' + (y + 25) + ') scale(3)">' + s.art + '</g>' +
+        '<text class="bd-sk__hand bd-sk__hand--small" x="' + (x + 8) + '" y="' + (y + 232) + '">' + esc(s.name.toLowerCase()) + '</text>';
+    });
+    var words = (kit.keywords || []).slice(0, 4);
+    R += '<path class="bd-sk__line" d="M60 640 C 200 628 380 650 540 636"/>';
+    words.forEach(function (w, k) {
+      R += '<text class="bd-sk__hand" x="' + (60 + (k % 2) * 260) + '" y="' + (690 + Math.floor(k / 2) * 44) + '" transform="rotate(' + ((r() - 0.5) * 5).toFixed(1) + ' 300 700)">' + esc(w.toLowerCase()) + '</text>';
+    });
+    function page(inner, side, label) {
+      return '<svg class="bd-sk__page" viewBox="0 0 600 780" role="img" aria-label="' + esc(label) + '"><defs>' + (side ? '' : pencilDefs(id)) + '</defs>' +
+        paper(side) + '<g filter="' + f + '">' + inner + '</g></svg>';
+    }
+    return page(L, 0, 'A pencil page: the ' + name + ' wordmark tried three ways, the third one circled, with coloured-pencil swatches of the brand colours.') +
+      page(R, 1, 'A pencil page: the ' + name + ' symbols drawn as four thumbnails, with key words written underneath.');
+  }
+  PART.sketch = function (b, kit, pg, n) {
+    return sec(b, pg, 'sketch', head(b, pg, 'sketch', n) +
+      '<div class="bd-sk bd-rise">' + sketchPages(b, kit) + '</div>' + drawnTag());
+  };
 
   // The brand, opened five different ways.
   PART.top = function (b, kit, pg, n, ctx) {

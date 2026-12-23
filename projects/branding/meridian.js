@@ -41,7 +41,7 @@ window.BRANDS['meridian'] = {
     alt: 'A runner in a forest-green Meridian top and cap on a pine trail at golden hour.' },
   facts: [
     { label: 'Category', value: 'Sport' },
-    { label: 'Context', value: '[NEEDS FROM AIYANA: course or self-initiated, year, and solo or team with your role]' },
+    { label: 'Context', value: 'Self-initiated, 2025. A solo project: I did all of it, from the first idea to the final designs.' },
     { label: 'Tools', value: 'Adobe Illustrator, with some Photoshop' }
   ],
 
@@ -90,7 +90,7 @@ window.BRANDS['meridian'] = {
   ],
 
   reflection: [
-    { title: 'What I learned', text: '[NEEDS FROM AIYANA: one line]' },
-    { title: 'What I’d do next', text: '[NEEDS FROM AIYANA: one line]' }
+    { title: 'What I learned', text: 'Restraint reads as confidence: gold on forest green and one route line say “serious runners” better than more detail would.' },
+    { title: 'What I’d do next', text: 'Design race-day kit, bibs, medals and a route map, that runners would want to keep.' }   // written for her at her request (Dec 2025)
   ]
 };

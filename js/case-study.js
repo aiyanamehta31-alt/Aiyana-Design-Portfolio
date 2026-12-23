@@ -25,7 +25,7 @@
   /* ---------- 1. Setup ---------- */
   var PROJECT_DIR = 'projects/';
   // Bump with each content change so browsers fetch the new project data instead of a cached copy.
-  var DATA_VERSION = '32';
+  var DATA_VERSION = '35';
   var WORLD_DIR = 'js/worlds/';
   var SLUG = /^[a-z0-9-]+$/;
   // #project/<slug>, or #project/<slug>/<page> for a world with pages of its
@@ -240,7 +240,9 @@
         '<p class="cs-bar__name"></p>' +
         '<nav class="cs-phases" aria-label="Project phases"></nav>' +
         '<select class="cs-phase-select" aria-label="Jump to a part of the project"></select>' +
-        '<button type="button" class="cs-close" aria-label="Close project" data-cs-close>' + ICON_CLOSE + '</button>' +
+        '<div class="cs-bar__end">' + (window.themeSwitchHTML ? window.themeSwitchHTML() : '') +
+          '<button type="button" class="cs-close" aria-label="Close project" data-cs-close>' + ICON_CLOSE + '</button>' +
+        '</div>' +
       '</header>' +
       '<div class="cs-scroll"><div class="cs-content"></div></div>' +
     '</div>';
@@ -279,6 +281,7 @@
     // Clear a solid-tone world's per-frame colours before the next project.
     sheet.style.backgroundColor = '';
     bar.style.backgroundColor = '';
+    ['--cs-tint', '--cs-alpha', '--cs-ink', '--cs-amber'].forEach(function (k) { sheet.style.removeProperty(k); });
     lastBg = '';
     groups = {};
     state.project = p;
@@ -298,6 +301,8 @@
       measure();
       lastKey = '';
       onSheetScroll();
+      // Paint again once the world has laid out, so its first colours are its own
+      requestAnimationFrame(function () { lastKey = ''; lastBg = ''; measure(); onSheetScroll(); });
       return;
     }
     content.innerHTML = coverHTML(p) + p.sections.map(function (s, i) { return sectionHTML(p, s, i); }).join('') + nextHTML(p);
@@ -442,6 +447,13 @@
   }, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(function () { if (state.open) { measure(); onSheetScroll(); } }).observe(content);
   window.addEventListener('resize', function () { if (state.open) { measure(); onSheetScroll(); } });
+  // Light or black: the tones are read from CSS again, then the sheet repaints.
+  document.addEventListener('themechange', function () {
+    TONES = {};
+    lastKey = '';
+    lastBg = '';
+    if (state.open) { measure(); onSheetScroll(); }
+  });
 
   // Jump to a part of the project, inside the sheet.
   function jumpTo(id) {

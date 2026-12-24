@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+  Aiyana's resume, one A4 page. The source for assets/Aiyana-Mehta-Resume.pdf.
+  To make the PDF again (from the portfolio folder):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --virtual-time-budget=8000 \
+      --print-to-pdf=assets/Aiyana-Mehta-Resume.pdf "file://$PWD/resume/resume.html"
+  Every fact here comes from her old resume (Dec 2025) or her project pages. Nothing is invented.
+  Her phone number is left off on purpose, because the PDF is public on the site.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aiyana Mehta · Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #141414;
+    --soft: #45453F;
+    --muted: #6B6B66;
+    --line: #DADAD4;
+    --accent: #8A5A14;
+    --paper: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden;
+    padding: 11mm 13mm 9mm;
+    font: 400 8.1pt/1.37 'Geist', system-ui, sans-serif;
+    color: var(--soft);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  strong { color: var(--ink); font-weight: 600; }
+
+  /* Header */
+  .head { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; padding-bottom: 4mm; border-bottom: 1.4pt solid var(--ink); }
+  .name { font: 700 30pt/0.92 'Funnel Display', sans-serif; letter-spacing: -0.035em; color: var(--ink); }
+  .role { margin-top: 2.2mm; font: 500 10pt/1.3 'Geist', sans-serif; color: var(--ink); }
+  .role span { color: var(--muted); font-weight: 400; }
+  .links { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 1mm 5mm; font: 400 7.6pt/1.4 'Geist Mono', monospace; color: var(--soft); }
+  .links a::before { content: '↗ '; color: var(--accent); }
+  .photo { width: 24mm; height: 24mm; border-radius: 50%; object-fit: cover; object-position: 50% 18%; display: block; }
+
+  /* Columns */
+  .cols { display: grid; grid-template-columns: 1fr 55mm; gap: 8mm; margin-top: 4.5mm; }
+  section + section { margin-top: 3.7mm; }
+  h2 {
+    display: flex; align-items: center; gap: 2.5mm;
+    font: 500 7.2pt/1 'Geist Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); margin-bottom: 2.2mm;
+  }
+  h2::after { content: ''; flex: 1; height: 0.6pt; background: var(--line); }
+
+  .profile { font-size: 8.5pt; line-height: 1.45; color: var(--ink); }
+
+  /* Entries */
+  .entry + .entry { margin-top: 2.3mm; }
+  .entry__top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .entry__title { font: 600 8.8pt/1.3 'Geist', sans-serif; color: var(--ink); }
+  .entry__title span { font-weight: 400; color: var(--muted); }
+  .entry__when { flex: none; font: 400 7.4pt/1.3 'Geist Mono', monospace; color: var(--muted); }
+  .entry__tag { margin-top: 0.4mm; font: 400 7.4pt/1.35 'Geist Mono', monospace; color: var(--accent); }
+  .entry p { margin-top: 0.5mm; }
+  .entry ul { margin-top: 0.5mm; padding-left: 3.4mm; }
+  .entry li + li { margin-top: 0.35mm; }
+  .entry li::marker { color: var(--muted); }
+
+  /* Work: a numbered list */
+  .work .entry { display: grid; grid-template-columns: 6mm 1fr; }
+  .work .num { font: 500 7.4pt/1.75 'Geist Mono', monospace; color: var(--muted); }
+
+  /* Compact list for volunteering */
+  .rows { list-style: none; }
+  .rows li { display: grid; grid-template-columns: 1fr auto; gap: 3mm; padding: 0.9mm 0; border-top: 0.6pt solid var(--line); }
+  .rows li:last-child { border-bottom: 0.6pt solid var(--line); }
+  .rows strong { font-weight: 600; }
+  .rows .when { font: 400 7.4pt/1.6 'Geist Mono', monospace; color: var(--muted); }
+  .rows .what { display: block; color: var(--muted); font-size: 7.6pt; }
+
+  /* Sidebar */
+  .side .entry + .entry { margin-top: 2.4mm; }
+  .side .entry__title { font-size: 8.8pt; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .chips li { list-style: none; padding: 0.7mm 2.1mm; border: 0.6pt solid var(--line); border-radius: 99px; font-size: 7.9pt; color: var(--ink); }
+  .plain { list-style: none; }
+  .plain li + li { margin-top: 1mm; }
+  .plain span { color: var(--muted); }
+  .certs li { font-size: 7.9pt; line-height: 1.38; }
+  .sub { margin: 2.2mm 0 1.2mm; font: 400 7pt/1 'Geist Mono', monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div>
+    <h1 class="name">Aiyana Mehta</h1>
+    <p class="role">Brand, product and interaction designer <span>· B.Des, FLAME University, Minor in Marketing</span></p>
+    <p class="links">
+      <a href="https://aiyanamehta31-alt.github.io/Aiyana-Design-Portfolio/">aiyanamehta31-alt.github.io/Aiyana-Design-Portfolio</a>
+      <a href="mailto:aiyanamehta31@gmail.com">aiyanamehta31@gmail.com</a>
+      <a href="https://www.linkedin.com/in/aiyana-mehta-541928321/">linkedin.com/in/aiyana-mehta-541928321</a>
+    </p>
+  </div>
+  <img class="photo" src="../assets/images/about/aiyana.webp" alt="Aiyana Mehta">
+</header>
+
+<div class="cols">
+  <main>
+    <section>
+      <h2>Profile</h2>
+      <p class="profile">Design student at FLAME University, Pune, minoring in Marketing. I build brands, packaging, products and working prototypes, and I pair a designer’s eye with a marketer’s sense of what people actually pick up. Alongside my degree I’ve led sales at a national gifting expo, run in-store pop-ups and designed for causes I care about.</p>
+    </section>
+
+    <section class="work">
+      <h2>Selected work</h2>
+      <div class="entry">
+        <span class="num">01</span>
+        <div>
+          <div class="entry__top"><span class="entry__title">Wiglet <span>· AI agent that plans your day</span></span><span class="entry__when">2026</span></div>
+          <p class="entry__tag">Solo · Agentic AI (DESG319) · Designed and built end to end</p>
+          <p>A voice-first desktop planner that reads Google Calendar and fits tasks into free time by itself, with classes locked in place. I designed and built all of it: Python, FastAPI, Whisper, the Groq LLM and an HTML/CSS/JS widget.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="num">02</span>
+        <div>
+          <div class="entry__top"><span class="entry__title">Maggi in France <span>· brand campaign and packaging</span></span><span class="entry__when">2026</span></div>
+          <p class="entry__tag">Team of 4 · DESG261 · Led most of the ideation</p>
+          <p>Relaunched Maggi Masala noodles for French supermarkets: a campaign idea, three posters, a new 70g pack with an EU label, an in-store sampling kit and a launch strategy. Co-made every output with Akshath Pissay.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="num">03</span>
+        <div>
+          <div class="entry__top"><span class="entry__title">Nexo <span>· desk companion, smart collar and app</span></span><span class="entry__when">2025</span></div>
+          <p class="entry__tag">Team project · Design thinking · Led most of the ideation</p>
+          <p>Helps busy owners and their dogs play together, even when apart. Field research and personas, then foam models, a 3D-printed body, an LED face, app screens and a team-built Figma prototype.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="num">04</span>
+        <div>
+          <div class="entry__top"><span class="entry__title">Branding <span>· five brand identities</span></span><span class="entry__when">2025</span></div>
+          <p class="entry__tag">Self-initiated · Solo · Illustrator and Photoshop</p>
+          <p>Velvet Vine, STATIC., KOMA, Meridian and Pebble &amp; Co., each from a blank page: the idea, logo, colours, type, packaging and the brand out in the world.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="num">05</span>
+        <div>
+          <div class="entry__top"><span class="entry__title">Codes <span>· creative coding</span></span><span class="entry__when">2026</span></div>
+          <p class="entry__tag">JavaScript · HTML Canvas · canvas-sketch</p>
+          <p>Generative sketches in shape, motion, type and space. In a group piece, I built the solar system: orbital motion, planet spacing and planet textures made in code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry__top"><span class="entry__title">Sales and PR Manager <span>· Nutovia</span></span><span class="entry__when">May – Jun 2025</span></div>
+        <ul>
+          <li>Led sales at the Gifts India Expo, India’s largest corporate-gifting exhibition, pitching Nutovia’s jaggery-sweetened peanut butter to corporate buyers.</li>
+          <li>Ran in-store sampling and pop-ups, securing placement in 3 new health food stores; targeted promotions lifted repeat sales by 5%.</li>
+          <li>Built partnerships with local wellness influencers and made customer education materials in line with the brand’s clean-eating values.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry__top"><span class="entry__title">Creative and Concept Development Intern <span>· Rising Energie</span></span><span class="entry__when">Sep – Nov 2024</span></div>
+        <ul>
+          <li>Planned and ran 3 offline promotional campaigns, generating 50+ new customer leads.</li>
+          <li>Worked with 5 media representatives to secure brand coverage and a local partnership; in-person promotions added 5–8% to sales.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Leadership and volunteering</h2>
+      <ul class="rows">
+        <li><span><strong>Design Head</strong>, Girl Up Jaipur<span class="what">Branding and content for gender-equality events and fundraisers</span></span><span class="when">Nov – Dec 2023</span></li>
+        <li><span><strong>Creative Director</strong>, English for All<span class="what">Materials and outreach for community English workshops</span></span><span class="when">Aug – Sep 2023</span></li>
+        <li><span><strong>Volunteer</strong>, DESIRE Society<span class="what">Activity-based English and Hindi sessions for HIV-affected children</span></span><span class="when">May – Jun 2025</span></li>
+        <li><span><strong>PR and Communications</strong>, FLAME Music Club · <strong>Hospitality</strong>, Kurukshetra, FLAME</span><span class="when">2024 – 2025</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <aside class="side">
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry__title">Bachelor of Design</div>
+        <p>FLAME University, Pune<br>Major in Design, Minor in Marketing</p>
+        <p class="entry__when">2024 – 2028</p>
+      </div>
+      <div class="entry">
+        <div class="entry__title">A-Levels</div>
+        <p>Podar International School, Mumbai<br>Art &amp; Design, Business, Psychology, English</p>
+        <p class="entry__when">2022 – 2024</p>
+      </div>
+      <div class="entry">
+        <div class="entry__title">IGCSE</div>
+        <p>Podar International School, Mumbai</p>
+        <p class="entry__when">2020 – 2022</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tools</h2>
+      <ul class="chips">
+        <li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>Blender</li><li>Canva</li><li>VS Code</li><li>PowerPoint</li><li>Excel</li>
+      </ul>
+      <p class="sub">Code</p>
+      <ul class="chips">
+        <li>HTML / CSS</li><li>JavaScript</li><li>Python</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li>Brand identity</li><li>Packaging</li><li>Product design</li><li>User research</li><li>Prototyping</li><li>3D modelling</li><li>Creative coding</li><li>Sketching</li><li>Sculpting</li><li>Campaigns</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>English, French, Spanish, Hindi, Gujarati</p>
+    </section>
+
+    <section>
+      <h2>Certificates</h2>
+      <ul class="plain certs">
+        <li>Google UX Design Professional Certificate</li>
+        <li>CIID Pop-up School <span>· Copenhagen Institute of Interaction Design</span></li>
+        <li>Design Thinking for Innovation <span>· University of Virginia, Coursera</span></li>
+        <li>Leveraging Design Methods to Identify Business Opportunities <span>· Parsons, Coursera</span></li>
+        <li>Fundamentals of Design <span>· Coursera</span></li>
+        <li>Prototyping as a Process, 5-day workshop</li>
+        <li>Art of India Exhibition <span>· exhibitor</span></li>
+        <li>Elementary and Intermediate Drawing Exams <span>· Maharashtra State Board of Art Education</span></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+</body>
+</html>

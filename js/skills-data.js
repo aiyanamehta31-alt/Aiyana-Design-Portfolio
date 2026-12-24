@@ -28,19 +28,19 @@
        screen      video: 'clip.mp4' (muted loop); poster: still frame
    ===================================================================== */
 window.SKILLS_LOCKER = {
-  portrait: 'assets/images/skills/portrait-pixel.png',   // her headshot, pixelated 48 × 57 in 28 colours, the pale wall behind her darkened
+  portrait: 'assets/images/skills/portrait-pixel.png?v=2',   // her headshot, pixelated 96 × 114 in 64 colours so her face reads clearly, the pale wall behind her darkened
   title: 'Designer',
   notes: {
     about: 'a designer with a marketer’s brain.',   // her call: "two short lines, u decide" (Dec 2025)
     here: 'make brands people want to pick up.'
   },
-  // [NEEDS FROM AIYANA: the final list, and each official logo file]
+  // Logos drawn as SVG to match each app's icon (she asked for the real logos, Dec 2026)
   tools: [
-    { name: 'Photoshop', logo: '' },
-    { name: 'Illustrator', logo: '' },
-    { name: 'Figma', logo: '' },
-    { name: 'Blender', logo: '' },
-    { name: 'After Effects', logo: '' }
+    { name: 'Photoshop', logo: 'assets/images/skills/logos/photoshop.svg' },
+    { name: 'Illustrator', logo: 'assets/images/skills/logos/illustrator.svg' },
+    { name: 'Figma', logo: 'assets/images/skills/logos/figma.svg' },
+    { name: 'Blender', logo: 'assets/images/skills/logos/blender.svg' },
+    { name: 'After Effects', logo: 'assets/images/skills/logos/after-effects.svg' }
   ]
 };
 

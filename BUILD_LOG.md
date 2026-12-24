@@ -4,6 +4,13 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-24 · A new resume, a clearer portrait, real logos on the locker
+
+- **Resume:** `assets/Aiyana-Mehta-Resume.pdf` is a new one-page A4 resume, approved by Aiyana. Its source is `resume/resume.html`, and the command to remake the PDF is in its top comment. It adds a Selected work section (Wiglet, Maggi in France, Nexo, Branding, Codes), with facts taken only from the project pages. Experience, volunteering, education, languages and certificates come from her old resume. Her phone number is left off because the PDF is public. The Resume links in `index.html` now end in `?v=2`.
+- **Portrait:** remade at 96 × 114 pixels in 64 colours (it was 48 × 57) because she said her face wasn't clear. The wall mask is wider, which removes the pale outline round her hair.
+- **Stickers:** `assets/images/skills/logos/*.svg` are drawn to match the Photoshop, Illustrator, Figma, Blender and After Effects icons, replacing "logo to come". `skills-data.js?v=4`.
+- Still open: whether to add her phone number or After Effects to the resume.
+
 ## 2026-12-23 · The locker poster is her pixel portrait
 
 - `assets/images/skills/portrait-pixel.png`: her headshot, cropped to the poster, shrunk to 48 × 57 pixels in 28 colours. The pale wall behind her is darkened so the gold halo stands out. The gap marker is gone from `js/skills-data.js`.

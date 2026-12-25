@@ -28,7 +28,7 @@
        screen      video: 'clip.mp4' (muted loop); poster: still frame
    ===================================================================== */
 window.SKILLS_LOCKER = {
-  portrait: 'assets/images/skills/portrait-pixel.png?v=2',   // her headshot, pixelated 96 × 114 in 64 colours so her face reads clearly, the pale wall behind her darkened
+  portrait: 'assets/images/skills/portrait-pixel.png?v=3',   // her headshot, 96 × 114 in 128 colours; only the wall (traced from the photo edges) is swapped for flat grey, so her skin is untouched
   title: 'Designer',
   notes: {
     about: 'a designer with a marketer’s brain.',   // her call: "two short lines, u decide" (Dec 2025)

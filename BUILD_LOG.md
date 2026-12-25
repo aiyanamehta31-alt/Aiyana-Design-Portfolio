@@ -4,6 +4,11 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-25 · Her face on the locker poster, fixed
+
+- She said the 96 × 114 portrait made her face look wrong. The cause: the wall-darkening mask also caught pale highlights on her skin (nose, forehead, chin), and a sharpening pass made the patches worse.
+- `assets/images/skills/portrait-pixel.png` is remade. The wall is traced only from the photo's top and side edges, and that area is swapped for one flat grey (#58564F). Her skin and hair aren't touched, nothing is sharpened, and it's 128 colours. `skills-data.js?v=5`, portrait `?v=3`.
+
 ## 2026-12-24 · A new resume, a clearer portrait, real logos on the locker
 
 - **Resume:** `assets/Aiyana-Mehta-Resume.pdf` is a new one-page A4 resume, approved by Aiyana. Its source is `resume/resume.html`, and the command to remake the PDF is in its top comment. It adds a Selected work section (Wiglet, Maggi in France, Nexo, Branding, Codes), with facts taken only from the project pages. Experience, volunteering, education, languages and certificates come from her old resume. Her phone number is left off because the PDF is public. The Resume links in `index.html` now end in `?v=2`.

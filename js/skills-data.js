@@ -1,21 +1,21 @@
 /* =====================================================================
-   SKILLS · everything the locker and the show-and-tell stage show
+   SKILLS · everything the Skills room and the skills sheet show
    Adding work means editing only this file (and adding the files).
 
-   THE LOCKER
-   - portrait: path to the pixel portrait (assets/images/skills/portrait-pixel.png).
-     Empty = the placeholder silhouette.
-   - notes: the two handwritten lines inside the locker.
-   - tools: the stickers on the inside of the door. `logo` is the official
-     logo file in assets/images/skills/logos/ (used unaltered, only to show
-     the software). Empty = a labelled placeholder sticker with the name.
+   THE ROOM (homepage, js/home/studio.js)
+   - SKILLS_ME: the pixel portrait, her title, the two short lines and the
+     tools she uses (shown as plain words, nothing to click).
+   - One card on the wall for every skill below that has at least one piece
+     without `placeholder: true`. A skill with only placeholders stays off
+     the wall (and out of the sheet) until its work is in (her call, Dec 2026).
+   - `line` on a skill: one line under its name when the card is opened.
 
-   THE STAGE: one entry per skill, in "class schedule" order.
+   THE SHEET (#project/skills/<skill>): one entry per skill.
    Each piece:
      title, line (one line), tools (list)
      type: model | phone | can | box | poster | prints | sketchbook | screen
-     still: an image of the piece (shown from file://, without WebGL, and in
-            the gallery). alt: what that image shows.
+     still: an image of the piece (the card cover, the room and the sheet).
+     alt: what that image shows.
      placeholder: true until the real work is in.
      and, by type:
        model       models: [{ name, src: 'x.bin', still, line }] (tools/stl-to-bin.py),
@@ -28,14 +28,15 @@
        sketchbook  pages: ['sketch-1.webp', ...] (shown two at a time)
        screen      video: 'clip.mp4' (muted loop); poster: still frame
    ===================================================================== */
-window.SKILLS_LOCKER = {
+window.SKILLS_ME = {
   portrait: 'assets/images/skills/portrait-pixel.png?v=3',   // her headshot, 96 × 114 in 128 colours; only the wall (traced from the photo edges) is swapped for flat grey, so her skin is untouched
   title: 'Designer',
   notes: {
     about: 'a designer with a marketer’s brain.',   // her call: "two short lines, u decide" (Dec 2025)
     here: 'make brands people want to pick up.'
   },
-  // Logos drawn as SVG to match each app's icon (she asked for the real logos, Dec 2026)
+  // The software she uses. The room shows the names as plain words; the logo files
+  // (drawn SVGs) are kept for later use.
   tools: [
     { name: 'Photoshop', logo: 'assets/images/skills/logos/photoshop.svg' },
     { name: 'Illustrator', logo: 'assets/images/skills/logos/illustrator.svg' },
@@ -55,6 +56,7 @@ window.SKILLS = [
   {
     slug: '3d-modelling',
     name: '3D modelling and animation',
+    line: 'Animal figurines I modelled in Blender for 3D printing, each on its own base.',
     object: 'figure',
     pieces: [
       // Wildabout: her Blender figurines for 3D printing (Wildabout_3D_prints.zip, Dec 2026).
@@ -95,12 +97,14 @@ window.SKILLS = [
   {
     slug: 'graphic-design',
     name: 'Graphic design',
+    line: 'Packaging from my own brands: the Velvet Vine can and the KOMA takeout box.',
+    // Tools: her brand work is Illustrator with some Photoshop (her words, 2026-12-01).
     object: 'poster',
     pieces: [
-      { title: 'Velvet Vine can', line: 'The botanical sparkling water can, with its own label from the brand book.', tools: ['[NEEDS FROM AIYANA: tools]'],
+      { title: 'Velvet Vine can', line: 'The botanical sparkling water can, with its own label from the brand book.', tools: ['Illustrator', 'Photoshop'],
         type: 'can', label: BR + 'velvet-vine/can-label.webp', body: '#EEE8DE',
         still: BR + 'velvet-vine/vv-slide-4-packaging.webp', alt: 'Three cream Velvet Vine cans with a purple vine illustration, on marble.' },
-      { title: 'KOMA takeout box', line: 'The bao brand’s black takeout box, with its green steam mark.', tools: ['[NEEDS FROM AIYANA: tools]'],
+      { title: 'KOMA takeout box', line: 'The bao brand’s black takeout box, with its green steam mark.', tools: ['Illustrator', 'Photoshop'],
         type: 'box', front: BR + 'koma/box-front.webp', lid: BR + 'koma/box-lid.webp', body: '#141414',
         still: BR + 'koma/koma-slide-6-packaging.webp', alt: 'A black KOMA takeout box with a green steam mark and wordmark.' },
       { title: '[NEEDS FROM AIYANA: poster title]', line: 'A placeholder poster. The back will show the process.', tools: ['Illustrator'],

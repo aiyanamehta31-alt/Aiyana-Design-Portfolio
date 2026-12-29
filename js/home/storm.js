@@ -128,7 +128,7 @@
     if (document.hidden) audio.ac.suspend(); else audio.ac.resume();
   });
 
-  // Other parts of the site (the locker's clunk) only make a sound when this is on.
+  // Other parts of the site only make a sound when this is on.
   window.siteSound = {
     on: function () { return !!(audio && playing && !muted); },
     context: function () { return audio ? audio.ac : null; },

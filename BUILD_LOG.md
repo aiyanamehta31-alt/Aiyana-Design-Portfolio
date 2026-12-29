@@ -802,3 +802,11 @@ A dated entry for every change to the portfolio: what changed, why, which source
 - Coming back from a brand page plays it again and opens the brand just read.
 - The old five tall covers are gone; the intro text and tags sit below the shelf. Pebble's small labels use a deeper coral (#A8322E) so they read on yellow.
 - The curved 3D scroll from her first reference is kept for the 3D printing work later.
+
+## 2026-12-29 · Skills: the locker becomes a room (uncommitted)
+- Her feedback on the locker: the shelf objects had no labels, so nothing said "photography" or "Blender"; the AIYANA sticker's dot and smile made no sense; the app-logo stickers looked like buttons but did nothing. She liked the opening effect but wanted something clearer.
+- Her reference (Pinterest): a desk under a row of story cards on the wall; clicking one opens it slightly on the wall.
+- Built: `css/studio.css`, `js/home/studio.js`. One card per skill that has real work (her call: empty skills stay hidden until their work is in), each with name, tools, cover and an "Open +" pill. Opening a card spreads its work out on the wall with a name under each piece; 3D modelling gets the live Wildabout model. "See all of it" opens the full sheet.
+- Her portrait, "Designer", the two lines and her tools (as plain words) sit beside the desk.
+- Removed: `js/home/locker.js`, `css/skills.css`. The skills sheet also hides empty skills and placeholder pieces now.
+- Graphic design pieces' tools filled from her own words (Illustrator, with some Photoshop).

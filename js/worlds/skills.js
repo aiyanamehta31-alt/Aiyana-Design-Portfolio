@@ -10,13 +10,21 @@
 
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rich(v) { return esc(v).replace(/\[NEEDS FROM AIYANA[^\]]*\]/g, function (m) { return '<mark class="needs">' + m + '</mark>'; }); }
+  // Only skills with real work, and only their real pieces (her call, Dec 2026:
+  // a skill shows once its work is in). Same rule as the room (js/home/studio.js).
+  function shown() {
+    return (window.SKILLS || []).map(function (s) {
+      var pieces = (s.pieces || []).filter(function (p) { return !p.placeholder; });
+      return pieces.length ? { slug: s.slug, name: s.name, pieces: pieces } : null;
+    }).filter(Boolean);
+  }
   function skillOf(slug) {
-    var all = window.SKILLS || [];
+    var all = shown();
     return all.filter(function (s) { return s.slug === slug; })[0] || all[0];
   }
 
   function galleryHTML(slug) {
-    var all = window.SKILLS || [];
+    var all = shown();
     var s = skillOf(slug);
     if (!s) return '';
     var i = all.indexOf(s);
@@ -36,7 +44,6 @@
           '<h3>' + rich(p.title) + '</h3><p>' + rich(p.line) + '</p>' +
           '<ul class="sk-tools">' + (p.tools || []).map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '</ul></li>';
       }).join('') + '</ul>' +
-      (s.pieces.some(function (p) { return p.placeholder; }) ? '<p class="sk-note"><mark class="needs">[NEEDS FROM AIYANA: the work for this skill]</mark></p>' : '') +
       '<a class="sk-back" href="#skills" data-cs-back>Back to Skills</a>' +
     '</div></section>';
   }

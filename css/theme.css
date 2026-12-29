@@ -133,9 +133,28 @@ html[data-theme="light"] .project-card__media--phone {
 html[data-theme="light"] .project-card:hover .project-card__media,
 html[data-theme="light"] .project-card:focus-within .project-card__media { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), var(--shadow-soft); }
 
-/* Skills: the steel locker stays steel; its shadow on the floor softens */
-html[data-theme="light"] .locker-scene__floor { opacity: 0.4; }
-html[data-theme="light"] .locker-scene__pool { background: radial-gradient(45% 55% at 50% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%); }
+/* Skills: the room turns into a bright studio, like her reference */
+html[data-theme="light"] .studio {
+  --st-wall: #ECEBE8; --st-wall-lit: #F8F7F5; --st-floor: #E1E0DC;
+  --st-card: #FFFFFF; --st-card-line: rgba(20, 20, 20, 0.07);
+  --st-ink: #141414; --st-soft: #5C5750;
+  --st-top: #FFFFFF; --st-leg: #C4C1BB; --st-chair: #1E1E20; --st-chair-leg: #3C3C40;
+}
+html[data-theme="light"] .studio::after { background: linear-gradient(90deg, transparent, rgba(20, 20, 20, 0.1) 20%, rgba(20, 20, 20, 0.1) 80%, transparent); }
+html[data-theme="light"] .studio-card__btn { box-shadow: 0 30px 50px -28px rgba(40, 36, 30, 0.35); }
+html[data-theme="light"] .studio-card__btn:hover { box-shadow: 0 40px 60px -28px rgba(40, 36, 30, 0.4); }
+html[data-theme="light"] .studio-art__shadow { fill: rgba(40, 36, 30, 0.14); }
+html[data-theme="light"] .studio-art__top { filter: drop-shadow(0 2px 2px rgba(40, 36, 30, 0.18)); }
+html[data-theme="light"] .studio-art__pencil--c { stroke: #8E8880; }
+html[data-theme="light"] .studio-item__frame { background: #E4E2DE; box-shadow: 0 24px 40px -24px rgba(40, 36, 30, 0.4); }
+html[data-theme="light"] .studio-stage { background: radial-gradient(70% 70% at 50% 40%, #FFFFFF, #DAD8D3 80%); }
+html[data-theme="light"] .studio-pick button:hover { border-color: rgba(20, 20, 20, 0.3); }
+html[data-theme="light"] .studio-pick button[aria-pressed="true"] { background: #141414; border-color: #141414; color: #F7F7F4; }
+html[data-theme="light"] .studio-btn { border-color: rgba(20, 20, 20, 0.2); }
+html[data-theme="light"] .studio-btn:hover { border-color: rgba(20, 20, 20, 0.45); }
+html[data-theme="light"] .studio-btn--solid { background: #141414; border-color: #141414; color: #F7F7F4; }
+html[data-theme="light"] .studio-btn--solid:hover { background: #845B23; border-color: #845B23; }
+html[data-theme="light"] .studio-me__face { box-shadow: 0 10px 20px -12px rgba(40, 36, 30, 0.45); }
 
 /* About: the desktop keeps its wallpaper; the widgets turn to frosted white */
 html[data-theme="light"] .desk { background: #E9E9E4; box-shadow: 0 0 0 1px var(--glass-edge), 0 50px 90px -50px rgba(40, 36, 28, 0.45); }

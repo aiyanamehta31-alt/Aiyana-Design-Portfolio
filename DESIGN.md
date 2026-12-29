@@ -160,17 +160,16 @@ Built to match the reference frames. The code lives in `index.html` (section `.h
 - Hover: the picture zooms slightly, the card lifts and the name turns amber. No amber edge round the picture (a faint white one only); keyboard focus keeps its amber outline.
 - Below them, **Explore more projects** opens the **All projects** view (`#work/all`): all five projects, Codes included, on the same black. "Back" (or Esc, or the browser's back button) returns to the same scroll position.
 
-### Section 4: Skills, the locker
+### Section 4: Skills, the room
 
-Code: `index.html` (section `.skills`), `css/skills.css`, `js/home/locker.js`; all content in **`js/skills-data.js`**. Galleries: `projects/skills.js`, `js/worlds/skills.js`, `css/worlds/skills.css`. Reference: `references/locker-reference.png` (look and feel only).
+Code: `index.html` (section `.skills`), `css/studio.css`, `js/home/studio.js`; all content in **`js/skills-data.js`**. The full sheet: `projects/skills.js`, `js/worlds/skills.js`, `css/worlds/skills.css`. Reference: her Pinterest pin of a desk under a wall of story cards (Dec 2026; look and feel only). Replaced the locker on 2026-12-29 (her words: nothing inside the locker was clear or labelled).
 
-- **The locker (closed):** one grey steel school locker centred on the black, lit softly from above. CSS 3D with brushed-steel gradients; vents, hinges, handle, the "AIYANA" nameplate and the padlock are SVG.
-- **The padlock** wiggles every few seconds and on hover, with "Open my locker" under it. Drag the dial a full turn, or click, Enter or Space, to open it.
-- **Opening:** the door swings open in 900 ms with a small overshoot, the strip light flickers twice and stays on, and the doodles and handwriting (Caveat) write themselves in. A soft clunk plays only if the storm mixer's sound is already on.
-- **Inside:** the pixel portrait, "Designer" with a halo, "About me…" and "I'm here to…", and stickers on the door (drag them on desktop; "Put back" returns them).
-- **The shelf:** six objects (camera, sketchbook, tablet, 3D figure, clapper, rolled poster). Hover wiggles and names them; a click opens that skill's work in the glass sheet (`#project/skills/<skill>`).
-- The 3D show-and-tell stage and its Period 1–6 tabs were removed on 2026-11-23: there isn't enough 3D work to show yet.
-- **Reduced motion:** the locker opens instantly with no flicker or wipe.
+- **The room:** a quiet wall lit from above, a floor line, and her desk drawn in SVG (trestle legs, a black chair seen from behind, a mug of pencils, a plant that sways slightly). Dark by default; in light mode it becomes a bright studio like the reference.
+- **The cards:** one per skill that has real work (a skill whose pieces are all placeholders stays off the wall and out of the sheet). Each card says the skill's name and its tools, shows a cover image and has an "Open +" pill, so it reads as something to click. The cards float gently; if they don't fit they drift sideways and stop under the pointer, a finger or keyboard focus.
+- **Opening a card:** it opens a little, on the wall itself: the other cards step back, and the work spreads out from where the card was, every piece with its name under it. 3D modelling has the live Wildabout model (drag to turn, buttons to switch animals) in the middle with a render of each animal around it. "See all of it" opens the full skills sheet; "Back to the wall" or Escape closes it.
+- **Beside the desk:** her pixel portrait, "Designer", her two lines, and the tools she uses written as plain words (no logo stickers that look like buttons).
+- **Phones:** the cards and the opened pieces become swipe rows, with the next one peeking in.
+- **Reduced motion:** no floating, drifting or swaying; the pieces appear in place.
 
 ### Section 5: About, as Aiyana's desktop
 

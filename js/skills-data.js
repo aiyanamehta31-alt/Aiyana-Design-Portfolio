@@ -49,6 +49,7 @@ window.SKILLS_ME = {
 };
 
 (function () {
+var PHOTO = 'assets/images/skills/photography/';   // her photos (2026-12-30)
 var PH = 'assets/images/skills/placeholders/';
 var BR = 'assets/images/projects/branding/';
 var WA = 'assets/images/skills/wildabout/';
@@ -171,10 +172,20 @@ window.SKILLS = [
   {
     slug: 'photography',
     name: 'Photography',
+    line: 'People going about their day: a fruit seller, a man on a busy street, a morning read in the park.',
     object: 'camera',
     pieces: [
-      { title: '[NEEDS FROM AIYANA: series title]', line: 'A stack of placeholder prints. Click to deal the next one.', tools: ['[NEEDS FROM AIYANA: camera]'],
-        type: 'prints', prints: [], still: PH + 'prints.svg', alt: 'Placeholder: a small stack of photo prints.', placeholder: true }
+      // Her own photos, sent 2026-12-30 (originals in folders /portfolio/photography).
+      // Titles and lines only say what is in the picture; place and camera: [NEEDS FROM AIYANA].
+      { title: 'Fruit stall', line: 'A fruit seller smiling from his blue shelves of bananas and papayas.', tools: [],
+        type: 'still', ratio: '1264 / 767', still: PHOTO + 'fruit-stall.webp',
+        alt: 'An older man in a cream kurta sits behind a table of bananas and papayas, in front of blue shelves of fruit.' },
+      { title: 'On the street', line: 'A man stands still in a green shirt while the street rushes past behind him.', tools: [],
+        type: 'still', ratio: '1264 / 751', still: PHOTO + 'street.webp',
+        alt: 'An older man in a green shirt stands among parked bikes and scooters while people walk past on a busy street.' },
+      { title: 'Morning read', line: 'A man reading his papers on the grass in low morning sun.', tools: [],
+        type: 'still', ratio: '1600 / 1068', still: PHOTO + 'park-reading.webp',
+        alt: 'A white-haired man in a white shirt sits on the grass reading papers, lit by low sun, with trees and a tower behind.' }
     ]
   }
 ];

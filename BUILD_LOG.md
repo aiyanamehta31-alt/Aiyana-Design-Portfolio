@@ -4,6 +4,13 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-30 · Skills: Photography goes up on the wall
+
+- She sent three of her own street photos and asked for them in Skills › Photography: a fruit seller at his blue stall, a man in a green shirt on a busy street, and a man reading on the grass in morning sun.
+- They replace the Photography placeholder in `js/skills-data.js` as three `still` pieces (titled Fruit stall, On the street and Morning read), so the skill now shows as a fourth card on the wall, with the fruit stall as its cover. They're saved in `assets/images/skills/photography/` as WebP, and her originals are in `folders /portfolio/photography/`.
+- The titles and lines only say what's in each picture. The place and the camera are not known, so neither is named: [NEEDS FROM AIYANA].
+- `skills-data.js?v=9`.
+
 ## 2026-12-30 · Branding: zoomed out, gaps filled, more pieces
 
 - She asked for everything a little zoomed out (too much scrolling), the empty space at the bottom of Velvet Vine's grid filled, and more generated pieces so the brands look fuller.

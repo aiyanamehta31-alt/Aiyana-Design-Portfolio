@@ -4,6 +4,13 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-30 · Hello in five languages, and never "student"
+
+- She asked to drop "student" wherever it described her, to present herself as a designer, and gave the new intro in her own words, opening like Prapti's "Hi, my name is" (the flow only, nothing copied).
+- **Intro:** "Hi, I'm Aiyana. I'm a designer with a marketer's brain." and one line, "I wander, play and sketch until an idea clicks, and once I have a goal, I get there." The "Hello" label is gone. The "Hi" cycles through her five languages from her resume (Hi, Bonjour, Hola, नमस्ते, કેમ છો) in `js/home/intro.js`, and pauses off screen; reduced motion shows "Hi" only. The second paragraph (brands, packaging, products and code; looking for a summer internship) is dropped, as her text left it out.
+- **"Student" removed:** the hero line ("A designer with a marketer's brain. Fun on the outside, focused underneath."), the meta description, and the resume profile ("Designer, studying for a Bachelor of Design…"); the PDF is remade, still one page (`?v=3`). Mentions of other students (Nexo photos, Wiglet's and Maggi's audiences) stay.
+- `style.css?v=21`, `intro.js?v=2`.
+
 ## 2026-12-30 · Skills: Photography goes up on the wall
 
 - She sent three of her own street photos and asked for them in Skills › Photography: a fruit seller at his blue stall, a man in a green shirt on a busy street, and a man reading on the grass in morning sun.

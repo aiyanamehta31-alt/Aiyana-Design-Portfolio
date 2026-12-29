@@ -488,11 +488,19 @@ html.js .site-header {
   line-height: 1.04;
   color: var(--c-ink);
   text-wrap: balance;
-  margin-top: 14px;
 }
 /* js/home/intro.js wraps each word; they light from grey to white as they scroll by */
 .intro__title .lw { color: #3A3A3A; transition: color 500ms ease; }
 .intro__title .lw.is-lit { color: var(--c-ink); }
+/* "Hi, I'm Aiyana." on one line, so a longer hello never pushes the rest about */
+.intro__line { display: block; }
+.intro__line--hi { white-space: nowrap; }
+.intro__hi { display: inline-block; transition: opacity 220ms ease, transform 220ms cubic-bezier(.2,.7,.2,1); }
+.intro__hi.is-out { opacity: 0; transform: translateY(-0.18em); }
+.intro__hi.is-in { opacity: 0; transform: translateY(0.18em); transition: none; }
+.intro__hi:lang(hi), .intro__hi:lang(gu) { letter-spacing: 0; font-family: var(--font-display), "Kohinoor Devanagari", "Kohinoor Gujarati", "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif; }
+.intro__text--lede { max-width: 36em; margin-top: var(--space-l); font-size: clamp(17px, 1.5vw, 20px); }
+@media (prefers-reduced-motion: reduce) { .intro__hi { transition: none; } }
 .intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m) var(--space-l); margin-top: var(--space-l); }
 .intro__text { color: var(--c-soft); font-size: 17px; line-height: 1.65; }
 .intro__what { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--space-l); }

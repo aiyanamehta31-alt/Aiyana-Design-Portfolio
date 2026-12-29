@@ -1,9 +1,9 @@
 # DESIGN.md — Aiyana's portfolio brief
 
 > The source of truth for this portfolio. Refer back to this in future prompts.
-> Last updated 2026-12-30 (Branding zoomed out, grids filled, 6 pieces per strip). 2026-12-29 (Branding: generated planning pages, a strip of new pieces, grey, no repeats; see "Project worlds: Brands"). 2026-11-23 (branch `simplify`): one pure black, a Hello section after the hero, a narrow two-column work grid (Nexo, Branding, Maggi, Wiglet), the journey world (the result first, then numbered chapters) for Maggi and Branding, the Skills stage removed, and the guide light replaced by a fabric the cursor bends (see "Homepage", "The fabric" and "Project worlds: Journey"). 2026-11-05: the homepage redesigned as one black world, with a calm type scale, a Skills placeholder, About as Aiyana's desktop and a wandering guide light (see "Homepage"). 2026-10-27: Wiglet added as the first project (see "Project worlds: Wiglet"). 2026-10-25: Nexo rebuilt as its own world inside the glass sheet (see "Project worlds: Nexo"). 2026-10-23: case studies added as a glass sheet over the homepage (first project: Nexo). 2026-10-22: hero rebuilt as a black stage with a constant, perspective wheel matching the Quadro reference frames.
+> Last updated 2026-12-30 (Hello rewritten with a hello in five languages; "student" removed; Photography skill; Branding zoomed out, grids filled, 6 pieces per strip). 2026-12-29 (Branding: generated planning pages, a strip of new pieces, grey, no repeats; see "Project worlds: Brands"). 2026-11-23 (branch `simplify`): one pure black, a Hello section after the hero, a narrow two-column work grid (Nexo, Branding, Maggi, Wiglet), the journey world (the result first, then numbered chapters) for Maggi and Branding, the Skills stage removed, and the guide light replaced by a fabric the cursor bends (see "Homepage", "The fabric" and "Project worlds: Journey"). 2026-11-05: the homepage redesigned as one black world, with a calm type scale, a Skills placeholder, About as Aiyana's desktop and a wandering guide light (see "Homepage"). 2026-10-27: Wiglet added as the first project (see "Project worlds: Wiglet"). 2026-10-25: Nexo rebuilt as its own world inside the glass sheet (see "Project worlds: Nexo"). 2026-10-23: case studies added as a glass sheet over the homepage (first project: Nexo). 2026-10-22: hero rebuilt as a black stage with a constant, perspective wheel matching the Quadro reference frames.
 
-I'm Aiyana, a design student building my portfolio for summer design internships at companies like Google, Microsoft, and design agencies. It must feel creative, personal, and professional, not like a generic AI-made template.
+I'm Aiyana, a designer building my portfolio for summer design internships at companies like Google, Microsoft, and design agencies. It must feel creative, personal, and professional, not like a generic AI-made template.
 
 ## References
 
@@ -127,7 +127,7 @@ Built to match the reference frames. The code lives in `index.html` (section `.h
 
 **Centre text** (centred, vertical centre at 69%)
 - Headline "Welcome to Aiyana's portfolio.": Geist 600, `#FFFFFF`, clamp(20px, 1.6vw, 26px) (phones clamp(18px, 5vw, 22px)), letter-spacing -0.03em, line-height 1.15. Small and confident, not a huge hero headline.
-- Paragraph, 14px below: "A design student who designs journeys, not just screens. Fun on the outside, focused underneath." Geist 400, `#8A8A8A`, clamp(14px, 1.05vw, 16px), line-height 1.45, max-width 380px.
+- Paragraph, 14px below: "A designer with a marketer’s brain. Fun on the outside, focused underneath." Geist 400, `#8A8A8A`, clamp(14px, 1.05vw, 16px), line-height 1.45, max-width 380px.
 
 **Top bar** (over the hero, transparent, padding 34px 32px)
 - Left: my own monogram mark (a white circle with an "A", 28px), then "Aiyana Mehta" (`#FFFFFF`) over "Design portfolio" (`#8A8A8A`), Geist 14px.
@@ -151,8 +151,9 @@ Built to match the reference frames. The code lives in `index.html` (section `.h
 
 ### Section 2: Hello
 
-- Straight after the hero, before the work: who I am. Label "Hello", then "I'm Aiyana, a design student who designs journeys, not just screens." in Funnel Display, whose words light from grey to white as they scroll by (`js/home/intro.js`, any `[data-light-words]` heading; shown lit with reduced motion).
-- Two short paragraphs side by side (one column on phones) and six pills for what I work on. School, course and year still to add.
+- Straight after the hero, before the work: who I am, in her own words (2026-12-30), opening like a hello rather than a label: "Hi, I'm Aiyana. / I'm a designer with a marketer's brain." in Funnel Display, then one paragraph: "I wander, play and sketch until an idea clicks, and once I have a goal, I get there." No "Hello" label above it. The words light from grey to white as they scroll by (`js/home/intro.js`, any `[data-light-words]` heading). The "Hi" cycles through the five languages she speaks: Hi, Bonjour, Hola, नमस्ते, કેમ છો, resting longest on "Hi"; "Hi, I'm Aiyana." never wraps, so nothing moves when the word changes. It pauses off screen; with reduced motion it stays "Hi", lit.
+- **Never "student" (2026-12-30, her call):** she is presented as a designer everywhere (site copy, meta description, resume profile). Her degree and years stay as plain facts.
+- One short paragraph and six pills for what I work on, then her degree, school and years in small grey type.
 
 ### Section 3: Selected work
 

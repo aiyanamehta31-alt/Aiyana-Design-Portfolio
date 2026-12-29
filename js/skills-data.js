@@ -4,7 +4,7 @@
 
    THE ROOM (homepage, js/home/studio.js)
    - SKILLS_ME: the pixel portrait, her title, the two short lines and the
-     tools she uses (shown as plain words, nothing to click).
+     tools she uses. Kept for later: the rebuilt room (2026-12-30) doesn't show it.
    - One card on the wall for every skill below that has at least one piece
      without `placeholder: true`. A skill with only placeholders stays off
      the wall (and out of the sheet) until its work is in (her call, Dec 2026).

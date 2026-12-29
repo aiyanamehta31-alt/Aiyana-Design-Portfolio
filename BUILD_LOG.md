@@ -4,6 +4,15 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-30 · Skills: the room rebuilt to match her pin
+
+- She asked why Skills didn't look like her Pinterest reference. It didn't: the room had only borrowed the idea (cards over a desk). The pin is a big pale wall, thin paper cards, a real desk, and the picked card's picture spilling out onto the wall; ours was a dark rounded box, chunky dark cards with "Open +" pills, a small drawn desk, her portrait beside it, and a panel of thumbnails when opened.
+- Her call: dim wall in dark mode, pale in light mode.
+- **Rebuilt** `js/home/studio.js` and `css/studio.css`: an edge-to-edge wall; paper cards with light type, the cover bleeding to the card's edges and a small "+" corner; opening slides the other cards off, glides the picked one to the middle, spreads its cover behind it as mist, and pins up to four pieces around it, frameless with small labels (the live 3D model among them for 3D modelling). "Skills" and the list of skills sit in the bottom-left corner; the section heading and her portrait/bio are gone from the room.
+- **Desk:** `assets/images/skills/desk.webp`, generated in ChatGPT on a transparent background (a stand-in prop, not her work); dimmed in dark mode. The SVG desk is gone.
+- Light-mode room colours moved from `css/theme.css` into `css/studio.css`. `studio.css?v=3`, `studio.js?v=3`, `theme.css?v=10`.
+- Checked at 1440 (all four cards open and close; light and dark) and 375 (no sideways scroll; the open view centred after a fix to its grid width).
+
 ## 2026-12-30 · Hello in five languages, and never "student"
 
 - She asked to drop "student" wherever it described her, to present herself as a designer, and gave the new intro in her own words, opening like Prapti's "Hi, my name is" (the flow only, nothing copied).

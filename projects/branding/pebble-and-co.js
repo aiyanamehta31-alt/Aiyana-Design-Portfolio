@@ -25,7 +25,9 @@ window.BRANDS['pebble-and-co'] = {
     { src: 'pebble-more-2.webp', width: 1448, height: 1086, caption: 'Lunchbox and bottle',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
       alt: 'A sky blue Pebble & Co. lunchbox and a coral water bottle with the sun mascot, on a wooden table with crayons and an apple.' },
     { src: 'pebble-more-3.webp', width: 1448, height: 1086, caption: 'Shop shelf',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'Rounded wooden shelves of Pebble & Co. boxes, stacking toys and sun plushes under a big sun mascot sign.' }
+      alt: 'Rounded wooden shelves of Pebble & Co. boxes, stacking toys and sun plushes under a big sun mascot sign.' },
+    { src: 'pebble-more-4.webp', width: 1448, height: 1086, caption: 'Gift bag',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A sunshine yellow Pebble & Co. gift bag with the sun mascot, coral tissue and a wooden rainbow toy, on a cream rug by a blue cushion.' }
   ],
   images: 'assets/images/projects/branding/pebble-and-co/',
 

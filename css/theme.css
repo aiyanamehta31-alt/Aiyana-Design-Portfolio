@@ -168,8 +168,8 @@ html[data-theme="light"] {
 html[data-theme="light"] .cs-sheet.bd-sheet,
 html[data-theme="light"] .cs-sheet.bd-sheet .cs-bar { background-color: #F4F3EF; }
 html[data-theme="light"] .bd-view--shelf { background: #F4F3EF; color: #141414; }
-html[data-theme="light"] .bd-shelf-top__text { color: #55504A; }
-html[data-theme="light"] .bd-shelf-top__tags,
+html[data-theme="light"] :is(.bd-books__line, .bd-books-about__text) { color: #55504A; }
+html[data-theme="light"] :is(.bd-books__hint, .bd-books-about__tags),
 html[data-theme="light"] .bd-shelf__hint { color: #615C55; }
 html[data-theme="light"] .bd-cover:focus-visible { outline-color: #141414; }
 html[data-theme="light"] .bd-view--shelf .bd-out .bd-wide { box-shadow: inset 0 1px 0 rgba(20, 20, 20, 0.14); }
@@ -195,3 +195,21 @@ html[data-theme="light"] .hero-brand__mark path { stroke: #F7F7F4; }
 html[data-theme="light"] .lock-hint { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 10px rgba(0, 0, 0, 0.55); }
 /* The cover sketch draws light on black; in light mode it turns into ink on paper */
 html[data-theme="light"] .cd-cover__art { filter: invert(1) hue-rotate(180deg); }
+
+/* Wildabout viewer in light mode */
+html[data-theme="light"] .sk-stage { background: radial-gradient(120% 90% at 50% 38%, #F2F2EE 0%, #E2E2DD 60%, #D4D4CE 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+html[data-theme="light"] .sk-stage::before { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent); }
+html[data-theme="light"] .sk-stage__cap strong { color: #141414; }
+html[data-theme="light"] :is(.sk-stage__cap span, .sk-stage__hint, .sk-stage__wait, .sk-set__sub, .sk-pick__btn) { color: #55554F; }
+html[data-theme="light"] .sk-pick__btn[aria-pressed="true"] { color: #141414; }
+html[data-theme="light"] .sk-pick__btn img { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+html[data-theme="light"] .sk-pick__btn[aria-pressed="true"] img { box-shadow: 0 0 0 2px #8A5A14; }
+html[data-theme="light"] .sk-stage__canvas:focus-visible { box-shadow: inset 0 0 0 2px #8A5A14; }
+/* Branding bookshelf in light mode */
+html[data-theme="light"] .bd-books__floor::before { background: linear-gradient(90deg, transparent, rgba(20, 20, 20, 0.3) 20%, rgba(20, 20, 20, 0.3) 80%, transparent); }
+html[data-theme="light"] .bd-books__floor::after { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent); }
+html[data-theme="light"] .bd-bk__spine { box-shadow: 0 14px 22px -12px rgba(0, 0, 0, 0.35); }
+html[data-theme="light"] .bd-bk__cover { box-shadow: 0 22px 36px -16px rgba(0, 0, 0, 0.4), inset -3px 0 0 rgba(255, 255, 255, 0.12), inset -5px 0 0 rgba(0, 0, 0, 0.12); }
+html[data-theme="light"] .bd-books__go { background: #141414; color: #F7F7F4; }
+html[data-theme="light"] .bd-books__go:focus-visible, html[data-theme="light"] .bd-bk__link:focus-visible :is(.bd-bk__cover, .bd-bk__spine) { outline-color: #141414; }
+html[data-theme="light"] .bd-books-about { border-top-color: rgba(20, 20, 20, 0.12); }

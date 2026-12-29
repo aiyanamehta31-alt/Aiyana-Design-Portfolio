@@ -18,7 +18,8 @@
             the gallery). alt: what that image shows.
      placeholder: true until the real work is in.
      and, by type:
-       model       model: 'path/to/piece.glb' (Draco-compressed is fine)
+       model       models: [{ name, src: 'x.bin', still, line }] (tools/stl-to-bin.py),
+                   renders: [{ src, caption, alt }] (shown below the viewer)
        phone       screens: ['screen-1.webp', ...] (portrait images)
        can         label: image wrapped round the can; body: can colour
        box         front: image on the front; lid: image on the lid; body: box colour
@@ -47,6 +48,8 @@ window.SKILLS_LOCKER = {
 (function () {
 var PH = 'assets/images/skills/placeholders/';
 var BR = 'assets/images/projects/branding/';
+var WA = 'assets/images/skills/wildabout/';
+var MD = 'assets/models/wildabout/';
 
 window.SKILLS = [
   {
@@ -54,8 +57,30 @@ window.SKILLS = [
     name: '3D modelling and animation',
     object: 'figure',
     pieces: [
-      { title: '[NEEDS FROM AIYANA: model title]', line: 'A placeholder figure until the real model is in.', tools: ['Blender'],
-        type: 'model', model: '', still: PH + 'model.svg', alt: 'Placeholder: a simple grey figure on a plinth.', placeholder: true }
+      // Wildabout: her Blender figurines for 3D printing (Wildabout_3D_prints.zip, Dec 2026).
+      // The STLs are shrunk to .bin meshes by tools/stl-to-bin.py; the renders are cut
+      // from her preview sheet. The golden goat came as renders only, with no STL.
+      { title: 'Wildabout', line: 'A set of animal figurines I modelled in Blender for 3D printing, each on its own base.', tools: ['Blender', '3D printing'],
+        type: 'model', still: WA + 'whale-1.webp', alt: 'The Wildabout whale figurine, arcing over its stand.',
+        models: [
+          { name: 'Whale', src: MD + 'whale.bin', still: WA + 'whale-1.webp', line: 'Arcing over its stand, tail up.' },
+          { name: 'Jaguar', src: MD + 'jaguar.bin', still: WA + 'jaguar-1.webp', line: 'Spotted coat, tail curled round.' },
+          { name: 'Polar bear', src: MD + 'polar-bear.bin', still: WA + 'polar-bear-1.webp', line: 'Walking over a slab of ice.' },
+          { name: 'Gazelle', src: MD + 'gazelle.bin', still: WA + 'gazelle-1.webp', line: 'Ringed horns, standing in tufts of grass.' },
+          { name: 'Ocean waves', src: MD + 'ocean-waves.bin', still: WA + 'ocean-waves-1.webp', line: 'Curling waves on a long oval stand.' }
+        ],
+        renders: [
+          { src: WA + 'golden-goat-1.webp', caption: 'Golden goat', alt: 'Blender render: a gold goat with curled horns on a rocky base.' },
+          { src: WA + 'golden-goat-2.webp', caption: 'Golden goat, another angle', alt: 'Blender render: the gold goat from another angle.' },
+          { src: WA + 'whale-1.webp', caption: 'Whale', alt: 'Blender render: the grey whale arcing over its stand.' },
+          { src: WA + 'whale-2.webp', caption: 'Whale, another angle', alt: 'Blender render: the whale from another angle, tail raised.' },
+          { src: WA + 'jaguar-1.webp', caption: 'Jaguar', alt: 'Blender render: the spotted jaguar with its tail curled.' },
+          { src: WA + 'jaguar-2.webp', caption: 'Jaguar, another angle', alt: 'Blender render: the jaguar from another angle.' },
+          { src: WA + 'polar-bear-1.webp', caption: 'Polar bear', alt: 'Blender render: the polar bear on an ice slab.' },
+          { src: WA + 'polar-bear-2.webp', caption: 'Polar bear, another angle', alt: 'Blender render: the polar bear from another angle.' },
+          { src: WA + 'gazelle-1.webp', caption: 'Gazelle', alt: 'Blender render: the gazelle with ringed horns among grass tufts.' },
+          { src: WA + 'gazelle-2.webp', caption: 'Gazelle, another angle', alt: 'Blender render: the gazelle from another angle.' }
+        ] }
     ]
   },
   {

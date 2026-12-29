@@ -2,8 +2,8 @@
    BRANDS · Branding as five separate brand projects (2026-11-26)
    world: 'brands' in projects/branding.js.
 
-   #project/branding            the shelf: five tall covers, one per brand,
-                                the one under the pointer opens wide
+   #project/branding            the bookshelf: one book per brand, spines in a
+                                row; the chosen one turns to show its cover
    #project/branding/<brand>    that brand's own page, nothing else on it
 
    No two brand pages share a template. Each brand's plan in
@@ -336,20 +336,57 @@
         '<span class="bd-cover__go">View the brand' + ARROW + '</span>' +
       '</span></a>';
   }
+  /* The bookshelf (2026-12-29, her reference: a row of spines where the
+     chosen book turns to show its cover). One book per brand, in the
+     brand's own colour and type. Clicking a book opens the brand's page. */
+  var BOOK = {
+    'velvet-vine': { bg: '#4B254B', ink: '#F3EFE6', acc: '#B9C2AA' },
+    'static': { bg: '#050505', ink: '#95E50F', acc: '#EDEDED' },
+    'koma': { bg: '#B6E530', ink: '#0E0E0E', acc: '#0E0E0E' },
+    'meridian': { bg: '#233228', ink: '#DBB56B', acc: '#F6ECE1' },
+    'pebble-and-co': { bg: '#FCD33B', ink: '#1F3550', acc: '#A8322E' }   // a deeper coral: the brand's #F8716C is too pale on yellow for small text
+  };
+  function bookOf(b) { return BOOK[b.slug] || { bg: b.theme.alt.ground, ink: b.theme.alt.ink, acc: b.theme.accent }; }
+  function yearOf(p) { var f = (p.facts || []).filter(function (x) { return x.label === 'Year'; })[0]; return f ? f.value : ''; }
+  function bookHTML(p, b, k, n) {
+    var c = bookOf(b), pg = pageOf(b);
+    var pic = find(b, pg.cover) || b.hero;
+    return '<li class="bd-bk" data-brand="' + esc(b.slug) + '" data-bd-bk="' + k + '" style="' + esc(themeVars(b)) + ';--bk-bg:' + c.bg + ';--bk-ink:' + c.ink + ';--bk-acc:' + c.acc + ';--i:' + k + '">' +
+      '<a class="bd-bk__link" href="#project/branding/' + esc(b.slug) + '" data-brand="' + esc(b.slug) + '" data-bd-open>' +
+        '<span class="sr-only">' + esc(b.name) + ', ' + esc(b.category) + '. Open the brand.</span>' +
+        '<span class="bd-bk__body" aria-hidden="true">' +
+          '<span class="bd-bk__spine"><span class="bd-bk__num">' + pad(k + 1) + '</span><span class="bd-bk__name">' + esc(b.name) + '</span><span class="bd-bk__mark">A·M</span></span>' +
+          '<span class="bd-bk__cover">' +
+            '<span class="bd-bk__kicker"><span>Brand book</span><span>' + pad(k + 1) + ' / ' + pad(n) + '</span></span>' +
+            '<span class="bd-bk__title">' + esc(b.name) + '</span>' +
+            '<span class="bd-bk__pic">' + img(b, pic, { decorative: true, eager: k === 0 }) + '</span>' +
+            '<span class="bd-bk__foot"><span>' + esc(b.category) + '</span><span><span class="bd-bk__by">Aiyana Mehta' + (yearOf(p) ? ' · ' : '') + '</span>' + esc(yearOf(p)) + '</span></span>' +
+          '</span>' +
+        '</span>' +
+      '</a></li>';
+  }
   function shelfHTML(p) {
-    var list = brandsOf(p);
+    var list = brandsOf(p), first = list[0];
     return '<div class="bd-view bd-view--shelf" data-bd-view="">' +
-      '<section class="bd-shelf-top" id="cs-cover" data-tone="bshelf" aria-labelledby="cs-title"><div class="bd-wide bd-shelf-top__grid">' +
-        '<h2 class="bd-shelf-top__title" id="cs-title" tabindex="-1">' + esc(p.title) + '</h2>' +
-        '<div class="bd-shelf-top__side">' +
-          '<p class="bd-shelf-top__line">' + rich(p.cover && p.cover.line) + '</p>' +
-          '<p class="bd-shelf-top__text">' + rich(p.intro) + '</p>' +
-          '<p class="bd-shelf-top__tags">' + (p.tags || []).map(esc).join('<span aria-hidden="true"> / </span>') + '</p>' +
+      '<section class="bd-books-top" id="cs-cover" data-tone="bshelf" aria-labelledby="cs-title">' +
+        '<div class="bd-wide bd-books__head">' +
+          '<h2 class="bd-books__title" id="cs-title" tabindex="-1">' + esc(p.title) + '</h2>' +
+          '<p class="bd-books__sub">' + rich(p.cover && p.cover.line) + '</p>' +
         '</div>' +
+        '<div class="bd-books" data-bd-books>' +
+          '<ol class="bd-books__row" aria-label="The ' + list.length + ' brand books">' + list.map(function (b, k) { return bookHTML(p, b, k, list.length); }).join('') + '</ol>' +
+          '<div class="bd-books__floor" aria-hidden="true"></div>' +
+        '</div>' +
+        '<div class="bd-wide bd-books__cap">' +
+          '<div class="bd-books__now" aria-live="polite"><p class="bd-books__name" data-bd-now-name>' + esc(first.name) + '</p><p class="bd-books__line" data-bd-now-line>' + esc(first.line) + '</p></div>' +
+          '<a class="bd-books__go" href="#project/branding/' + esc(first.slug) + '" data-bd-open data-bd-now-go>Open the book' + ARROW + '</a>' +
+        '</div>' +
+        '<p class="bd-wide bd-books__hint"><span class="bd-books__hint--fine">Hover a book to see its cover. Click to open it.</span><span class="bd-books__hint--touch">Tap a book to see its cover. Tap it again to open it.</span></p>' +
+      '</section>' +
+      '<section class="bd-books-about" id="bd-about" data-tone="bshelf" aria-label="About the brands"><div class="bd-wide bd-books-about__grid">' +
+        '<p class="bd-books-about__text">' + rich(p.intro) + '</p>' +
+        '<p class="bd-books-about__tags">' + (p.tags || []).map(esc).join('<span aria-hidden="true"> / </span>') + '</p>' +
       '</div></section>' +
-      '<section class="bd-shelf" data-tone="bshelf" aria-label="The ' + list.length + ' brands"><ol class="bd-covers bd-wide">' +
-        list.map(function (b, k) { return '<li' + (k === 0 ? ' class="is-lead"' : '') + '>' + coverHTML(b, k, list.length, 'shelf') + '</li>'; }).join('') +
-      '</ol><p class="bd-shelf__hint bd-wide">Hover to look closer. Open one to see how it was built.</p></section>' +
       '<section class="bd-out" id="bd-out" data-tone="bshelf" aria-label="Next project"><div class="bd-wide">' +
         (p.next ? '<a class="bd-out__next" href="#project/' + esc(p.next.slug) + '"><span>Next project</span><strong>' + esc(p.next.title) + ' ' + ARROW + '</strong></a>' : '') +
         '<a class="bd-out__back" href="#work" data-cs-back>Back to all work</a>' +
@@ -920,6 +957,45 @@
       });
     });
 
+    var shelfArrive = null;
+    // The bookshelf: one book shows its cover at a time. Pointer or focus
+    // turns a book; on touch the first tap turns it and the second opens it.
+    Array.prototype.forEach.call(box.querySelectorAll('[data-bd-books]'), function (shelf) {
+      var books = Array.prototype.slice.call(shelf.querySelectorAll('[data-bd-bk]'));
+      var view = shelf.closest('[data-bd-view]');
+      var nowName = view.querySelector('[data-bd-now-name]'), nowLine = view.querySelector('[data-bd-now-line]'), nowGo = view.querySelector('[data-bd-now-go]');
+      var openK = -1, lastType = 'mouse';
+      function turn(k) {
+        if (k === openK) return;
+        openK = k;
+        books.forEach(function (el, j) { el.classList.toggle('is-open', j === k); });
+        var b = list[k];
+        nowName.textContent = b.name; nowLine.textContent = b.line;
+        nowGo.setAttribute('href', '#project/branding/' + b.slug); nowGo.setAttribute('data-brand', b.slug);
+      }
+      books.forEach(function (el, k) {
+        var a = el.querySelector('a');
+        on(a, 'pointerdown', function (e) { lastType = e.pointerType || 'mouse'; });
+        on(a, 'pointerenter', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') turn(k); });
+        on(a, 'focus', function () { turn(k); });
+        on(a, 'click', function (e) {
+          if (lastType === 'touch' && openK !== k) { e.preventDefault(); e.stopPropagation(); turn(k); }
+          lastType = 'mouse';
+        });
+      });
+      // Closed first, then a book turns to its cover: the first one on the
+      // way in, the brand just read on the way back from a brand page.
+      function arrive(k) {
+        if (reduce) { turn(k); return; }
+        openK = -1;
+        books.forEach(function (el) { el.classList.remove('is-open'); });
+        shelf.classList.remove('is-arriving'); void shelf.offsetWidth; shelf.classList.add('is-arriving');
+        later(function () { shelf.classList.remove('is-arriving'); if (openK < 0) turn(k); }, 900);
+      }
+      arrive(0);
+      shelfArrive = arrive;
+    });
+
     // Switches, the tester, and remembering where a brand was opened from.
     var lastPoint = null;
     on(box, 'click', function (e) {
@@ -950,7 +1026,7 @@
       var items;
       if (!b) {
         items = [{ name: 'Branding', sub: list.length + ' brands', el: view.querySelector('#cs-cover'), focus: view.querySelector('#cs-title') },
-          { name: 'The five brands', el: view.querySelector('.bd-shelf') },
+          { name: 'About the brands', el: view.querySelector('#bd-about') },
           { name: 'Next project', sub: p.next ? p.next.title : '', el: view.querySelector('#bd-out') }];
       } else {
         var pg = pageOf(b);
@@ -973,6 +1049,7 @@
       var key = b ? b.slug : '';
       if (key === current) { scroller.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
       function swap() {
+        var from = current;
         current = key;
         Array.prototype.forEach.call(box.querySelectorAll('[data-bd-view]'), function (v) { v.hidden = v.getAttribute('data-bd-view') !== key; });
         if (b) sheet.setAttribute('data-bd-brand', b.slug); else sheet.removeAttribute('data-bd-brand');
@@ -984,6 +1061,7 @@
         // Measure again once the sheet has opened and the brand's fonts are in.
         [350, 1200].forEach(function (ms) { settle.push(setTimeout(function () { if (glider) glider.refresh(); if (ctx.measure) ctx.measure(); }, ms)); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (glider) glider.refresh(); });
+        if (!b && from && shelfArrive) { var back = 0; list.forEach(function (o, j) { if (o.slug === from) back = j; }); shelfArrive(back); }
         var h = b ? view.querySelector('#' + sid(b, 'top') + '-h') : view.querySelector('#cs-title');
         if (h && animate) h.focus({ preventScroll: true });
       }

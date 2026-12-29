@@ -4,6 +4,15 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-29 · Wildabout: her 3D-print figurines, live in the 3D modelling gallery
+
+- Source: `~/Desktop/Wildabout_3D_prints.zip` (whale, polar bear, jaguar, gazelle and ocean waves as STL files, plus a render sheet that also shows a golden goat, which has no STL).
+- `tools/stl-to-bin.py` shrinks each STL to about 60,000 triangles in a small `.bin` file (`assets/models/wildabout/`, about 0.5 MB each).
+- `js/widgets/model-viewer.js` is a plain WebGL turntable with no library. It turns slowly; drag or the arrow keys spin it; it stops when off screen; with reduced motion it doesn't turn by itself. Sharp edges stay sharp (normals split over 50°). Without WebGL it shows a still.
+- The Skills world (`js/worlds/skills.js`) renders a `type: 'model'` piece with `models` as one large viewer, a row of buttons to switch models, and her Blender renders below (cut from her sheet into `assets/images/skills/wildabout/`, opening in the lightbox). The ocean waves still is taken from the viewer. The "[NEEDS…] the work for this skill" note now only shows when a skill still has placeholders.
+- Data: `js/skills-data.js` (`?v=6`). `DATA_VERSION` 38, `theme.css?v=4` (light-mode stage).
+- Still open: the golden goat as STL, if she wants it to turn too; what Wildabout is for (a brand, a class, a shop?), to say in the line.
+
 ## 2026-12-25 · Her face on the locker poster, fixed
 
 - She said the 96 × 114 portrait made her face look wrong. The cause: the wall-darkening mask also caught pale highlights on her skin (nose, forehead, chin), and a sharpening pass made the patches worse.
@@ -786,3 +795,10 @@ A dated entry for every change to the portfolio: what changed, why, which source
     - Roughly how many owners you spoke to. No number is shown until you give one.
     - Whether to use the Gen Alpha research (Miro pages 2–5) as the opener's starting point, or leave it out. It's left out for now.
     - Whether the collar was re-scored from 8 to 7 after the merge. The deck says 8 on p16 and 7 on p18; the page shows 8.
+
+## 2026-12-29 · Branding as a shelf of books (uncommitted)
+- Her reference: a row of book spines; the chosen book turns to show its cover. One book per brand, in the brand's own colours and heading font.
+- `#project/branding` now opens on the bookshelf: the books arrive closed, then the first one turns to its cover. Hover or keyboard focus turns a book; on a phone the first tap turns it and the second opens it. Clicking an open book (or "Open the book") goes to that brand's page, as before.
+- Coming back from a brand page plays it again and opens the brand just read.
+- The old five tall covers are gone; the intro text and tags sit below the shelf. Pebble's small labels use a deeper coral (#A8322E) so they read on yellow.
+- The curved 3D scroll from her first reference is kept for the 3D printing work later.

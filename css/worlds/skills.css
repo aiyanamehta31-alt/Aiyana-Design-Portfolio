@@ -27,3 +27,49 @@
 .sk-back { display: inline-block; margin-top: 48px; color: #E2B877; font-size: 14px; }
 .sk-world .needs { background: transparent; color: inherit; outline: 1px dashed rgba(226, 184, 119, 0.35); outline-offset: 2px; border-radius: 3px; }
 .cs-sheet .sk-title:focus, .cs-sheet .sk-title:focus-visible { outline: none; }
+
+/* A set of 3D models (Wildabout): a live turntable, buttons, renders */
+.sk-set { grid-column: 1 / -1; gap: 0; }
+.sk-set__head { display: grid; gap: 8px; max-width: 62ch; }
+.sk-set__head h3 { margin-top: 0; font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.02em; }
+.sk-stage {
+  position: relative; margin-top: 20px; height: clamp(320px, 50vw, min(620px, 68vh)); border-radius: 18px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 38%, #2A2B2E 0%, #18191B 55%, #0F0F10 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.sk-stage::before {   /* the shadow the figurine stands in */
+  content: ""; position: absolute; left: 50%; bottom: 13%; width: 42%; height: 10%; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); pointer-events: none;
+}
+.sk-stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; outline: none; }
+.sk-stage__canvas.is-dragging { cursor: grabbing; }
+.sk-stage__canvas:focus-visible { box-shadow: inset 0 0 0 2px #E2B877; border-radius: 18px; }
+.sk-stage__still { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sk-stage.is-flat .sk-stage__still { display: block; }
+.sk-stage.is-flat .sk-stage__canvas, .sk-stage.is-flat .sk-stage__hint, .sk-stage.is-flat::before { display: none; }
+.sk-stage__cap { position: absolute; left: 20px; bottom: 18px; display: grid; gap: 2px; pointer-events: none; }
+.sk-stage__cap strong { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: #EDEDED; }
+.sk-stage__cap span { font-size: 14px; color: #A8A8A8; }
+.sk-stage__hint, .sk-stage__wait { position: absolute; right: 20px; bottom: 20px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #8E8E8E; pointer-events: none; }
+.sk-stage__wait { opacity: 0; transition: opacity 200ms ease; }
+.sk-stage.is-loading .sk-stage__wait { opacity: 1; }
+.sk-stage.is-loading .sk-stage__hint { opacity: 0; }
+.sk-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; margin-top: 14px; }
+.sk-pick__btn { display: grid; gap: 6px; padding: 0; border: 0; background: none; color: #9A9A9A; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.sk-pick__btn img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); opacity: 0.7; transition: opacity 200ms ease, box-shadow 200ms ease; }
+.sk-pick__btn[aria-pressed="true"] { color: #EDEDED; }
+.sk-pick__btn[aria-pressed="true"] img { opacity: 1; box-shadow: 0 0 0 2px #E2B877; }
+@media (hover: hover) and (pointer: fine) { .sk-pick__btn:hover img { opacity: 1; } }
+.sk-pick__btn:focus-visible { outline: none; }
+.sk-pick__btn:focus-visible img { box-shadow: 0 0 0 2px #E2B877, 0 0 0 5px rgba(226, 184, 119, 0.3); }
+.sk-set__sub { margin-top: 36px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: #9A9A9A; }
+.sk-renders { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+.sk-renders .sk-zoom { border-radius: 10px; }
+@media (max-width: 640px) {
+  .sk-stage { height: min(118vw, 74vh); }
+  .sk-stage__cap { left: 14px; bottom: 14px; }
+  .sk-stage__hint, .sk-stage__wait { top: 14px; right: 14px; bottom: auto; }
+  .sk-pick { grid-template-columns: repeat(5, minmax(80px, 1fr)); overflow-x: auto; gap: 8px; padding-bottom: 4px; }
+  .sk-pick__btn span { white-space: nowrap; }
+  .sk-renders { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}

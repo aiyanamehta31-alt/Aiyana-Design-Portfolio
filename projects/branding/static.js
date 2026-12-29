@@ -15,6 +15,18 @@ window.BRANDS['static'] = {
   line: 'A glitch-born streetwear brand where noise becomes identity.',   // DRAFT
   idea: 'Inspired by signal loss and digital error. Acid green, hot pink and chrome, set against black.',   // DRAFT
   keywords: ['Signal loss', 'Glitch', 'Chrome', 'Night city', 'Noise as identity'],   // DRAFT, from her brief lines (shown on the planning paper)
+  paper: { src: 'static-planning-page.webp', width: 1054, height: 1368,   // generated in ChatGPT from her logo and brief (2026-12-29); she may redraw it
+    alt: 'A crumpled sheet of graph paper covered in black, pink and green planning sketches for STATIC.: an old TV full of static, a bucket hat and hoodie, three logo tries with the final blocky wordmark circled in pink, the S. monogram, the feel words, swatches and glitch zigzags.' },
+  more: [   // the sideways strip: pieces that appear nowhere else on the page
+    { src: 'static-more-1.webp', width: 1448, height: 1086, caption: 'Skate deck',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black skateboard with a big green STATIC. wordmark and pink glitch lines, leaning on a concrete wall at night.' },
+    { src: 'static-more-2.webp', width: 1448, height: 1086, caption: 'Hoodie on the rail',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black oversized hoodie with STATIC. across the back in acid green, on a chrome rail in a concrete store.' },
+    { src: 'static-more-3.webp', width: 1448, height: 1086, caption: 'Chrome shopping bag',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A shiny chrome shopping bag with a black STATIC. wordmark, carried on a wet street lit pink and green.' },
+    { src: 'static-more-4.webp', width: 1448, height: 1086, caption: 'Poster wall',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'Six torn STATIC. posters in green and pink pasted on a concrete wall under a bridge, lit by one bulb.' }
+  ],
   images: 'assets/images/projects/branding/static/',
 
   theme: {

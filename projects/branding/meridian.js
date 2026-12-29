@@ -16,6 +16,18 @@ window.BRANDS['meridian'] = {
   line: 'A trail running club for people who run further.',   // DRAFT
   idea: 'Mountains, trails and contour lines in gold on forest green. Built to feel premium, calm and outdoors.',   // DRAFT
   keywords: ['Peaks', 'Trails', 'Contour lines', 'Gold on green', 'Calm and premium'],   // DRAFT, from her brief lines (shown on the planning paper)
+  paper: { src: 'meridian-planning-page.webp', width: 1059, height: 1360,   // generated in ChatGPT from her logo and brief (2026-12-29); she may redraw it
+    alt: 'A crumpled sheet of graph paper covered in green, gold and brown planning sketches for Meridian: mountain peaks and a winding trail, a cap and hang tag, three logo tries with the final gold peaks mark circled, the feel words, swatches and contour line studies.' },
+  more: [   // the sideways strip: pieces that appear nowhere else on the page
+    { src: 'meridian-more-1.webp', width: 1448, height: 1086, caption: 'Trail bottle',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A forest green water bottle with the gold Meridian mark on a mossy rock above a misty valley at sunrise.' },
+    { src: 'meridian-more-2.webp', width: 1448, height: 1086, caption: 'Finisher medal',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A gold medal shaped like the Meridian peaks on a green ribbon, on cream linen beside muddy trail shoes.' },
+    { src: 'meridian-more-3.webp', width: 1448, height: 1086, caption: 'Trail marker',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A wooden trail post with a green plate showing the gold M mark and an arrow, on a forest path with a runner far behind.' },
+    { src: 'meridian-more-4.webp', width: 1448, height: 1086, caption: 'Club cap and tee',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A green cap with the gold M and a cream Meridian t-shirt on a wooden bench in a mountain hut.' }
+  ],
   images: 'assets/images/projects/branding/meridian/',
 
   theme: {

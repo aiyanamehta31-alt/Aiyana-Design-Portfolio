@@ -65,6 +65,16 @@
   }
 
   function paperHTML(b, k, n) {
+    // A whole planning page as one picture (projects/branding/<brand>.js `paper`).
+    if (b.paper) {
+      var pg = b.paper;
+      return '<figure class="bd-paper bd-paper--page bd-rise">' +
+        '<button type="button" class="bd-zoom bd-paper__zoom" data-zoom data-group="bd-' + esc(b.slug) + '-paper" data-caption="' + esc(b.name + ': planning page') + '">' +
+          '<span class="sr-only">Open the planning page larger</span>' +
+          '<img src="' + esc(src(b, pg)) + '" width="' + (pg.width || 1200) + '" height="' + (pg.height || 1500) + '" alt="' + esc(pg.alt || ('Planning notes for ' + b.name)) + '" loading="lazy" decoding="async" draggable="false" />' +
+        '</button>' +
+      '</figure>';
+    }
     var logo = b.logo && b.logo.primary && b.logo.primary[0];
     var kw = b.keywords || [];
     var cols = b.colours || [];
@@ -73,7 +83,7 @@
         '<div class="bd-paper__col">' +
           '<p class="bd-hw bd-hw--project">Project: <b class="bd-hw__name">' + esc(b.name) + '</b></p>' +
           '<p class="bd-hw bd-hw--sub">a ' + esc(String(b.category || '').toLowerCase()) + ' brand · self-initiated, 2025 · solo</p>' +
-          (logo ? '<figure class="bd-paper__logo">' +
+          (false ? '<figure class="bd-paper__logo">' +
             '<span class="bd-tape bd-tape--a" aria-hidden="true"></span><span class="bd-tape bd-tape--b" aria-hidden="true"></span>' +
             '<img src="' + esc(src(b, logo)) + '" width="' + (logo.width || 600) + '" height="' + (logo.height || 400) + '" alt="' + esc(logo.alt || '') + '" loading="lazy" decoding="async" draggable="false" />' +
             '<figcaption class="bd-hw bd-hw--note">the final mark</figcaption>' +
@@ -114,37 +124,21 @@
     '<p class="bd-grid__foot"><span>Aiyana Mehta · ' + esc(b.name) + ' · 2025</span>' + MADE + '</p></div>';
   }
 
-  // More work: the logo variations, and any brand-book pages the grid
-  // doesn't show. Never labelled as rejected (her call).
-  function stripItems(b) {
-    var inGrid = {};
-    (b.gallery || []).forEach(function (i) { inGrid[i.src] = true; });
-    var logo = b.logo || {};
-    var marks = (logo.primary || []).slice(1).concat(logo.explorations || []).map(function (i) { return Object.assign({ mark: true }, i); });
-    var pages = (b.book || []).filter(function (i) { return !inGrid[i.src] && !/-sm\.webp$/.test(i.src); });
-    return pages.concat(marks);
-  }
-  function stripItemHTML(b, i, copy) {
-    var cls = 'bd-strip__item' + (i.mark ? ' bd-strip__item--mark' : '');
-    var pic = '<img src="' + esc(src(b, i)) + '" width="' + (i.width || 600) + '" height="' + (i.height || 600) + '" alt="' + (copy ? '' : esc(i.alt || '')) + '" loading="lazy" decoding="async" draggable="false" />';
+  // More work: pieces that appear nowhere else on the page (`more` in the
+  // brand file). Never crops of the grid, and no repeated copies.
+  function stripItemHTML(b, i) {
+    var pic = '<img src="' + esc(src(b, i)) + '" width="' + (i.width || 1200) + '" height="' + (i.height || 900) + '" alt="' + esc(i.alt || '') + '" loading="lazy" decoding="async" draggable="false" />';
     var cap = i.caption ? '<span class="bd-strip__cap">' + esc(i.caption) + '</span>' : '';
-    if (copy) return '<li class="' + cls + '" aria-hidden="true"><span class="bd-strip__pic">' + pic + '</span>' + cap + '</li>';
-    return '<li class="' + cls + '"><button type="button" class="bd-zoom bd-strip__pic" data-zoom data-group="bd-' + esc(b.slug) + '-more" data-caption="' + esc(b.name + ': ' + (i.caption || '')) + '">' +
+    return '<li class="bd-strip__item"><button type="button" class="bd-zoom bd-strip__pic" data-zoom data-group="bd-' + esc(b.slug) + '-more" data-caption="' + esc(b.name + ': ' + (i.caption || '')) + '">' +
       '<span class="sr-only">Open larger: </span>' + pic + '</button>' + cap + '</li>';
   }
   function stripHTML(b) {
-    var items = stripItems(b);
+    var items = b.more || [];
     if (!items.length) return '';
-    // The row repeats so it can slide forever; the copies are hidden from
-    // screen readers and can't be focused.
-    var copies = Math.max(2, Math.ceil(10 / items.length));
-    var once = items.map(function (i) { return stripItemHTML(b, i, false); }).join('');
-    var again = '';
-    for (var c = 1; c < copies; c++) again += items.map(function (i) { return stripItemHTML(b, i, true); }).join('');
     return '<div class="bd-strip">' +
-      '<p class="bd-strip__label bd-wrap"><span>More from ' + esc(b.name) + '</span><span class="bd-strip__hint">Logo variations and extra pieces · drag or swipe</span></p>' +
-      '<div class="bd-strip__view" data-bd-strip data-copies="' + copies + '" tabindex="0" role="region" aria-label="' + esc('More ' + b.name + ' work. Scrolls sideways.') + '">' +
-        '<ul class="bd-strip__run">' + once + again + '</ul></div></div>';
+      '<p class="bd-strip__label bd-wrap"><span>More from ' + esc(b.name) + '</span><span class="bd-strip__hint">Drag or swipe</span></p>' +
+      '<div class="bd-strip__view" data-bd-strip tabindex="0" role="region" aria-label="' + esc('More ' + b.name + ' work. Scrolls sideways.') + '">' +
+        '<ul class="bd-strip__run">' + items.map(function (i) { return stripItemHTML(b, i); }).join('') + '</ul></div></div>';
   }
 
   function lookingHTML(b) {
@@ -273,9 +267,9 @@
     cleanups.push(function () { if (raf) cancelAnimationFrame(raf); });
     track();
 
-    // The strips: slide slowly sideways, forever; stop while anyone is on them.
+    // The strips: drift slowly to the end and back; stop while anyone is on them.
     var strips = Array.prototype.slice.call(box.querySelectorAll('[data-bd-strip]')).map(function (view) {
-      var s = { view: view, held: false, seen: false, x: 0, copies: +view.getAttribute('data-copies') || 2 };
+      var s = { view: view, held: false, seen: false, x: 0, dir: 1, wait: 0 };
       function release() { s.held = false; s.x = view.scrollLeft; }
       ['pointerenter', 'focusin', 'touchstart'].forEach(function (t) { on(view, t, function () { s.held = true; }, { passive: true }); });
       on(view, 'pointerleave', release);
@@ -305,10 +299,12 @@
       var dt = Math.min(64, now - (last || now)); last = now;
       strips.forEach(function (s) {
         if (!s.seen || s.held) return;
-        var loop = s.view.scrollWidth / s.copies;
-        if (loop <= s.view.clientWidth * 0.2) return;
-        s.x += dt * 0.035;
-        if (s.x >= loop) s.x -= loop;
+        var max = s.view.scrollWidth - s.view.clientWidth;
+        if (max < 8) return;
+        if (s.wait > 0) { s.wait -= dt; return; }
+        s.x += dt * 0.035 * s.dir;
+        if (s.x >= max) { s.x = max; s.dir = -1; s.wait = 1600; }
+        if (s.x <= 0) { s.x = 0; s.dir = 1; s.wait = 1600; }
         s.view.scrollLeft = s.x;
       });
     }

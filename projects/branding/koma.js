@@ -13,6 +13,20 @@ window.BRANDS['koma'] = {
   line: 'Soft bao with bold flavour, served with a playful edge.',   // DRAFT
   idea: 'A steaming bun and a curl of steam do all the talking. Bright green on black keeps it hungry and fun.',   // DRAFT
   keywords: ['Steam', 'Soft bao', 'Bold flavour', 'Playful edge', 'Street food'],   // DRAFT, from her brief lines (shown on the planning paper)
+  paper: { src: 'koma-planning-page.webp', width: 1054, height: 1328,   // generated in ChatGPT from her logo and brief (2026-12-29); she may redraw it
+    alt: 'A crumpled sheet of graph paper covered in felt-tip planning sketches for KOMA: a bao bun in a bamboo steamer, three logo tries with the final chunky green wordmark circled in red, the feel words, black, green and white swatches, a takeaway box and a Slow Steamed sticker.' },
+  more: [   // the sideways strip: pieces that appear nowhere else on the page
+    { src: 'koma-bao-chopsticks.webp', width: 1280, height: 1600, caption: 'Bao, up close',   // her own photo, unused before 2026-12-29
+      alt: 'A soft white bao held up in wooden chopsticks against black.' },
+    { src: 'koma-slide-8-product.webp', width: 1280, height: 1600, caption: 'Pan-fried bun',   // her own photo, unused before 2026-12-29
+      alt: 'A golden pan-fried bun topped with sesame and spring onion on a dark plate.' },
+    { src: 'koma-more-1.webp', width: 1448, height: 1086, caption: 'Takeaway bag',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A matte black takeaway bag with the green KOMA logo, beside a bamboo steamer on a dark counter.' },
+    { src: 'koma-more-2.webp', width: 1448, height: 1086, caption: 'Shop front at night',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black KOMA shop front at night with the logo glowing in green neon above the window.' },
+    { src: 'koma-more-3.webp', width: 1448, height: 1086, caption: 'Staff apron and cap',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black apron with the KOMA logo embroidered in green and a black cap with the steam mark, on a wall hook.' }
+  ],
   images: 'assets/images/projects/branding/koma/',
 
   theme: {

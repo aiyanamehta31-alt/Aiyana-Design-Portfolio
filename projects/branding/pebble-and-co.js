@@ -17,6 +17,16 @@ window.BRANDS['pebble-and-co'] = {
   line: 'A cheerful brand for little ones who play more.',   // DRAFT
   idea: 'A smiling pebble, sunny colours and soft rounded letters. Made to feel warm, safe and full of play.',   // DRAFT
   keywords: ['Smiles', 'Sunshine', 'Soft shapes', 'Play', 'Warm and safe'],   // DRAFT, from her brief lines (shown on the planning paper)
+  paper: { src: 'pebble-planning-page.webp', width: 1069, height: 1334,   // generated in ChatGPT from her logo and brief (2026-12-29); she may redraw it
+    alt: 'A crumpled sheet of graph paper covered in navy, coral, yellow and blue planning sketches for Pebble & Co.: a smiling pebble mascot and face studies, a backpack and toy blocks, three logo tries with the final bubbly coral wordmark circled, the feel words, swatches, suns, clouds and stars.' },
+  more: [   // the sideways strip: pieces that appear nowhere else on the page
+    { src: 'pebble-more-1.webp', width: 1448, height: 1086, caption: 'Plush mascot',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A soft plush of the smiling sun pebble mascot with a coral Pebble & Co. tag, on a cream knitted blanket.' },
+    { src: 'pebble-more-2.webp', width: 1448, height: 1086, caption: 'Lunchbox and bottle',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A sky blue Pebble & Co. lunchbox and a coral water bottle with the sun mascot, on a wooden table with crayons and an apple.' },
+    { src: 'pebble-more-3.webp', width: 1448, height: 1086, caption: 'Shop shelf',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'Rounded wooden shelves of Pebble & Co. boxes, stacking toys and sun plushes under a big sun mascot sign.' }
+  ],
   images: 'assets/images/projects/branding/pebble-and-co/',
 
   theme: {

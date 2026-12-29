@@ -4,6 +4,16 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-29 · Branding: rough planning pages, new pieces, a grey background, no repeats
+
+- She asked for papers exactly like the Behance reference (rough, real paper, felt-tip sketches, the whole page filled), no repeated pictures, more work on each brand, and a grey background instead of black.
+- **Planning pages:** one per brand, made in ChatGPT (her account, in the browser) from her logo and brand file, then cut out from the dark background: `assets/images/projects/branding/<brand>/<brand>-planning-page.webp`, set as `paper:` in each brand file. They are drafts she can redraw.
+- **New pieces (18):** made in ChatGPT from her logo and one of her photos, as 4:3 photos with no extra words: KOMA takeaway bag, shop front at night, staff apron and cap; Velvet Vine bus-stop poster, gift box, restaurant bottle, café coaster; STATIC. skate deck, hoodie, chrome bag, poster wall; Meridian trail bottle, finisher medal, trail marker, cap and tee; Pebble & Co. plush, lunchbox and bottle, shop shelf (ChatGPT ran out of free images before a fourth). Saved as `*-more-N.webp` and listed under `more:` in each brand file, marked as drafts. KOMA also gets her two unused food photos (`koma-bao-chopsticks.webp`, `koma-slide-8-product.webp`, from `~/Downloads`).
+- **No repeats:** the strip shows only `more:` pieces (no crops of the grid, no loop copies; it drifts to the end and back). Velvet Vine's brand-book pages 3 to 5 left the grid. A page check finds no picture used twice.
+- **Grey:** the Branding sheet is `#3A3A38` with a faint grain over the grid (`css/worlds/brands.css`); light mode is unchanged.
+- `DATA_VERSION` 46, `case-study.js?v=46`.
+- Still open: she may redraw the planning pages or fix ChatGPT's lettering (STATIC.'s hoodie wordmark is close, not exact). KOMA's and Meridian's "What I'd do next" mention a takeaway bag and medals, which now exist as drafts; her call whether to change those lines.
+
 ## 2026-12-29 · Wildabout: her 3D-print figurines, live in the 3D modelling gallery
 
 - Source: `~/Desktop/Wildabout_3D_prints.zip` (whale, polar bear, jaguar, gazelle and ocean waves as STL files, plus a render sheet that also shows a golden goat, which has no STL).

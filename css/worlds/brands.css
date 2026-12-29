@@ -8,12 +8,12 @@
    planning-sheet idea she asked for, not decoration for its own sake.
    ===================================================================== */
 
-:root { --cs-bscroll: 17, 17, 17; --cs-alpha-bscroll: 1; --cs-ink-bscroll: #F2EFEA; --cs-amber-bscroll: #F2EFEA; }
+:root { --cs-bscroll: 58, 58, 56; --cs-alpha-bscroll: 1; --cs-ink-bscroll: #F2EFEA; --cs-amber-bscroll: #F2EFEA; }
 
 /* ---------------------------------------------------------------------
    1. FRAME: the dark drafting grid
    --------------------------------------------------------------------- */
-.cs-sheet.bd-sheet, .cs-sheet.bd-sheet .cs-bar { background-color: #111111; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cs-sheet.bd-sheet, .cs-sheet.bd-sheet .cs-bar { background-color: #3A3A38; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .cs-sheet.bd-sheet::before { display: none; }
 .cs-sheet.bd-sheet .cs-bar__name { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
 
@@ -21,17 +21,19 @@
   --bd-g: var(--cs-gutter, 24px);
   --bd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --bd-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
-  --bd-grid-line: rgba(255, 255, 255, 0.045);
-  --bd-soft: #A9A49C;
-  --bd-panel: #0B0B0B;
+  --bd-grid-line: rgba(255, 255, 255, 0.07);
+  --bd-soft: #C9C5BD;
+  --bd-panel: #262625;
   position: relative;
   color: #F2EFEA;
   font-family: var(--font-body);
-  background-color: #111111;
+  /* A grey drafting table: soft grain over a 34px grid (2026-12-29, her ask: grey, not black) */
+  background-color: #3A3A38;
   background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(var(--bd-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--bd-grid-line) 1px, transparent 1px);
-  background-size: 34px 34px;
+  background-size: 240px 240px, 34px 34px, 34px 34px;
   overflow-x: clip;
 }
 .bd-wrap { width: min(100%, 1180px); margin: 0 auto; padding: 0 var(--bd-g); }
@@ -69,7 +71,7 @@
 /* The row that sticks under the bar (narrower screens; wide ones get the side list) */
 .bd-jump--stick {
   position: sticky; top: var(--cs-bar-h, 60px); z-index: 3;
-  padding: 8px 0; background: rgba(17, 17, 17, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  padding: 8px 0; background: rgba(58, 58, 56, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
   opacity: 0; pointer-events: none; transition: opacity 300ms ease;
 }
@@ -114,6 +116,11 @@
 
 /* --- The paper: handwritten planning notes ------------------------- */
 .bd-paper { position: relative; width: min(100%, 820px); margin: 0 auto; }
+/* The planning page as one picture: the paper itself is the photo (cut out, no box) */
+.bd-paper--page { width: min(100%, 880px); }
+.bd-zoom.bd-paper__zoom { display: block; width: 100%; height: auto; padding: 0; border: 0; border-radius: 0; overflow: visible; background: none; cursor: zoom-in; }
+.bd-paper__zoom img { display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.45)); }
+.bd-paper__zoom:focus-visible { outline: 2px solid #F2EFEA; outline-offset: 6px; }
 .bd-paper__sheet {
   --paper: #F3F0E9;
   position: relative;

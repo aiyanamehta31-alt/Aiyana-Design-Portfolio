@@ -4,6 +4,11 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-30 · Fix: the Skills cards couldn't be clicked
+
+- She couldn't interact with the rebuilt Skills room. Cause: `.studio-open { display: grid }` overrode the `hidden` attribute, so the empty open layer sat over the cards and took every click. My checks had clicked through script (`.click()`), which skips what's on top, so they missed it.
+- Fix: `.studio-open[hidden] { display: none; }` (`studio.css?v=4`). Tested with real mouse clicks: open, back to the wall, open another.
+
 ## 2026-12-30 · Skills: the room rebuilt to match her pin
 
 - She asked why Skills didn't look like her Pinterest reference. It didn't: the room had only borrowed the idea (cards over a desk). The pin is a big pale wall, thin paper cards, a real desk, and the picked card's picture spilling out onto the wall; ours was a dark rounded box, chunky dark cards with "Open +" pills, a small drawn desk, her portrait beside it, and a panel of thumbnails when opened.

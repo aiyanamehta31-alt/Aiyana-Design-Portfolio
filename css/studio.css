@@ -89,6 +89,8 @@ html[data-theme="light"] .studio {
 /* ---------- The opened card and its work on the wall ---------- */
 .studio-open { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 16px 0 24px; }
 .studio.is-closing .studio-open { opacity: 0; transition: opacity 380ms ease; }
+/* Closed: gone, so it never sits over the cards and takes their clicks */
+.studio-open[hidden] { display: none; }
 .studio-scene { position: relative; width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .studio-hero { z-index: 2; }
 

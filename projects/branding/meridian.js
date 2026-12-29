@@ -26,7 +26,11 @@ window.BRANDS['meridian'] = {
     { src: 'meridian-more-3.webp', width: 1448, height: 1086, caption: 'Trail marker',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
       alt: 'A wooden trail post with a green plate showing the gold M mark and an arrow, on a forest path with a runner far behind.' },
     { src: 'meridian-more-4.webp', width: 1448, height: 1086, caption: 'Club cap and tee',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'A green cap with the gold M and a cream Meridian t-shirt on a wooden bench in a mountain hut.' }
+      alt: 'A green cap with the gold M and a cream Meridian t-shirt on a wooden bench in a mountain hut.' },
+    { src: 'meridian-more-5.webp', width: 1448, height: 1086, caption: 'Summit flag',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A green Meridian flag with the gold mark planted in a stone cairn on a summit at golden hour, clouds below.' },
+    { src: 'meridian-more-6.webp', width: 1448, height: 1086, caption: 'Running vest',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A green trail running vest with soft flasks and the gold M mark, hanging on a peg in a hut doorway with misty pines outside.' }
   ],
   images: 'assets/images/projects/branding/meridian/',
 

@@ -20,12 +20,14 @@ window.BRANDS['koma'] = {
       alt: 'A soft white bao held up in wooden chopsticks against black.' },
     { src: 'koma-slide-8-product.webp', width: 1280, height: 1600, caption: 'Pan-fried bun',   // her own photo, unused before 2026-12-29
       alt: 'A golden pan-fried bun topped with sesame and spring onion on a dark plate.' },
-    { src: 'koma-more-1.webp', width: 1448, height: 1086, caption: 'Takeaway bag',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'A matte black takeaway bag with the green KOMA logo, beside a bamboo steamer on a dark counter.' },
-    { src: 'koma-more-2.webp', width: 1448, height: 1086, caption: 'Shop front at night',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'A black KOMA shop front at night with the logo glowing in green neon above the window.' },
     { src: 'koma-more-3.webp', width: 1448, height: 1086, caption: 'Staff apron and cap',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'A black apron with the KOMA logo embroidered in green and a black cap with the steam mark, on a wall hook.' }
+      alt: 'A black apron with the KOMA logo embroidered in green and a black cap with the steam mark, on a wall hook.' },
+    { src: 'koma-more-4.webp', width: 1448, height: 1086, caption: 'Bao box',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'An open black KOMA box lined in green, holding three filled bao, the lid with the logo beside it, steam rising.' },
+    { src: 'koma-more-5.webp', width: 1448, height: 1086, caption: 'Tray set',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black tray with a green KOMA chopstick sleeve, a black napkin with the logo, a sauce dish and a filled bao.' },
+    { src: 'koma-more-6.webp', width: 1448, height: 1086, caption: 'Drink cups',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black KOMA cup and a green bubble tea cup with the steam mark on a ledge by a rainy window with green neon outside.' }
   ],
   images: 'assets/images/projects/branding/koma/',
 
@@ -96,7 +98,11 @@ window.BRANDS['koma'] = {
     { src: 'koma-slide-3-badges.webp', width: 1664, height: 2080, caption: 'Badges',
       alt: 'Two round badges: a green one reading “Slow steamed” and a white outline one reading “Bold flavor, soft bite”, each with a bun.' },
     { src: 'koma-slide-7-pattern.webp', width: 1664, height: 2080, caption: 'Bun icon and steam pattern',
-      alt: 'A green line-drawn bun on a pattern of white steam curls.' }
+      alt: 'A green line-drawn bun on a pattern of white steam curls.' },
+    { src: 'koma-more-1.webp', width: 1448, height: 1086, caption: 'Takeaway bag',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A matte black takeaway bag with the green KOMA logo, beside a bamboo steamer on a dark counter.' },
+    { src: 'koma-more-2.webp', width: 1448, height: 1086, caption: 'Shop front at night',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black KOMA shop front at night with the logo glowing in green neon above the window.' }
   ],
 
   reflection: [

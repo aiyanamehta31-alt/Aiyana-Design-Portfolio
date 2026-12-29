@@ -23,14 +23,18 @@ window.BRANDS['velvet-vine'] = {
   paper: { src: 'velvet-vine-planning-page.webp', width: 1053, height: 1354,   // generated in ChatGPT from her logo and brief (2026-12-29); she may redraw it
     alt: 'A crumpled sheet of graph paper covered in purple and sage planning sketches for Velvet Vine: a halved fig and climbing vine, a can wrapped in the vine, three logo tries with the final serif wordmark circled, the feel words, swatches and sparkle studies.' },
   more: [   // the sideways strip: pieces that appear nowhere else on the page
-    { src: 'vv-more-1.webp', width: 1448, height: 1086, caption: 'Bus-stop poster',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'A Velvet Vine poster in a city bus shelter at golden hour: a cream can wrapped in the purple vine beside a halved fig.' },
     { src: 'vv-more-2.webp', width: 1448, height: 1086, caption: 'Gift box',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
       alt: 'An open deep-purple gift box lined with cream tissue, holding three Velvet Vine cans, sage leaves and a fig.' },
     { src: 'vv-more-3.webp', width: 1448, height: 1086, caption: 'Restaurant bottle',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
       alt: 'A tall glass Velvet Vine bottle with a cream label on a marble restaurant table, beside a glass of sparkling water and figs.' },
     { src: 'vv-more-4.webp', width: 1448, height: 1086, caption: 'Café coaster',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'A sage green coaster with the cream VV monogram under a tumbler of sparkling water on a dark wooden bar.' }
+      alt: 'A sage green coaster with the cream VV monogram under a tumbler of sparkling water on a dark wooden bar.' },
+    { src: 'vv-more-5.webp', width: 1448, height: 1086, caption: 'In the fridge',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'Rows of cream Velvet Vine cans wrapped in the purple vine behind the glass door of a grocery fridge, figs in a bowl on top.' },
+    { src: 'vv-more-6.webp', width: 1448, height: 1086, caption: 'Garden picnic',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'Two Velvet Vine cans, glasses of sparkling water and halved figs on a linen blanket in a garden, beside a wicker basket.' },
+    { src: 'vv-more-7.webp', width: 1448, height: 1086, caption: 'Canvas tote',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A cotton tote printed with the purple vine and the Velvet Vine wordmark, hanging on a café chair with a can peeking out.' }
   ],
   images: 'assets/images/projects/branding/velvet-vine/',
 
@@ -114,7 +118,9 @@ window.BRANDS['velvet-vine'] = {
     { src: 'vv-slide-6-detail.webp', width: 1664, height: 2080, caption: 'The vine on glass',
       alt: 'A glass of sparkling water printed with the purple vine, a halved fig behind it.' },
     { src: 'vv-slide-7-outro.webp', width: 1664, height: 2080, caption: 'Social post',
-      alt: 'A deep purple social post reading “The Art of Botanicals.” with velvetvine.com and a sage vine.' }
+      alt: 'A deep purple social post reading “The Art of Botanicals.” with velvetvine.com and a sage vine.' },
+    { src: 'vv-more-1.webp', width: 1448, height: 1086, caption: 'Bus-stop poster',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A Velvet Vine poster in a city bus shelter at golden hour: a cream can wrapped in the purple vine beside a halved fig.' }
   ],
 
   /* 7. Reflection */

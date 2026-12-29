@@ -4,6 +4,15 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-30 · Branding: zoomed out, gaps filled, more pieces
+
+- She asked for everything a little zoomed out (too much scrolling), the empty space at the bottom of Velvet Vine's grid filled, and more generated pieces so the brands look fuller.
+- **Zoom:** in `css/worlds/brands.css` the brand column is now 840px wide (was 1180px), the planning paper 560px (was 880px, so it fits one laptop screen), with smaller brand names, band, title, strip cards (240px) and spacing. At 1440px each brand is about 25% shorter (Velvet Vine 3,311px → about 2,480px).
+- **Gaps:** Velvet Vine's bus-stop poster (`vv-more-1`) moved from the strip into the grid's half-empty last row. KOMA's takeaway bag and shop front (`koma-more-1`, `-2`) moved into a new grid row, since its grid was short. Every grid is now full.
+- **New pieces (12), made in ChatGPT on her second account:** Velvet Vine fridge shelf, garden picnic, canvas tote; KOMA bao box, tray set, drink cups; STATIC. cap, lamppost stickers; Meridian summit flag, running vest; Pebble & Co. toy blocks, baby onesie. Every strip now has 6 pieces; a page check finds no picture used twice.
+- `DATA_VERSION` 48, `case-study.js?v=48`.
+- Note: the grids now mix her own work with a few ChatGPT drafts under the one Ai/Ps mark per grid.
+
 ## 2026-12-29 · Branding: rough planning pages, new pieces, a grey background, no repeats
 
 - She asked for papers exactly like the Behance reference (rough, real paper, felt-tip sketches, the whole page filled), no repeated pictures, more work on each brand, and a grey background instead of black.

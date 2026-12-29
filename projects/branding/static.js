@@ -25,7 +25,11 @@ window.BRANDS['static'] = {
     { src: 'static-more-3.webp', width: 1448, height: 1086, caption: 'Chrome shopping bag',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
       alt: 'A shiny chrome shopping bag with a black STATIC. wordmark, carried on a wet street lit pink and green.' },
     { src: 'static-more-4.webp', width: 1448, height: 1086, caption: 'Poster wall',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
-      alt: 'Six torn STATIC. posters in green and pink pasted on a concrete wall under a bridge, lit by one bulb.' }
+      alt: 'Six torn STATIC. posters in green and pink pasted on a concrete wall under a bridge, lit by one bulb.' },
+    { src: 'static-more-5.webp', width: 1448, height: 1086, caption: 'Cap',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A black cap with STATIC. embroidered in acid green, on a chrome mannequin head lit pink in a dark store.' },
+    { src: 'static-more-6.webp', width: 1448, height: 1086, caption: 'Lamppost stickers',   // NEW 2026-12-29: generated in ChatGPT from her logo and photos, a draft for her to refine
+      alt: 'A lamppost on a wet night street covered in black, chrome and pink STATIC. stickers, some peeling.' }
   ],
   images: 'assets/images/projects/branding/static/',
 

@@ -12,6 +12,7 @@ window.BRANDS['koma'] = {
   category: 'Food',
   line: 'Soft bao with bold flavour, served with a playful edge.',   // DRAFT
   idea: 'A steaming bun and a curl of steam do all the talking. Bright green on black keeps it hungry and fun.',   // DRAFT
+  keywords: ['Steam', 'Soft bao', 'Bold flavour', 'Playful edge', 'Street food'],   // DRAFT, from her brief lines (shown on the planning paper)
   images: 'assets/images/projects/branding/koma/',
 
   theme: {

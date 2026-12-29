@@ -1,13 +1,13 @@
 /* =====================================================================
    CASE STUDY DATA · Branding
-   Five brand identities, shown with the brands world (js/worlds/brands.js,
-   2026-11-26): a shelf of five bands, and each brand opens on its own page
-   in its own colours and type: the idea, the logo, colour, type, brand
-   elements, packaging, in the world, final designs and a reflection.
-   Each page is built from the brand's file in projects/branding/<brand>.js
-   plus its drawn kit in js/worlds/brand-kits.js.
-   #project/branding/<brand> opens that brand's page.
-   (Earlier versions: js/worlds/journey.js and js/worlds/branding.js.)
+   Five brand identities on one long scroll (js/worlds/brands.js,
+   2026-12-29, after her Behance reference): for each brand a planning
+   paper, the finished work as a grid, and a strip of more work sliding
+   sideways. The brands are listed at the side to jump between them.
+   Each brand comes from its file in projects/branding/<brand>.js.
+   #project/branding/<brand> opens the scroll at that brand.
+   (Earlier: a bookshelf with a page per brand, Dec 2026; before that
+   js/worlds/journey.js and js/worlds/branding.js.)
 
    ADDING OR REORDERING A BRAND
    1. Put the brand's original images in content/branding/<brand>/.
@@ -15,7 +15,9 @@
       (WebP, max 2400px, into assets/images/projects/branding/<brand>/).
       Logo crops go in tools/brand-crops/<brand>.json first.
    3. Copy projects/branding/velvet-vine.js to projects/branding/<brand>.js
-      and fill it in, and add the brand's kit to js/worlds/brand-kits.js.
+      and fill it in (keywords and colours go on the planning paper; the
+      gallery is the grid; logo explorations and extra book pages slide in
+      the strip). Add its paper pen colours to PAPER in js/worlds/brands.js.
    4. Add the brand's slug to `brands` below, in order.
    ===================================================================== */
 window.CASE_STUDIES = window.CASE_STUDIES || {};
@@ -29,7 +31,7 @@ window.CASE_STUDIES['branding'] = {
     line: 'Five identities, five worlds.'
   },
 
-  intro: 'Five brands, each built from a blank page: a sparkling water, a streetwear label, a bao bar, a trail running club and a toy brand. Open one to see how it was made: the idea, the logo, the colours, the pieces it’s built from and the brand out in the world.',   // DRAFT
+  intro: 'Five brands, each built from a blank page: a sparkling water, a streetwear label, a bao bar, a trail running club and a toy brand. For each one: the planning notes, then the finished work.',   // DRAFT
   tags: ['Brand identity', 'Logo design', 'Packaging', 'Art direction'],
   facts: [
     { label: 'Brands', value: 'Velvet Vine, STATIC., KOMA, Meridian, Pebble & Co.' },

@@ -39,10 +39,11 @@
         var title = p.title.replace(/\[NEEDS FROM AIYANA[^\]]*\]/g, 'Placeholder');
         return '<li class="sk-piece">' +
           '<button type="button" class="sk-zoom" data-zoom data-group="skill" data-caption="' + esc(title) + '">' +
-            '<span class="sr-only">Open larger: </span><img src="' + esc(p.still) + '" width="800" height="600" alt="' + esc(p.alt || '') + '" loading="lazy" decoding="async" /></button>' +
+            '<span class="sr-only">Open larger: </span><img src="' + esc(p.still) + '" width="800" height="1000"' + (p.ratio ? ' style="aspect-ratio:' + esc(p.ratio) + '"' : '') + ' alt="' + esc(p.alt || '') + '" loading="lazy" decoding="async" /></button>' +
           (p.placeholder ? '<p class="sk-badge">Placeholder</p>' : '') +
           '<h3>' + rich(p.title) + '</h3><p>' + rich(p.line) + '</p>' +
-          '<ul class="sk-tools">' + (p.tools || []).map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '</ul></li>';
+          '<ul class="sk-tools">' + (p.tools || []).map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '</ul>' +
+          (p.href ? '<a class="sk-link" href="' + esc(p.href) + '">See the project<span class="sr-only">: ' + esc(title) + '</span> <span aria-hidden="true">→</span></a>' : '') + '</li>';
       }).join('') + '</ul>' +
       '<a class="sk-back" href="#skills" data-cs-back>Back to Skills</a>' +
     '</div></section>';

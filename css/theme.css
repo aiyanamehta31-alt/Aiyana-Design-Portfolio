@@ -172,9 +172,9 @@ html[data-theme="light"] .dock__icon span { background: rgba(20, 20, 20, 0.92); 
 }
 
 /* ---------- Light: project sheets ---------- */
-/* Branding: the shelf turns to paper; each brand page keeps its own colours */
+/* Branding: the drafting grid turns pale; the papers and the work keep their colours */
 html[data-theme="light"] {
-  --cs-bshelf: 244, 243, 239;  --cs-ink-bshelf: #141414;  --cs-amber-bshelf: #141414;
+  --cs-bscroll: 238, 237, 233;  --cs-ink-bscroll: #141414;  --cs-amber-bscroll: #141414;
   --cs-skills: 247, 247, 244;  --cs-alpha-skills: 0.96;  --cs-ink-skills: #141414;  --cs-amber-skills: #8A5A14;
   --cs-night: 246, 246, 243;   --cs-alpha-night: 0.96;   --cs-ink-night: #141414;   --cs-amber-night: #8A5A14;
   --cd-ink: #141414;
@@ -184,16 +184,6 @@ html[data-theme="light"] {
   --cd-panel-strong: rgba(0, 0, 0, 0.07);
   --cd-edge: rgba(0, 0, 0, 0.12);
 }
-html[data-theme="light"] .cs-sheet.bd-sheet,
-html[data-theme="light"] .cs-sheet.bd-sheet .cs-bar { background-color: #F4F3EF; }
-html[data-theme="light"] .bd-view--shelf { background: #F4F3EF; color: #141414; }
-html[data-theme="light"] :is(.bd-books__line, .bd-books-about__text) { color: #55504A; }
-html[data-theme="light"] :is(.bd-books__hint, .bd-books-about__tags),
-html[data-theme="light"] .bd-shelf__hint { color: #615C55; }
-html[data-theme="light"] .bd-cover:focus-visible { outline-color: #141414; }
-html[data-theme="light"] .bd-view--shelf .bd-out .bd-wide { box-shadow: inset 0 1px 0 rgba(20, 20, 20, 0.14); }
-html[data-theme="light"] .bd-view--shelf .bd-out__next span { color: #55504A; }
-html[data-theme="light"] .bd-view--shelf .bd-out__back { color: #3A3631; }
 
 /* Skills sheet */
 html[data-theme="light"] .sk-tab { background: rgba(0, 0, 0, 0.03); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); color: #4A4A47; }
@@ -205,7 +195,8 @@ html[data-theme="light"] .sk-world .needs { outline-color: rgba(138, 90, 20, 0.4
 html[data-theme="light"] :is(.sk-label, .sk-piece p, .sk-tools li, .sk-note) { color: #55554F; }
 html[data-theme="light"] .sk-tab small { color: #5F5F5B; }
 html[data-theme="light"] .sk-tab[aria-current="page"] small,
-html[data-theme="light"] .sk-back { color: #8A5A14; }
+html[data-theme="light"] :is(.sk-back, .sk-link) { color: #8A5A14; }
+html[data-theme="light"] .sk-link:focus-visible { outline-color: #8A5A14; }
 
 /* Codes sheet: the sketches still run on their own dark canvases */
 html[data-theme="light"] .cd-btn--quiet:hover { background: rgba(0, 0, 0, 0.08); }
@@ -224,11 +215,3 @@ html[data-theme="light"] .sk-pick__btn[aria-pressed="true"] { color: #141414; }
 html[data-theme="light"] .sk-pick__btn img { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
 html[data-theme="light"] .sk-pick__btn[aria-pressed="true"] img { box-shadow: 0 0 0 2px #8A5A14; }
 html[data-theme="light"] .sk-stage__canvas:focus-visible { box-shadow: inset 0 0 0 2px #8A5A14; }
-/* Branding bookshelf in light mode */
-html[data-theme="light"] .bd-books__floor::before { background: linear-gradient(90deg, transparent, rgba(20, 20, 20, 0.3) 20%, rgba(20, 20, 20, 0.3) 80%, transparent); }
-html[data-theme="light"] .bd-books__floor::after { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent); }
-html[data-theme="light"] .bd-bk__spine { box-shadow: 0 14px 22px -12px rgba(0, 0, 0, 0.35); }
-html[data-theme="light"] .bd-bk__cover { box-shadow: 0 22px 36px -16px rgba(0, 0, 0, 0.4), inset -3px 0 0 rgba(255, 255, 255, 0.12), inset -5px 0 0 rgba(0, 0, 0, 0.12); }
-html[data-theme="light"] .bd-books__go { background: #141414; color: #F7F7F4; }
-html[data-theme="light"] .bd-books__go:focus-visible, html[data-theme="light"] .bd-bk__link:focus-visible :is(.bd-bk__cover, .bd-bk__spine) { outline-color: #141414; }
-html[data-theme="light"] .bd-books-about { border-top-color: rgba(20, 20, 20, 0.12); }

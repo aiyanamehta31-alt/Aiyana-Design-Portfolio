@@ -16,6 +16,7 @@ window.BRANDS['pebble-and-co'] = {
   category: 'Kids',
   line: 'A cheerful brand for little ones who play more.',   // DRAFT
   idea: 'A smiling pebble, sunny colours and soft rounded letters. Made to feel warm, safe and full of play.',   // DRAFT
+  keywords: ['Smiles', 'Sunshine', 'Soft shapes', 'Play', 'Warm and safe'],   // DRAFT, from her brief lines (shown on the planning paper)
   images: 'assets/images/projects/branding/pebble-and-co/',
 
   theme: {

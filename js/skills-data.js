@@ -13,7 +13,9 @@
    THE SHEET (#project/skills/<skill>): one entry per skill.
    Each piece:
      title, line (one line), tools (list)
-     type: model | phone | can | box | poster | prints | sketchbook | screen
+     type: still | model | phone | can | box | poster | prints | sketchbook | screen
+     ratio: optional shape of the still (default 4 / 5), e.g. '1169 / 1280'.
+     href: optional link to the project page (the sheet shows "See the project").
      still: an image of the piece (the card cover, the room and the sheet).
      alt: what that image shows.
      placeholder: true until the real work is in.
@@ -53,6 +55,50 @@ var WA = 'assets/images/skills/wildabout/';
 var MD = 'assets/models/wildabout/';
 
 window.SKILLS = [
+  {
+    // Her five self-initiated brands (2025). Lines are the ones on the brand pages.
+    // Tools: Illustrator with some Photoshop (her words, 2026-12-01).
+    slug: 'brand-identity',
+    name: 'Brand identity',
+    line: 'Five brands I built on my own, each with its own logo, colours and voice.',
+    object: 'poster',
+    pieces: [
+      { title: 'Meridian', line: 'A trail running club for people who run further.', tools: ['Illustrator', 'Photoshop'],
+        type: 'still', href: '#project/branding/meridian',
+        still: BR + 'meridian/meridian-logo-tile.webp', alt: 'The Meridian script wordmark in gold on deep green.' },
+      { title: 'Velvet Vine', line: 'A botanical sparkling water that feels like quiet luxury.', tools: ['Illustrator', 'Photoshop'],
+        type: 'still', href: '#project/branding/velvet-vine',
+        still: BR + 'velvet-vine/vv-logo-tile-sm.webp', alt: 'The Velvet Vine wordmark in deep purple serif letters, with a green vine and two sparkles.' },
+      { title: 'STATIC.', line: 'A glitch-born streetwear brand where noise becomes identity.', tools: ['Illustrator', 'Photoshop'],
+        type: 'still', href: '#project/branding/static',
+        still: BR + 'static/static-logo-tile-sm.webp', alt: 'The STATIC. logo tile.' },
+      { title: 'KOMA', line: 'Soft bao with bold flavour, served with a playful edge.', tools: ['Illustrator', 'Photoshop'],
+        type: 'still', href: '#project/branding/koma',
+        still: BR + 'koma/koma-slide-1-logo-sm.webp', alt: 'The KOMA logo.' },
+      { title: 'Pebble & Co.', line: 'A cheerful brand for little ones who play more.', tools: ['Illustrator', 'Photoshop'],
+        type: 'still', href: '#project/branding/pebble-and-co',
+        still: BR + 'pebble-and-co/pebble-logo-tile-sm.webp', alt: 'The Pebble & Co. logo tile.' }
+    ]
+  },
+  {
+    slug: 'packaging',
+    name: 'Packaging design',
+    line: 'Packs for my own brands, and Maggi’s launch pack for France, made with my team.',
+    object: 'box',
+    pieces: [
+      { title: 'KOMA takeout box', line: 'The bao brand’s black takeout box, with its green steam mark.', tools: ['Illustrator', 'Photoshop'],
+        type: 'box', front: BR + 'koma/box-front.webp', lid: BR + 'koma/box-lid.webp', body: '#141414', href: '#project/branding/koma',
+        still: BR + 'koma/koma-slide-6-packaging-sm.webp', alt: 'A black KOMA takeout box with a green steam mark and wordmark.' },
+      { title: 'Velvet Vine can', line: 'The botanical sparkling water can, with its own label from the brand book.', tools: ['Illustrator', 'Photoshop'],
+        type: 'can', label: BR + 'velvet-vine/can-label.webp', body: '#EEE8DE', href: '#project/branding/velvet-vine',
+        still: BR + 'velvet-vine/vv-slide-4-packaging-sm.webp', alt: 'Three cream Velvet Vine cans with a purple vine illustration, on marble.' },
+      // Team project (FLAME, 2026): outputs made equally with Akshath Pissay. Tools: the
+      // case study shows the box being made in Illustrator.
+      { title: 'Maggi Nouilles Masala', line: 'The yellow box for Maggi’s launch in France. A team project, made with Akshath Pissay.', tools: ['Illustrator'],
+        type: 'still', href: '#project/maggi', ratio: '1169 / 1280',
+        still: 'assets/images/projects/maggi/pack-front-sm.webp', alt: 'The front of the yellow Maggi Nouilles Masala box: the logo, a red 1€ badge, noodles and Ce soir, c’est ça.' }
+    ]
+  },
   {
     slug: '3d-modelling',
     name: '3D modelling and animation',
@@ -97,16 +143,9 @@ window.SKILLS = [
   {
     slug: 'graphic-design',
     name: 'Graphic design',
-    line: 'Packaging from my own brands: the Velvet Vine can and the KOMA takeout box.',
-    // Tools: her brand work is Illustrator with some Photoshop (her words, 2026-12-01).
+    // Hidden until she has posters: the can and the box moved to Packaging design (Dec 2026).
     object: 'poster',
     pieces: [
-      { title: 'Velvet Vine can', line: 'The botanical sparkling water can, with its own label from the brand book.', tools: ['Illustrator', 'Photoshop'],
-        type: 'can', label: BR + 'velvet-vine/can-label.webp', body: '#EEE8DE',
-        still: BR + 'velvet-vine/vv-slide-4-packaging.webp', alt: 'Three cream Velvet Vine cans with a purple vine illustration, on marble.' },
-      { title: 'KOMA takeout box', line: 'The bao brand’s black takeout box, with its green steam mark.', tools: ['Illustrator', 'Photoshop'],
-        type: 'box', front: BR + 'koma/box-front.webp', lid: BR + 'koma/box-lid.webp', body: '#141414',
-        still: BR + 'koma/koma-slide-6-packaging.webp', alt: 'A black KOMA takeout box with a green steam mark and wordmark.' },
       { title: '[NEEDS FROM AIYANA: poster title]', line: 'A placeholder poster. The back will show the process.', tools: ['Illustrator'],
         type: 'poster', front: '', back: '', note: 'Process image goes here.', still: PH + 'poster.svg', alt: 'Placeholder: a poster card with a large shape.', placeholder: true }
     ]

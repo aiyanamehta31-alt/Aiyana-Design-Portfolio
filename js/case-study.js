@@ -25,7 +25,7 @@
   /* ---------- 1. Setup ---------- */
   var PROJECT_DIR = 'projects/';
   // Bump with each content change so browsers fetch the new project data instead of a cached copy.
-  var DATA_VERSION = '40';
+  var DATA_VERSION = '45';
   var WORLD_DIR = 'js/worlds/';
   var SLUG = /^[a-z0-9-]+$/;
   // #project/<slug>, or #project/<slug>/<page> for a world with pages of its
@@ -697,9 +697,11 @@
   }
 
   // From one project straight to the next, inside the open sheet.
-  function switchProject(slug) {
+  // `page` opens a page inside it (a skill card's link to one brand, say).
+  function switchProject(slug, page) {
     if (!state.open || state.busy || slug === state.slug) return;
     state.busy = true;
+    state.page = page || null;
     loadProject(slug).then(function (p) {
       return run(content, [{ opacity: 1 }, { opacity: 0 }], 200).then(function () {
         if (state.card) state.card.classList.remove('is-cs-source');
@@ -830,7 +832,7 @@
     if (m) {
       history.replaceState({ csProject: m[1] }, '', href);
       if (m[1] === state.slug && state.world && state.world.route) state.world.route(m[2] || null);
-      else switchProject(m[1]);
+      else switchProject(m[1], m[2] || null);
     } else if (link.hasAttribute('data-cs-back')) {
       state.afterClose = function () {
         var work = document.querySelector(href);
@@ -904,7 +906,7 @@
         }
         openProject(m[1], { card: card, push: false, fromHistory: !initial, page: m[2] || null });
       } else if (state.slug !== m[1]) {
-        switchProject(m[1]);
+        switchProject(m[1], m[2] || null);
       } else if (state.world && state.world.route) {
         state.world.route(m[2] || null);
       }

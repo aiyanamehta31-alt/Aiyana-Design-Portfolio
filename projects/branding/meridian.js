@@ -15,6 +15,7 @@ window.BRANDS['meridian'] = {
   category: 'Sport',
   line: 'A trail running club for people who run further.',   // DRAFT
   idea: 'Mountains, trails and contour lines in gold on forest green. Built to feel premium, calm and outdoors.',   // DRAFT
+  keywords: ['Peaks', 'Trails', 'Contour lines', 'Gold on green', 'Calm and premium'],   // DRAFT, from her brief lines (shown on the planning paper)
   images: 'assets/images/projects/branding/meridian/',
 
   theme: {

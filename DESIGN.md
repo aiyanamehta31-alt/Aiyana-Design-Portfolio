@@ -38,7 +38,7 @@ The site is black by default. A **sun and moon switch** (`.theme-switch`, from `
 | Amber | `#8A5A14` (5.6:1) | `#E2B877` |
 
 - Everything lives in `css/theme.css`, as `html[data-theme="light"]` overrides. Hairlines use `rgba(var(--edge), a)`, so they flip by themselves.
-- Brand pages, Nexo, Maggi and Wiglet keep their own colours in both modes. The homepage, the Branding shelf, Skills and Codes follow the switch.
+- Brand pages, Nexo, Maggi and Wiglet keep their own colours in both modes. The homepage, the Branding scroll, Skills and Codes follow the switch.
 
 ## Palette: one black world (do not add other colours)
 
@@ -167,6 +167,7 @@ Code: `index.html` (section `.skills`), `css/studio.css`, `js/home/studio.js`; a
 - **The room:** a quiet wall lit from above, a floor line, and her desk drawn in SVG (trestle legs, a black chair seen from behind, a mug of pencils, a plant that sways slightly). Dark by default; in light mode it becomes a bright studio like the reference.
 - **The cards:** one per skill that has real work (a skill whose pieces are all placeholders stays off the wall and out of the sheet). Each card says the skill's name and its tools, shows a cover image and has an "Open +" pill, so it reads as something to click. The cards float gently; if they don't fit they drift sideways and stop under the pointer, a finger or keyboard focus.
 - **Opening a card:** it opens a little, on the wall itself: the other cards step back, and the work spreads out from where the card was, every piece with its name under it. 3D modelling has the live Wildabout model (drag to turn, buttons to switch animals) in the middle with a render of each animal around it. "See all of it" opens the full skills sheet; "Back to the wall" or Escape closes it.
+- **The skills on the wall (Dec 2026):** Brand identity (her five brands, one logo tile each), Packaging design (the KOMA box, the Velvet Vine can, and the Maggi box, credited as a team project with Akshath Pissay), and 3D modelling. In the sheet, each brand or pack has a "See the project" link straight to its page. Graphic design, UI design, Product sketching, Video and Photography are kept in the data but hidden until their work is in.
 - **Beside the desk:** her pixel portrait, "Designer", her two lines, and the tools she uses written as plain words (no logo stickers that look like buttons).
 - **Phones:** the cards and the opened pieces become swipe rows, with the next one peeking in.
 - **Reduced motion:** no floating, drifting or swaying; the pieces appear in place.
@@ -255,23 +256,23 @@ Added 2026-11-25: `js/worlds/story.js` + `css/worlds/story.css`, a reusable vers
 
 New story blocks for it: `loop`, `pipeline`, `fixes`, `widget` (a live piece registered in `window.STORY_WIDGETS`, its script listed in the project's `scripts`), a `mixed` picture layout, and `top.image` for a hero picture.
 
-## Project worlds: Brands (Branding, since 2026-11-26)
+## Project worlds: Brands (Branding as one long scroll, since 2026-12-29)
 
-`world: 'brands'` loads `js/worlds/brands.js`, `js/worlds/brand-kits.js` and `css/worlds/brands.css`. Branding is **five separate brand projects**, never one long run, and **no two brand pages share a template** (her ask, second pass on 2026-11-26: the first version looked like one format five times, and the rounded shelf looked "kiddish").
-- **The shelf** (`#project/branding`): "Branding" in Funnel Display beside the intro (tags as one quiet mono line, no pills), then **five tall photo covers side by side** (up to 720px high, 4px corners, 6px apart). Closed covers show the brand's name set vertically like a book spine; the cover under the pointer (or focus) opens wide over 0.8 s, its photo comes up to full colour, and the full name, line and "View the brand" fade in. The first cover is open until you hover another. Phones: the covers stack, every one open.
-- **A brand's page** (`#project/branding/<brand>`): only that brand, in its own colours and fonts. Each brand's plan (`BRAND_PAGES` in `brand-kits.js`) sets its look, its parts and their order, its numbering and its own extra:
-  - **Velvet Vine · book** (a printed brand book): roman numerals, centred serif headings with italic asides, framed pictures; the idea as a large italic quote beside a vine that grows; **the brand book** you page through (five spreads, arrows and a page count); colour as tall fabric strips sized by how much each is used; the final designs between thin rules.
-  - **STATIC. · signal** (a terminal on a dark street): `[01]` numbering, mono labels, no rounded corners, scan lines, an RGB split when you hover a picture; **Tune in** (the chrome wordmark comes through TV static, "Lose the signal" plays it again); the brief as a terminal window; colour as a readout table; **The drop** (six merch pieces as a spec list); the final designs as a running banner over a gapless wall.
-  - **KOMA · menu** (a bao bar): "No. 01" headings with a dotted leader; the flat-lay photo with a tilted green name label; **On the menu** (the identity set as a green menu card under a bun that draws itself and steams); paint-chip colours; round icon tokens.
-  - **Meridian · field** (a trail field guide): a dashed gold route runs down the page with circled waypoint numbers; the opening sits on a contour map whose rings bend away from the pointer; the idea beside five numbered waypoints; **Trail. Pace. Purpose.** in huge light capitals; colour as square plates; the photos as a sideways filmstrip.
-  - **Pebble & Co. · play** (a sunny playroom): numbers in coral pebbles, Caveat asides, 26px corners; a sky-blue opening card with clouds and the mascot peeking from behind a taped photo; **Meet the pebble** (the mascot redrawn in code: it blinks, watches the pointer and waves when clicked, beside her original drawing); colour as pebble-shaped stones.
-  - Shared underneath (each dressed in its look): the logo (with a construction grid and clear space on Velvet Vine, KOMA and Meridian), type with a live tester, brand elements (symbols that draw in, a pattern with a colourway switch, stickers or seals or patches, a watermark), packaging opened flat on a cutting mat beside her photos, in the world, final designs, looking back, and the next brand as its own cover.
-- **The logo part shows only the final mark** (and its second version). The other marks in `logo.explorations` are never shown as "rejected", "studies" or "left out": Aiyana said on 2026-12-01 they are not rejected builds. The data stays; the part is gone from all five brands.
-- **Sketches (2026-12-23):** she has no real sketches, so each brand has two pencil sketchbook pages drawn in code (`PART.sketch`): the name tried three ways, coloured-pencil swatches, the marks as thumbnails. They are labelled "Drawn for this page" and never claimed as hers.
-- **Made in Illustrator and Photoshop:** each of her images and posters carries two small app marks (Ai and Ps) at the bottom-left (`.bd-made`, added by `zoom()` and on the final logo). Nothing drawn for this page gets them, and neither do the tiny drop thumbnails. Every brand's facts list says "Tools: Adobe Illustrator, with some Photoshop".
-- **Velvet Vine extras (2026-12-01):** the brand book turns its own pages every 5 s, with a fill line, pause/play, holds on focus, touch and off screen, and starts paused with reduced motion. The can opened flat is drawn from her real can: a cream sleeve, wordmark, and the big fig-purple vine.
-- **Honesty:** everything drawn in code (symbols, patterns, stickers, construction grid, dielines, the mascot and vine redrawn from her illustrations, colour balance) says so. Sticker words and the menu, drop and mascot notes come only from her own work. The web fonts are the closest free match to each brand's lettering. Gaps stay [NEEDS FROM AIYANA].
-- **Moving between them:** the brand's ground colour spreads from where you clicked (460 ms), the page swaps and the colour lifts away; none of this with reduced motion. The sheet's tone follows the part in view (`--cs-b-<brand>`, `--cs-b-<brand>-alt`). The world clips sideways overflow so nothing scrolls the page sideways.
+`world: 'brands'` loads `js/worlds/brands.js`, `css/worlds/brands.css` and the brand files `projects/branding/<brand>.js`. Her reference (2026-12-29): the "Branding & visual identity" part of a Behance graphic design portfolio, for its layout only. She asked for all her brands that way, one after another, with the brands at the side to jump between them; the bookshelf and the separate brand pages were removed.
+- **The scroll:** a dark drafting grid (34px squares). At the top: "Branding & visual identity", the title, intro, facts and a row of brand pills ("Jump to a brand").
+- **Each brand, top to bottom:**
+  - **Band:** its name and category running across in its own colours and lettering (stops with reduced motion).
+  - **Head:** "Brand 0X of 05 · category", the name in the brand's lettering and colour, its line.
+  - **Paper:** a crumpled, slightly tilted sheet of handwritten planning notes (Caveat), in the brand's ink with its highlighter and pen colours (`PAPER` in brands.js). It shows only what the brand file says: the project, her real primary logo taped on ("the final mark"), the idea, the palette as hand-drawn swatches with names and hex codes, the keywords ("What should it feel like?") and the line ("It should say"). No typefaces, because some page fonts are stand-ins (Velvet Vine's Gilda Display).
+  - **Grid:** the gallery as a tight 12-column grid on a near-black panel (`size: big` = a double tile, wide pictures = a wide tile, the rest tall). Every piece opens in the lightbox. Under it: "Aiyana Mehta · brand · 2025" and the Ai/Ps marks, once.
+  - **Strip:** "More from <brand>": the logo variations and any book pages the grid doesn't show, sliding slowly sideways forever. It stops under the pointer, a finger or focus, and can be dragged or swiped. The copies that make the loop are hidden from screen readers. Logo variations are never called rejected.
+  - **Looking back:** what she learned and what she'd do next.
+- **Moving between brands:** on screens 1200px and wider, the glider lists the five brands in the side margin, in each brand's accent. Narrower screens get a row of brand names that sticks under the sheet's bar and lights up the brand in view. `#project/branding/<brand>` (the skill cards' "See the project", for example) opens the scroll at that brand.
+- **Light mode:** the grid turns pale; the papers, bands and work keep their colours.
+
+## Project worlds: Brands, the bookshelf and brand pages (2026-11-26 to 2026-12-29, removed)
+
+Five separate brand pages, each in its own look (book, signal, menu, field, play), opened from a bookshelf. Replaced by the scroll above; in git history before 2026-12-29.
 
 ## Project worlds: Journey (Branding until 2026-11-26)
 

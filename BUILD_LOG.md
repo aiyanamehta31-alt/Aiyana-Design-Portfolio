@@ -810,3 +810,20 @@ A dated entry for every change to the portfolio: what changed, why, which source
 - Her portrait, "Designer", the two lines and her tools (as plain words) sit beside the desk.
 - Removed: `js/home/locker.js`, `css/skills.css`. The skills sheet also hides empty skills and placeholder pieces now.
 - Graphic design pieces' tools filled from her own words (Illustrator, with some Photoshop).
+
+## 2026-12-29 · Skills: Brand identity and Packaging design
+- Her pick from my suggestions: add Brand identity and Packaging now, from work already on the site.
+- Brand identity: Meridian, Velvet Vine, STATIC., KOMA, Pebble & Co., one logo tile each, with the lines from the brand pages. The Velvet Vine tile (`vv-logo-tile.webp`) is her brand book's logo page cut to the same 4:5 tile as the others; nothing in the logo was redrawn.
+- Packaging design: the KOMA box and the Velvet Vine can (moved from Graphic design), plus the Maggi box, credited as a team project made with Akshath Pissay.
+- Graphic design now holds only its empty poster slot, so it is hidden until she has posters.
+- Sheet: pieces can link to their project ("See the project"), and a piece can keep its own picture shape (`ratio`). Room: names are kept two lines tall so the card pictures line up.
+- Fix: links from one project to a page inside another (a skill → one brand) now open that page, not the brand shelf.
+- Parle-G is not on the site yet, so it is not in Packaging.
+
+## 2026-12-29 · Branding becomes one long scroll
+- Her reference: a Behance graphic design portfolio's branding part. Each project is a crumpled paper of planning notes, the finished work right below it, and (under 2CANO) a strip of more work sliding sideways. She asked for all her brands that way, the book removed, one large scroll, the brands at the side to jump between.
+- Rewrote `js/worlds/brands.js` and `css/worlds/brands.css`. Each brand: name band, the planning paper (only facts from the brand file; no typefaces), the gallery as a tight grid, a sliding strip of logo variations and extra pages, and what she learned.
+- The side list on wide screens; a sticky row of brand names on narrower ones. `#project/branding/<brand>` opens the scroll at that brand.
+- Removed: the bookshelf, the five separate brand pages, the code-drawn sketches and `js/worlds/brand-kits.js`. The keywords moved into each brand file.
+- She said "four brands"; all five are in. The homepage card line now reads "from the planning notes to the finished work".
+- Fixes on the way: jumping to a brand waits until the sheet has opened; the branding tone gets dark ink in light mode so the sheet's bar stays readable.

@@ -14,6 +14,7 @@ window.BRANDS['static'] = {
   category: 'Streetwear',
   line: 'A glitch-born streetwear brand where noise becomes identity.',   // DRAFT
   idea: 'Inspired by signal loss and digital error. Acid green, hot pink and chrome, set against black.',   // DRAFT
+  keywords: ['Signal loss', 'Glitch', 'Chrome', 'Night city', 'Noise as identity'],   // DRAFT, from her brief lines (shown on the planning paper)
   images: 'assets/images/projects/branding/static/',
 
   theme: {

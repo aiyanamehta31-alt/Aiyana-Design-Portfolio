@@ -107,7 +107,7 @@
           items.push({ kind: 'pic', src: r.src, title: key, alt: r.alt, ratio: '4 / 3' });
         });
       } else {
-        items.push({ kind: 'pic', src: p.still, title: p.title, line: p.line, alt: p.alt, ratio: '4 / 5' });
+        items.push({ kind: 'pic', src: p.still, title: p.title, line: p.line, alt: p.alt, ratio: p.ratio || '4 / 5' });
       }
     });
     return items;

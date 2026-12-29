@@ -19,6 +19,7 @@ window.BRANDS['velvet-vine'] = {
   category: 'Beverage',
   line: 'A botanical sparkling water that feels like quiet luxury.',   // DRAFT
   idea: 'Fig, vine and sparkle, drawn with a light hand. A palette of deep fig, sage and cream keeps it calm and premium.',   // DRAFT
+  keywords: ['Fig', 'Vine', 'Sparkle', 'Quiet luxury', 'Botanical calm'],   // DRAFT, from her brief lines (shown on the planning paper)
   images: 'assets/images/projects/branding/velvet-vine/',
 
   /* The brand's world. Gilda Display is the closest free match to the
@@ -40,10 +41,10 @@ window.BRANDS['velvet-vine'] = {
 
   /* The book page: the first image is the large one */
   book: [
-    { src: 'page-book.webp', width: 1306, height: 1632, alt: 'The Velvet Vine brand book: a deep purple cloth cover with the wordmark and a sage vine.' },
+    { src: 'page-book.webp', width: 1306, height: 1632, caption: 'The brand book', alt: 'The Velvet Vine brand book: a deep purple cloth cover with the wordmark and a sage vine.' },
     { src: 'vv-slide-4-packaging-sm.webp', width: 720, height: 900, alt: 'Three cream Velvet Vine cans with a purple vine illustration, on marble.' },
     { src: 'vv-slide-3-menu-sm.webp', width: 720, height: 900, alt: 'The collection menu card listing Wild Fig, Garden Sage and Velvet Rose.' },
-    { src: 'page-stationery.webp', width: 1306, height: 1632, alt: 'Velvet Vine stationery: a sage envelope, letterhead, business cards and a pencil.' }
+    { src: 'page-stationery.webp', width: 1306, height: 1632, caption: 'Stationery', alt: 'Velvet Vine stationery: a sage envelope, letterhead, business cards and a pencil.' }
   ],
 
   /* 1. Hero */

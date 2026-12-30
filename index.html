@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="css/style.css?v=21" />
   <link rel="stylesheet" href="css/case-study.css?v=9" />
-  <link rel="stylesheet" href="css/studio.css?v=4" />
+  <link rel="stylesheet" href="css/studio.css?v=5" />
   <link rel="stylesheet" href="css/theme.css?v=10" />
 
   <!-- Hide reveal-on-scroll elements only when motion is allowed.
@@ -252,26 +252,25 @@
     </section>
 
     <!-- ========== SKILLS: the room ==========
-         Her Pinterest reference (rebuilt 2026-12-30): a big wall with paper
-         cards hung in a row, a real desk below (generated in ChatGPT, a stand-in
-         prop), and "Skills" in the bottom-left corner. js/home/studio.js builds
-         the cards from js/skills-data.js; picking one sends the others away and
-         spills its work out onto the wall. -->
+         Her Pinterest reference (rebuilt again 2026-12-30): one screen-high
+         wall, paper cards hung in a row, a big desk and chair cut off by the
+         bottom edge (generated in ChatGPT, a stand-in prop), and "Skills" in the
+         bottom-left corner. js/home/studio.js builds the cards from
+         js/skills-data.js. Picking one: its frame melts away, its picture grows
+         big and misty on the wall with labels for each piece, and the other
+         cards slide off to the edges. -->
     <section class="section skills" id="skills" aria-labelledby="skills-title" tabindex="-1" data-cloud="#E2B877 #EDEDED">
       <div class="studio" data-studio>
-        <div class="studio-wall">
-          <!-- js/home/studio.js fills these from js/skills-data.js -->
-          <ul class="studio-cards" data-studio-cards aria-label="My skills"></ul>
-          <div class="studio-open" data-studio-open hidden></div>
-        </div>
-        <div class="studio-floor">
-          <header class="studio-label">
-            <h2 class="studio-label__title" id="skills-title">Skills</h2>
-            <p class="studio-label__line" data-studio-list></p>
-            <p class="studio-label__hint">Pick a card off the wall.</p>
-          </header>
-          <img class="studio-desk" src="assets/images/skills/desk.webp" width="1400" height="917" alt="" decoding="async" draggable="false" />
-        </div>
+        <header class="studio-label">
+          <span class="studio-label__mark" aria-hidden="true"></span>
+          <h2 class="studio-label__title" id="skills-title">Skills</h2>
+          <p class="studio-label__line" data-studio-list></p>
+          <p class="studio-label__hint">Pick a card off the wall.</p>
+        </header>
+        <!-- js/home/studio.js fills these from js/skills-data.js -->
+        <ul class="studio-cards" data-studio-cards aria-label="My skills"></ul>
+        <div class="studio-open" data-studio-open hidden></div>
+        <img class="studio-desk" src="assets/images/skills/desk.webp" width="1400" height="917" alt="" decoding="async" draggable="false" />
         <p class="sr-only" aria-live="polite" data-studio-live></p>
       </div>
     </section>
@@ -533,7 +532,7 @@
   <!-- Skills: the content and the desk -->
   <script src="js/skills-data.js?v=9" defer></script>
   <script src="js/widgets/model-viewer.js?v=1" defer></script>
-  <script src="js/home/studio.js?v=3" defer></script>
+  <script src="js/home/studio.js?v=4" defer></script>
   <!-- Case studies: the glass sheet; each project's data loads on demand from projects/<slug>.js -->
   <script src="js/glider.js?v=1" defer></script>
   <script src="js/case-study.js?v=48" defer></script>

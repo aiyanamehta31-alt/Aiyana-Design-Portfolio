@@ -4,6 +4,14 @@ A dated entry for every change to the portfolio: what changed, why, which source
 
 ---
 
+## 2026-12-30 · Skills: the room rebuilt again, to the pin's proportions
+
+- Her words: "it doesn't work now either. it doesn't look anything like the reference". The click fix was live (checked with real clicks at 1440 on the live site; her browser likely still had the old page). The look was the real gap, so I studied the pin's GIF frame by frame.
+- The room is now one screen high and sized in its own units: cards a sixth of the way down, a big desk and chair cut off by the bottom edge, "Skills" bottom left with an amber square. Cards are pale paper in both modes, with a soft copy of their picture spilling past the edges.
+- Opening a card: the picture flies out and grows misty in the middle; title top right; a label with a thumbnail for each piece down the left (click to show it); the nearest cards peek in at the edges and switch skills when clicked; a round amber button on the picture closes it. 3D: the golden goat render, then each model live.
+- Phones: stacked (cards, label, desk); opened, picture, title, then a swipe row of labels. Scroll anchoring is off on the room, so hiding the cards doesn't nudge the page.
+- Checked with real clicks at 1440 × 900 (dark and light) and 375 × 812: open, switch piece, switch skill from a peeking card, live whale, Back to the wall, Escape; no sideways scroll. `studio.css?v=5`, `studio.js?v=4`.
+
 ## 2026-12-30 · Fix: the Skills cards couldn't be clicked
 
 - She couldn't interact with the rebuilt Skills room. Cause: `.studio-open { display: grid }` overrode the `hidden` attribute, so the empty open layer sat over the cards and took every click. My checks had clicked through script (`.click()`), which skips what's on top, so they missed it.

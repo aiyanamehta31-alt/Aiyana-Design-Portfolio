@@ -1,22 +1,22 @@
 /* =====================================================================
-   SKILLS · the room (her Pinterest reference, Dec 2026: white paper cards
-   hung in a row on a big wall above a desk; picking one sends the others
-   away and its picture spills out of the card onto the wall)
+   SKILLS · the room (her Pinterest reference: paper cards hung in a row on
+   a big wall above a desk; picking one melts its frame away, its picture
+   grows big and misty on the wall with a label for each part of the story,
+   and the other cards slide off to the edges)
 
    - One card per skill that has real work (js/skills-data.js): its name,
-     the tools, and the first piece filling the bottom of the card. The
-     whole card is the button; a small "+" in its corner says it opens.
-   - If the cards are wider than the wall they drift slowly sideways, and
+     the tools, and the first piece filling the bottom of the card, with a
+     soft copy of that picture spilling past the card's edges. The whole
+     card is the button; a small "+" in its corner says it opens.
+   - If the cards are wider than the room they drift slowly sideways, and
      stop while the pointer, a finger or the keyboard is on them.
-   - Opening a card (2026-12-30 rebuild): the other cards slide off to the
-     sides, the picked one glides to the middle, its cover spreads out
-     behind it like mist on the wall, and the skill's other pieces appear
-     on the wall around it, frameless, each with a small label.
-     3D modelling gets a live model you can turn. "See all of it" opens the
-     full skills sheet; "Back to the wall" (or Escape) closes it.
-   - Bottom left, like the reference's "Stories" corner: "Skills" and the
-     names of the skills on the wall.
-   - The wall is pale in light mode and dim in dark mode (her call).
+   - Opening a card: the picture flies from the card to the middle of the
+     wall and grows; the title sits top right of it; down the left, a label
+     with a small round thumbnail for each piece (click one to show it).
+     3D modelling shows a live model you can turn. The nearest other cards
+     peek in at the edges, and clicking one switches to it. "See all of it"
+     opens the full skills sheet; the round button, "Back to the wall" or
+     Escape closes it.
    ===================================================================== */
 (function () {
   'use strict';
@@ -28,6 +28,7 @@
   var listBox = room.querySelector('[data-studio-list]');
   var live = room.querySelector('[data-studio-live]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = window.matchMedia('(max-width: 760px)');
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12"/></svg>';
 
@@ -50,22 +51,36 @@
     var c = s.pieces[0];
     return c.type === 'model' && c.renders && c.renders.length ? c.renders[0].src : c.still;
   }
+  // What the opened card can show, the cover first. A 3D set: the golden
+  // goat render, then each model live.
+  function viewsOf(s) {
+    var out = [];
+    s.pieces.forEach(function (p) {
+      if (p.type === 'model' && p.models) {
+        var r = p.renders && p.renders[0];
+        if (r) out.push({ kind: 'pic', src: r.src, thumb: r.src, title: r.caption, line: 'A Blender render.', alt: r.alt });
+        p.models.forEach(function (m) {
+          out.push({ kind: 'model', src: m.src, still: m.still, thumb: m.still, title: m.name, line: m.line + ' Drag it to turn it.', alt: p.alt });
+        });
+      } else {
+        out.push({ kind: 'pic', src: p.still, thumb: p.still, title: p.title, line: p.line, alt: p.alt });
+      }
+    });
+    return out.slice(0, 6);
+  }
 
   /* ---------- The corner label: what's on the wall ---------- */
   if (listBox) listBox.textContent = skills.map(function (s) { return s.name.replace(/ and animation$/, ''); }).join(', ');
 
   /* ---------- The cards on the wall ---------- */
-  function paperHTML(s, heading) {
-    var tools = toolsOf(s);
-    var name = heading ? '<h3 class="studio-paper__name" tabindex="-1">' + esc(s.name) + '</h3>' : '<span class="studio-paper__name">' + esc(s.name) + '</span>';
-    return '<span class="studio-paper__head">' + name +
-        (tools.length ? '<span class="studio-paper__tools">' + tools.map(esc).join(' · ') + '</span>' : '') + '</span>' +
-      '<span class="studio-paper__pic"><img src="' + esc(coverOf(s)) + '" alt="" decoding="async" draggable="false" /></span>';
-  }
   cardsBox.innerHTML = skills.map(function (s, k) {
-    return '<li class="studio-card" style="--i:' + k + '">' +
-      '<button type="button" class="studio-paper studio-card__btn" data-studio-card="' + k + '" aria-label="' + esc(s.name) + '. Open to see the work.">' +
-        paperHTML(s, false) +
+    var tools = toolsOf(s), cover = esc(coverOf(s));
+    return '<li class="studio-card">' +
+      '<span class="studio-card__glow" aria-hidden="true"><img src="' + cover + '" alt="" decoding="async" /></span>' +
+      '<button type="button" class="studio-paper" data-studio-card="' + k + '" aria-label="' + esc(s.name) + '. Open to see the work.">' +
+        '<span class="studio-paper__head"><span class="studio-paper__name">' + esc(s.name) + '</span>' +
+          (tools.length ? '<span class="studio-paper__tools">' + tools.map(esc).join(' · ') + '</span>' : '') + '</span>' +
+        '<span class="studio-paper__pic"><img src="' + cover + '" alt="" decoding="async" draggable="false" /></span>' +
         '<span class="studio-paper__plus" aria-hidden="true">' + PLUS + '</span>' +
       '</button></li>';
   }).join('');
@@ -77,7 +92,7 @@
   function step(now) {
     drift.raf = requestAnimationFrame(step);
     var dt = Math.min(64, now - (drift.last || now)); drift.last = now;
-    if (drift.held || room.classList.contains('is-open')) return;
+    if (drift.held || openK >= 0) return;
     var max = cardsBox.scrollWidth - cardsBox.clientWidth;
     if (max <= 2) return;
     var x = cardsBox.scrollLeft + drift.dir * dt * 0.022;
@@ -98,103 +113,149 @@
   }
 
   /* ---------- Opening a card ---------- */
-  // What spills onto the wall: every piece but the cover (which stays on the
-  // card), at most four. A 3D set gives its live model plus one render of
-  // each other animal.
-  function itemsOf(s) {
-    var items = [], cover = coverOf(s);
-    s.pieces.forEach(function (p, j) {
-      if (p.type === 'model' && p.models) {
-        items.push({ kind: 'model', piece: p });
-        var seen = {};
-        (p.renders || []).forEach(function (r) {
-          var key = r.caption.split(',')[0];
-          if (seen[key] || r.src === cover) { seen[key] = true; return; }
-          seen[key] = true;
-          items.push({ kind: 'pic', src: r.src, title: key, line: 'Rendered in Blender', alt: r.alt });
-        });
-      } else if (j > 0) {
-        items.push({ kind: 'pic', src: p.still, title: p.title, line: p.line, alt: p.alt });
-      }
+  var openK = -1, views = [], viewer = null, modelReady = null, closing = 0;
+
+  // The other cards: the nearest on each side peeks in at the edge, the rest go.
+  function sendAside(k) {
+    // Measured from layout (offsetLeft), so a card that is still moving doesn't throw it off.
+    var W = cardsBox.clientWidth, sl = cardsBox.scrollLeft;
+    cardLis.forEach(function (li, j) {
+      if (j === k) { li.style.transform = ''; li.setAttribute('data-side', 'me'); return; }
+      var x = li.offsetLeft - sl, w = li.offsetWidth;
+      var near = j === k - 1 || j === k + 1;
+      var target = j < k ? -w * (near ? 0.6 : 1.4) : W - w * (near ? 0.4 : -0.4);
+      li.style.transform = 'translateX(' + (target - x).toFixed(0) + 'px)';
+      li.setAttribute('data-side', near ? 'peek' : 'gone');
+      cardBtns[j].tabIndex = near ? 0 : -1;
     });
-    return items.slice(0, 4);
   }
-  function itemHTML(it, k) {
-    if (it.kind === 'model') {
-      var p = it.piece;
-      return '<li class="studio-item studio-item--model" data-slot="' + k + '">' +
-        '<div class="studio-stage is-loading" data-studio-stage>' +
-          '<img class="studio-stage__still" src="' + esc(p.models[0].still) + '" alt="' + esc(p.alt) + '" />' +
-          '<canvas class="studio-stage__canvas" aria-label="' + esc(p.models[0].name) + ', a 3D model. Drag, or use the arrow keys, to turn it." tabindex="0"></canvas>' +
-          '<span class="studio-stage__hint" aria-hidden="true">Drag to turn</span>' +
-        '</div>' +
-        '<div class="studio-pick" role="group" aria-label="Choose a model">' + p.models.map(function (m, j) {
-          return '<button type="button" data-studio-pick="' + j + '" aria-pressed="' + (j === 0) + '">' + esc(m.name) + '</button>';
-        }).join('') + '</div>' +
-      '</li>';
-    }
-    return '<li class="studio-item" data-slot="' + k + '">' +
-      '<figure><span class="studio-item__pic"><img src="' + esc(it.src) + '" alt="' + esc(it.alt || '') + '" loading="lazy" decoding="async" /></span>' +
-      '<figcaption><span class="studio-item__name">' + esc(it.title) + '</span>' + (it.line ? '<span class="studio-item__line">' + esc(it.line) + '</span>' : '') + '</figcaption></figure></li>';
+  function putBack() {
+    cardLis.forEach(function (li, j) { li.style.transform = ''; li.removeAttribute('data-side'); cardBtns[j].tabIndex = 0; });
   }
 
-  var openK = -1, viewer = null, closing = 0;
-  function open(k) {
-    var s = skills[k];
-    if (!s) return;
-    openK = k;
-    var from = cardBtns[k].getBoundingClientRect();
-    var items = itemsOf(s);
+  function render(s) {
+    views = viewsOf(s);
+    var first = views[0];
+    var cardImg = cardBtns[openK].querySelector('.studio-paper__pic img');
+    var size = cardImg.naturalWidth ? ' width="' + cardImg.naturalWidth + '" height="' + cardImg.naturalHeight + '"' : '';
+    var hasModel = views.some(function (v) { return v.kind === 'model'; });
     openBox.innerHTML =
-      '<div class="studio-scene">' +
-        '<span class="studio-spill" aria-hidden="true"><img src="' + esc(coverOf(s)) + '" alt="" decoding="async" /></span>' +
-        '<ul class="studio-spread" data-n="' + items.length + '">' + items.map(itemHTML).join('') + '</ul>' +
-        '<div class="studio-paper studio-hero">' + paperHTML(s, true) + '</div>' +
+      '<div class="studio-view" data-studio-view>' +
+        '<span class="studio-view__glow" aria-hidden="true"><img src="' + esc(first.src) + '" alt="" decoding="async" /></span>' +
+        '<img class="studio-view__pic" src="' + esc(first.src) + '" alt="' + esc(first.alt || '') + '"' + size + ' decoding="async" draggable="false" />' +
+        (hasModel ? '<div class="studio-stage is-loading" data-studio-stage>' +
+          '<img class="studio-stage__still" src="" alt="" />' +
+          '<canvas class="studio-stage__canvas" tabindex="0"></canvas>' +
+          '<span class="studio-stage__hint" aria-hidden="true">Drag to turn</span>' +
+        '</div>' : '') +
       '</div>' +
-      '<div class="studio-open__foot">' +
-        '<p class="studio-open__line">' + esc(s.line) + '</p>' +
-        '<div class="studio-open__actions">' +
+      '<button type="button" class="studio-x" data-studio-close aria-label="Back to the wall">' + PLUS + '</button>' +
+      '<div class="studio-title">' +
+        '<p class="studio-title__kicker">' + esc(s.name) + '</p>' +
+        '<h3 class="studio-title__name" tabindex="-1" data-studio-name>' + esc(first.title) + '</h3>' +
+        '<p class="studio-title__line" data-studio-line>' + esc(first.line || '') + '</p>' +
+        '<div class="studio-title__actions">' +
           '<a class="studio-btn studio-btn--solid" href="#project/skills/' + esc(s.slug) + '">See all of it ' + ARROW + '</a>' +
           '<button type="button" class="studio-btn" data-studio-close>Back to the wall</button>' +
         '</div>' +
-      '</div>';
-    // The other cards slide off to their side; the picked one hands over to the copy in the middle.
-    cardLis.forEach(function (li, j) { li.setAttribute('data-side', j < k ? 'l' : j > k ? 'r' : 'me'); });
+      '</div>' +
+      (views.length > 1 ? '<ul class="studio-marks" aria-label="' + esc(s.name) + ': pieces">' + views.map(function (v, j) {
+        return '<li style="--j:' + j + '"><button type="button" class="studio-mark" data-studio-mark="' + j + '" aria-pressed="' + (j === 0) + '">' +
+          '<img src="' + esc(v.thumb) + '" alt="" loading="lazy" decoding="async" />' + esc(v.title) + '</button></li>';
+      }).join('') + '</ul>' : '');
+    if (hasModel) {
+      var canvas = openBox.querySelector('canvas');
+      try { viewer = window.ModelViewer ? window.ModelViewer.create(canvas, {}) : null; } catch (e) { viewer = null; }
+      if (!viewer) openBox.querySelector('[data-studio-stage]').classList.add('is-flat');
+    }
+  }
+
+  function show(j) {
+    var v = views[j];
+    if (!v) return;
+    var view = openBox.querySelector('[data-studio-view]');
+    var pic = view.querySelector('.studio-view__pic'), glow = view.querySelector('.studio-view__glow img');
+    openBox.querySelectorAll('[data-studio-mark]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-studio-mark') === j)); });
+    openBox.querySelector('[data-studio-name]').textContent = v.title;
+    openBox.querySelector('[data-studio-line]').textContent = v.line || '';
+    if (v.kind === 'model') {
+      var stage = view.querySelector('[data-studio-stage]'), canvas = stage.querySelector('canvas');
+      view.classList.add('is-model');
+      placeX();
+      stage.querySelector('.studio-stage__still').src = v.still;
+      canvas.setAttribute('aria-label', v.title + ', a 3D model. Drag, or use the arrow keys, to turn it.');
+      if (viewer) {
+        stage.classList.add('is-loading');
+        var want = v.src; modelReady = want;
+        viewer.load(want).then(function () { if (modelReady === want) stage.classList.remove('is-loading'); }, function () { stage.classList.add('is-flat'); });
+      }
+    } else {
+      view.classList.remove('is-model');
+      placeX();
+      if (pic.getAttribute('src') === v.src) return;
+      pic.classList.add('is-fading');
+      var next = new Image();
+      next.onload = next.onerror = function () {
+        setTimeout(function () {
+          pic.removeAttribute('width'); pic.removeAttribute('height');
+          pic.src = v.src; pic.alt = v.alt || ''; glow.src = v.src;
+          pic.classList.remove('is-fading');
+          if (pic.complete) placeX(); else pic.onload = placeX;
+        }, reduce ? 0 : 200);
+      };
+      next.src = v.src;
+    }
+    say(v.title + '. ' + (v.line || ''));
+  }
+
+  // The round button sits on the picture's lower-left corner, like the
+  // reference's red "+". Measured from layout, so the fly-in doesn't move it.
+  function placeX() {
+    var x = openBox.querySelector('.studio-x'), view = openBox.querySelector('[data-studio-view]');
+    if (!x || !view || narrow.matches) { if (x) x.style.left = x.style.top = ''; return; }
+    var model = view.classList.contains('is-model');
+    var el = model ? view.querySelector('[data-studio-stage]') : view.querySelector('.studio-view__pic');
+    if (!el || !el.offsetWidth) return;
+    var left = view.offsetLeft - view.offsetWidth / 2 + el.offsetLeft, top = view.offsetTop + el.offsetTop;
+    x.style.left = (left + el.offsetWidth * (model ? 0.12 : 0.14) - 22).toFixed(0) + 'px';
+    x.style.top = (top + el.offsetHeight * (model ? 0.78 : 0.8) - 22).toFixed(0) + 'px';
+  }
+
+  function open(k) {
+    var s = skills[k];
+    if (!s) return;
+    var switching = openK >= 0;
+    if (viewer) { viewer.destroy(); viewer = null; }
+    openK = k;
+    var from = cardBtns[k].querySelector('.studio-paper__pic').getBoundingClientRect();
+    render(s);
     clearTimeout(closing);
     room.classList.remove('is-closing');
     room.classList.add('is-open');
     openBox.hidden = false;
+    sendAside(k);
 
-    if (!reduce) {
-      var hero = openBox.querySelector('.studio-hero');
-      var to = hero.getBoundingClientRect();
-      var dx = (from.left + from.width / 2) - (to.left + to.width / 2);
-      var dy = (from.top + from.height / 2) - (to.top + to.height / 2);
-      hero.style.transition = 'none';
-      hero.style.transform = 'translate(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px) scale(' + (from.width / to.width).toFixed(3) + ')';
-      // Each piece comes out from behind the card.
-      var cx = to.left + to.width / 2, cy = to.top + to.height / 2;
-      var lis = Array.prototype.slice.call(openBox.querySelectorAll('.studio-item'));
-      lis.forEach(function (li) {
-        var r = li.getBoundingClientRect();
-        li.style.transition = 'none';
-        li.style.transform = 'translate(' + (cx - (r.left + r.width / 2)).toFixed(0) + 'px,' + (cy - (r.top + r.height / 2)).toFixed(0) + 'px) scale(0.35)';
-        li.style.opacity = '0';
-      });
-      void openBox.offsetWidth;
-      hero.style.transition = 'transform 720ms var(--ease-out)';
-      hero.style.transform = '';
-      lis.forEach(function (li, j) {
-        var d = 260 + j * 90;
-        li.style.transition = 'transform 900ms var(--ease-out) ' + d + 'ms, opacity 500ms ease ' + d + 'ms';
-        li.style.transform = ''; li.style.opacity = '';
-      });
+    // The picture flies out of the card and grows on the wall.
+    if (!reduce && !switching && !narrow.matches) {
+      var pic = openBox.querySelector('.studio-view__pic');
+      var to = pic.getBoundingClientRect();
+      if (to.width) {
+        var sc = Math.max(from.width / to.width, from.height / to.height);
+        pic.style.transition = 'none';
+        pic.style.transform = 'translate(' + ((from.left + from.width / 2) - (to.left + to.width / 2)).toFixed(0) + 'px,' +
+          ((from.top + from.height / 2) - (to.top + to.height / 2)).toFixed(0) + 'px) scale(' + sc.toFixed(3) + ')';
+        void pic.offsetWidth;
+        pic.style.transition = 'transform 820ms var(--ease-out), opacity 360ms ease';
+        pic.style.transform = '';
+      }
     }
-    openBox.querySelector('.studio-paper__name').focus({ preventScroll: true });
+    openBox.querySelector('[data-studio-name]').focus({ preventScroll: true });
     var top = room.getBoundingClientRect().top;
-    if (top < -40 || top > innerHeight * 0.35) room.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    mountModel(s);
-    say(s.name + ' opened. ' + (items.length + 1) + ' pieces.');
+    if (narrow.matches || top < -40 || top > innerHeight * 0.35) room.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    var p0 = openBox.querySelector('.studio-view__pic');
+    if (p0.complete) placeX(); else p0.addEventListener('load', placeX, { once: true });
+    if (views[0].kind === 'model') show(0);
+    say(s.name + ' opened. ' + views.length + (views.length === 1 ? ' piece.' : ' pieces.'));
   }
   function close(keepFocus) {
     if (openK < 0) return;
@@ -202,43 +263,28 @@
     if (viewer) { viewer.destroy(); viewer = null; }
     room.classList.remove('is-open');
     room.classList.add('is-closing');
+    putBack();
     closing = setTimeout(function () {
       openBox.hidden = true; openBox.innerHTML = '';
       room.classList.remove('is-closing');
-      cardLis.forEach(function (li) { li.removeAttribute('data-side'); });
-    }, reduce ? 0 : 420);
+    }, reduce ? 0 : 400);
     if (!keepFocus) { cardBtns[k].focus({ preventScroll: true }); say('Back to the wall.'); }
-  }
-
-  function mountModel(s) {
-    var box = openBox.querySelector('[data-studio-stage]');
-    if (!box) return;
-    var piece = s.pieces.filter(function (p) { return p.type === 'model'; })[0];
-    var canvas = box.querySelector('canvas'), still = box.querySelector('.studio-stage__still');
-    var picks = Array.prototype.slice.call(openBox.querySelectorAll('[data-studio-pick]'));
-    viewer = window.ModelViewer ? window.ModelViewer.create(canvas, {}) : null;
-    if (!viewer) box.classList.add('is-flat');
-    function choose(j) {
-      var m = piece.models[j];
-      picks.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === j)); });
-      still.src = m.still;
-      canvas.setAttribute('aria-label', m.name + ', a 3D model. Drag, or use the arrow keys, to turn it.');
-      if (!viewer) return;
-      box.classList.add('is-loading');
-      viewer.load(m.src).then(function () { box.classList.remove('is-loading'); }, function () { box.classList.add('is-flat'); });
-    }
-    picks.forEach(function (b) { b.addEventListener('click', function () { choose(+b.getAttribute('data-studio-pick')); }); });
-    choose(0);
   }
 
   cardsBox.addEventListener('click', function (e) {
     var b = e.target.closest('[data-studio-card]');
-    if (b && openK < 0) open(+b.getAttribute('data-studio-card'));
+    if (!b) return;
+    var k = +b.getAttribute('data-studio-card');
+    if (k !== openK) open(k);
   });
   openBox.addEventListener('click', function (e) {
-    if (e.target.closest('[data-studio-close]')) close();
+    var m = e.target.closest('[data-studio-mark]');
+    if (m) { show(+m.getAttribute('data-studio-mark')); return; }
+    if (e.target.closest('[data-studio-close]')) { close(); return; }
     // The full sheet opens over the page; the wall is tidy again under it.
     if (e.target.closest('a[href^="#project/"]')) setTimeout(function () { close(true); }, 600);
   });
   room.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openK >= 0) { e.preventDefault(); close(); } });
+  // A resize while open: put the peeking cards back at the edges.
+  window.addEventListener('resize', function () { if (openK >= 0) { sendAside(openK); placeX(); } });
 })();
